@@ -1,0 +1,84 @@
+# Requisitos de entrada para pasaporte colombiano. Revisión manual.
+# No hay fuente oficial legible por máquina; esto se verifica contra
+# la Cancillería y la embajada de cada país.
+México:              {tipo: form, texto: "Sin visa + FMM", estadia: "180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Portugal:            {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Tailandia:           {tipo: warn, texto: "Verificar · en disputa", estadia: "60 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Canadá:              {tipo: visa, texto: "Visa TRV + biométricos", estadia: "6 meses", tarifa: 137, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Estados Unidos:      {tipo: visa, texto: "Visa B1/B2", estadia: "Según sello", tarifa: 185, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+
+# Agregados al migrar el catálogo RAW de web/index.html (2026-08-09)
+Albania:             {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Alemania:            {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Antigua y Barbuda:   {tipo: free, texto: "Sin visa", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Argentina:           {tipo: free, texto: "Sin visa · cédula", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Aruba:               {tipo: form, texto: "Sin visa + ED-Card", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Australia:           {tipo: visa, texto: "Visa de visitante", estadia: "3 meses", tarifa: 130, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Austria:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Barbados:            {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Bolivia:             {tipo: free, texto: "Sin visa · cédula", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Brasil:              {tipo: free, texto: "Sin visa · cédula", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Bulgaria:            {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Chequia:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Chile:               {tipo: form, texto: "Sin visa + declaración", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Corea del Sur:       {tipo: form, texto: "Sin visa + K-ETA", estadia: "90 días", tarifa: 8, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Costa Rica:          {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Croacia:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Cuba:                {tipo: form, texto: "Tarjeta de turista + seguro", estadia: "30 días", tarifa: 40, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Curazao:             {tipo: form, texto: "Sin visa + tarjeta digital", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+E.A.U.:              {tipo: free, texto: "Sin visa", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Ecuador:             {tipo: free, texto: "Sin visa · cédula", estadia: "90 días al año", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Egipto:              {tipo: evisa, texto: "e-visa", estadia: "30 días", tarifa: 25, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+El Salvador:         {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Eslovenia:           {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+España:              {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Estonia:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Filipinas:           {tipo: free, texto: "Sin visa", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Fiyi:                {tipo: free, texto: "Sin visa", estadia: "4 meses", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Francia:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Georgia:             {tipo: free, texto: "Sin visa", estadia: "hasta 1 año", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Grecia:              {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Guatemala:           {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Honduras:            {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Hungría:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+India:               {tipo: evisa, texto: "e-visa turística", estadia: "30 días", tarifa: 25, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Indonesia:           {tipo: evisa, texto: "e-VOA", estadia: "30 + 30 días", tarifa: 35, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Irlanda:             {tipo: visa, texto: "Visa irlandesa", estadia: "90 días", tarifa: 70, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Islandia:            {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Italia:              {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Jamaica:             {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Japón:               {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Letonia:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Lituania:            {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Macedonia del Norte: {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Malasia:             {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Maldivas:            {tipo: free, texto: "Visa a la llegada gratuita", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Malta:               {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Marruecos:           {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Mongolia:            {tipo: free, texto: "Sin visa", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Montenegro:          {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Noruega:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Nueva Zelanda:       {tipo: visa, texto: "Visa de visitante", estadia: "3 meses", tarifa: 265, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Panamá:              {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Paraguay:            {tipo: free, texto: "Sin visa · cédula", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Países Bajos:        {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Perú:                {tipo: free, texto: "Sin visa · cédula", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Polonia:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Reino Unido:         {tipo: visa, texto: "Visa británica", estadia: "6 meses", tarifa: 165, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Rep. Dominicana:     {tipo: form, texto: "Sin visa + E-Ticket", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Rumania:             {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Santa Lucía:         {tipo: free, texto: "Sin visa", estadia: "42 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Senegal:             {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Serbia:              {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Seychelles:          {tipo: form, texto: "Autorización de viaje", estadia: "30 días", tarifa: 10, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Singapur:            {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Sint Maarten:        {tipo: free, texto: "Sin visa", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Sri Lanka:           {tipo: evisa, texto: "ETA en línea", estadia: "30 días", tarifa: 50, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Sudáfrica:           {tipo: free, texto: "Sin visa", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Suiza:               {tipo: free, texto: "Schengen", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Taiwán:              {tipo: visa, texto: "Visa consular", estadia: "90 días", tarifa: 50, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Tanzania:            {tipo: evisa, texto: "e-visa", estadia: "90 días", tarifa: 50, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Turquía:             {tipo: free, texto: "Sin visa", estadia: "90 / 180 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Uruguay:             {tipo: free, texto: "Sin visa · cédula", estadia: "90 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Uzbekistán:          {tipo: free, texto: "Sin visa", estadia: "30 días", tarifa: 0, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}
+Vietnam:             {tipo: evisa, texto: "e-visa", estadia: "90 días", tarifa: 25, fuente: "Cancillería de Colombia y fuentes consulares", verificado: 2026-10-03}

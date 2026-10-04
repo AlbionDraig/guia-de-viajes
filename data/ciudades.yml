@@ -1,0 +1,1769 @@
+# Catálogo curado a mano. Una entrada por ciudad.
+# iso3         -> con esto se busca el nivel de alerta nacional automático
+# iata         -> con esto se consultan precios de vuelo (solo un subconjunto de
+#                 ciudades lo tiene; sin iata, el vuelo sale del respaldo en costos.yml)
+# nivel_manual -> si está, gana siempre sobre el dato automático (estados de México,
+#                 Estados Unidos que no se autocalifica, y divergencias verificadas
+#                 contra el feed en vivo, ej. Guayaquil/Galápagos vs. Ecuador nacional)
+# nivel_respaldo -> se usa solo si la fuente automática no responde para ese país
+
+- id: merida
+  ciudad: Mérida
+  zona: Yucatán
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  iata: MID
+  lat: 20.9
+  lon: -89.6
+  nivel_manual: 1
+  nota: Yucatán es uno de los dos únicos estados mexicanos en nivel 1
+- id: cancun
+  ciudad: Cancún
+  zona: Quintana Roo
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  iata: CUN
+  lat: 21.2
+  lon: -86.8
+  nivel_manual: 2
+  nota: Impuesto estatal de salida de unos USD 16 por persona
+- id: mazatlan
+  ciudad: Mazatlán
+  zona: Sinaloa
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  iata: MZT
+  lat: 23.2
+  lon: -106.4
+  nivel_manual: 4
+  nota: 'Sinaloa está en nivel 4: no viajar'
+- id: lisboa
+  ciudad: Lisboa
+  zona: Lisboa
+  pais: Portugal
+  region: Europa
+  iso3: PRT
+  iata: LIS
+  lat: 38.7
+  lon: -9.1
+  nivel_respaldo: 1
+- id: bangkok
+  ciudad: Bangkok
+  zona: Bangkok
+  pais: Tailandia
+  region: Asia y Pacífico
+  iso3: THA
+  iata: BKK
+  lat: 13.8
+  lon: 100.5
+  nivel_respaldo: 2
+  nota: Estado migratorio en disputa; verificar con la embajada antes de comprar
+- id: toronto
+  ciudad: Toronto
+  zona: Ontario
+  pais: Canadá
+  region: Norteamérica
+  iso3: CAN
+  iata: YYZ
+  lat: 43.7
+  lon: -79.4
+  nivel_respaldo: 1
+- id: miami
+  ciudad: Miami
+  zona: Florida
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  iata: MIA
+  lat: 25.8
+  lon: -80.2
+  nivel_manual: 0
+  nota: El Departamento de Estado no califica a su propio país
+- id: buenos_aires
+  ciudad: Buenos Aires
+  zona: Ciudad Autónoma
+  pais: Argentina
+  region: Sudamérica
+  iso3: ARG
+  lat: -34.6
+  lon: -58.4
+  nivel_respaldo: 1
+- id: mendoza
+  ciudad: Mendoza
+  zona: Mendoza
+  pais: Argentina
+  region: Sudamérica
+  iso3: ARG
+  lat: -32.9
+  lon: -68.8
+  nivel_respaldo: 1
+- id: bariloche
+  ciudad: Bariloche
+  zona: Río Negro
+  pais: Argentina
+  region: Sudamérica
+  iso3: ARG
+  lat: -41.1
+  lon: -71.3
+  nivel_respaldo: 1
+- id: salta
+  ciudad: Salta
+  zona: Salta
+  pais: Argentina
+  region: Sudamérica
+  iso3: ARG
+  lat: -24.8
+  lon: -65.4
+  nivel_respaldo: 1
+- id: asuncion
+  ciudad: Asunción
+  zona: Central
+  pais: Paraguay
+  region: Sudamérica
+  iso3: PRY
+  lat: -25.3
+  lon: -57.6
+  nivel_respaldo: 1
+- id: montevideo
+  ciudad: Montevideo
+  zona: Montevideo
+  pais: Uruguay
+  region: Sudamérica
+  iso3: URY
+  lat: -34.9
+  lon: -56.2
+  nivel_respaldo: 2
+- id: punta_del_este
+  ciudad: Punta del Este
+  zona: Maldonado
+  pais: Uruguay
+  region: Sudamérica
+  iso3: URY
+  lat: -34.9
+  lon: -54.9
+  nivel_respaldo: 2
+- id: santiago
+  ciudad: Santiago
+  zona: Región Metropolitana
+  pais: Chile
+  region: Sudamérica
+  iso3: CHL
+  lat: -33.4
+  lon: -70.6
+  nivel_respaldo: 2
+- id: valparaiso
+  ciudad: Valparaíso
+  zona: Valparaíso
+  pais: Chile
+  region: Sudamérica
+  iso3: CHL
+  lat: -33.0
+  lon: -71.6
+  nivel_respaldo: 2
+- id: san_pedro_de_atacama
+  ciudad: San Pedro de Atacama
+  zona: Antofagasta
+  pais: Chile
+  region: Sudamérica
+  iso3: CHL
+  lat: -22.9
+  lon: -68.2
+  nivel_respaldo: 2
+- id: puerto_natales
+  ciudad: Puerto Natales
+  zona: Magallanes
+  pais: Chile
+  region: Sudamérica
+  iso3: CHL
+  lat: -51.7
+  lon: -72.5
+  nivel_respaldo: 2
+- id: lima
+  ciudad: Lima
+  zona: Lima
+  pais: Perú
+  region: Sudamérica
+  iso3: PER
+  lat: -12.0
+  lon: -77.0
+  nivel_respaldo: 2
+  nota: El VRAEM y la frontera con Colombia están en nivel 4, muy lejos de las rutas turísticas
+- id: cusco
+  ciudad: Cusco
+  zona: Cusco
+  pais: Perú
+  region: Sudamérica
+  iso3: PER
+  lat: -13.5
+  lon: -72.0
+  nivel_respaldo: 2
+- id: arequipa
+  ciudad: Arequipa
+  zona: Arequipa
+  pais: Perú
+  region: Sudamérica
+  iso3: PER
+  lat: -16.4
+  lon: -71.5
+  nivel_respaldo: 2
+- id: quito
+  ciudad: Quito
+  zona: Pichincha
+  pais: Ecuador
+  region: Sudamérica
+  iso3: ECU
+  lat: -0.2
+  lon: -78.5
+  nivel_respaldo: 2
+- id: cuenca
+  ciudad: Cuenca
+  zona: Azuay
+  pais: Ecuador
+  region: Sudamérica
+  iso3: ECU
+  lat: -2.9
+  lon: -79.0
+  nivel_respaldo: 2
+- id: guayaquil
+  ciudad: Guayaquil
+  zona: Guayas
+  pais: Ecuador
+  region: Sudamérica
+  iso3: ECU
+  lat: -2.2
+  lon: -79.9
+  nivel_manual: 3
+  nota: Guayas y las provincias costeras están en nivel 3 por crimen organizado
+- id: galapagos
+  ciudad: Galápagos
+  zona: Galápagos
+  pais: Ecuador
+  region: Sudamérica
+  iso3: ECU
+  lat: -0.7
+  lon: -90.3
+  nivel_manual: 1
+  nota: 'Nivel propio: Galápagos está a 1.000 km del continente y no comparte el perfil de riesgo del
+    resto de Ecuador'
+- id: la_paz
+  ciudad: La Paz
+  zona: La Paz
+  pais: Bolivia
+  region: Sudamérica
+  iso3: BOL
+  lat: -16.5
+  lon: -68.1
+  nivel_respaldo: 2
+- id: uyuni
+  ciudad: Uyuni
+  zona: Potosí
+  pais: Bolivia
+  region: Sudamérica
+  iso3: BOL
+  lat: -20.5
+  lon: -66.8
+  nivel_respaldo: 2
+- id: rio_de_janeiro
+  ciudad: Río de Janeiro
+  zona: Río de Janeiro
+  pais: Brasil
+  region: Sudamérica
+  iso3: BRA
+  lat: -22.9
+  lon: -43.2
+  nivel_respaldo: 2
+  nota: Las favelas y zonas a 150 km de fronteras terrestres están señaladas aparte
+- id: sao_paulo
+  ciudad: São Paulo
+  zona: São Paulo
+  pais: Brasil
+  region: Sudamérica
+  iso3: BRA
+  lat: -23.6
+  lon: -46.6
+  nivel_respaldo: 2
+- id: salvador_de_bahia
+  ciudad: Salvador de Bahía
+  zona: Bahía
+  pais: Brasil
+  region: Sudamérica
+  iso3: BRA
+  lat: -12.9
+  lon: -38.5
+  nivel_respaldo: 2
+- id: florianopolis
+  ciudad: Florianópolis
+  zona: Santa Catarina
+  pais: Brasil
+  region: Sudamérica
+  iso3: BRA
+  lat: -27.6
+  lon: -48.5
+  nivel_respaldo: 2
+- id: foz_de_iguazu
+  ciudad: Foz de Iguazú
+  zona: Paraná
+  pais: Brasil
+  region: Sudamérica
+  iso3: BRA
+  lat: -25.5
+  lon: -54.6
+  nivel_respaldo: 2
+- id: san_salvador
+  ciudad: San Salvador
+  zona: San Salvador
+  pais: El Salvador
+  region: Centroamérica y Caribe
+  iso3: SLV
+  lat: 13.7
+  lon: -89.2
+  nivel_respaldo: 1
+- id: el_tunco
+  ciudad: El Tunco
+  zona: La Libertad
+  pais: El Salvador
+  region: Centroamérica y Caribe
+  iso3: SLV
+  lat: 13.5
+  lon: -89.4
+  nivel_respaldo: 1
+- id: ciudad_de_panama
+  ciudad: Ciudad de Panamá
+  zona: Panamá
+  pais: Panamá
+  region: Centroamérica y Caribe
+  iso3: PAN
+  lat: 9.0
+  lon: -79.5
+  nivel_respaldo: 2
+  nota: El Darién está en nivel 4 y no se cruza por tierra bajo ninguna circunstancia
+- id: bocas_del_toro
+  ciudad: Bocas del Toro
+  zona: Bocas del Toro
+  pais: Panamá
+  region: Centroamérica y Caribe
+  iso3: PAN
+  lat: 9.3
+  lon: -82.2
+  nivel_respaldo: 2
+- id: san_jose
+  ciudad: San José
+  zona: San José
+  pais: Costa Rica
+  region: Centroamérica y Caribe
+  iso3: CRI
+  lat: 9.9
+  lon: -84.1
+  nivel_respaldo: 2
+- id: la_fortuna
+  ciudad: La Fortuna
+  zona: Alajuela
+  pais: Costa Rica
+  region: Centroamérica y Caribe
+  iso3: CRI
+  lat: 10.5
+  lon: -84.6
+  nivel_respaldo: 2
+- id: tamarindo
+  ciudad: Tamarindo
+  zona: Guanacaste
+  pais: Costa Rica
+  region: Centroamérica y Caribe
+  iso3: CRI
+  lat: 10.3
+  lon: -85.8
+  nivel_respaldo: 2
+- id: valladolid
+  ciudad: Valladolid
+  zona: Yucatán
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 20.7
+  lon: -88.2
+  nivel_manual: 1
+- id: campeche
+  ciudad: Campeche
+  zona: Campeche
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 19.8
+  lon: -90.5
+  nivel_manual: 1
+  nota: El otro estado mexicano en nivel 1
+- id: ciudad_de_mexico
+  ciudad: Ciudad de México
+  zona: CDMX
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 19.4
+  lon: -99.1
+  nivel_manual: 2
+  nota: Polanco, Roma, Condesa y Coyoacán son las zonas mejor vigiladas
+- id: playa_del_carmen
+  ciudad: Playa del Carmen
+  zona: Quintana Roo
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 20.6
+  lon: -87.1
+  nivel_manual: 2
+- id: tulum
+  ciudad: Tulum
+  zona: Quintana Roo
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 20.2
+  lon: -87.5
+  nivel_manual: 2
+- id: oaxaca
+  ciudad: Oaxaca
+  zona: Oaxaca
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 17.1
+  lon: -96.7
+  nivel_manual: 2
+- id: puebla
+  ciudad: Puebla
+  zona: Puebla
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 19.0
+  lon: -98.2
+  nivel_manual: 2
+- id: los_cabos
+  ciudad: Los Cabos
+  zona: Baja California Sur
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 22.9
+  lon: -109.9
+  nivel_manual: 2
+- id: la_paz_bcs
+  ciudad: La Paz (BCS)
+  zona: Baja California Sur
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 24.1
+  lon: -110.3
+  nivel_manual: 2
+- id: puerto_vallarta
+  ciudad: Puerto Vallarta
+  zona: Jalisco
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 20.6
+  lon: -105.2
+  nivel_manual: 3
+  nota: Jalisco es nivel 3, pero la zona hotelera se trata como excepción
+- id: guadalajara
+  ciudad: Guadalajara
+  zona: Jalisco
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 20.7
+  lon: -103.3
+  nivel_manual: 3
+- id: san_miguel_de_allende
+  ciudad: San Miguel de Allende
+  zona: Guanajuato
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 20.9
+  lon: -100.7
+  nivel_manual: 3
+  nota: Guanajuato es nivel 3; el centro histórico opera con normalidad
+- id: monterrey
+  ciudad: Monterrey
+  zona: Nuevo León
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 25.7
+  lon: -100.3
+  nivel_manual: 3
+  nota: Nivel 3 por el estado; San Pedro y el centro tienen seguridad reforzada
+- id: puerto_escondido
+  ciudad: Puerto Escondido
+  zona: Oaxaca
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 15.9
+  lon: -97.1
+  nivel_manual: 2
+- id: acapulco
+  ciudad: Acapulco
+  zona: Guerrero
+  pais: México
+  region: Centroamérica y Caribe
+  iso3: MEX
+  lat: 16.9
+  lon: -99.9
+  nivel_manual: 4
+  nota: 'Guerrero está en nivel 4: no viajar. Incluido solo como referencia'
+- id: punta_cana
+  ciudad: Punta Cana
+  zona: La Altagracia
+  pais: Rep. Dominicana
+  region: Centroamérica y Caribe
+  iso3: DOM
+  lat: 18.6
+  lon: -68.4
+  nivel_respaldo: 2
+- id: santo_domingo
+  ciudad: Santo Domingo
+  zona: Distrito Nacional
+  pais: Rep. Dominicana
+  region: Centroamérica y Caribe
+  iso3: DOM
+  lat: 18.5
+  lon: -69.9
+  nivel_respaldo: 2
+- id: samana
+  ciudad: Samaná
+  zona: Samaná
+  pais: Rep. Dominicana
+  region: Centroamérica y Caribe
+  iso3: DOM
+  lat: 19.2
+  lon: -69.3
+  nivel_respaldo: 2
+- id: la_habana
+  ciudad: La Habana
+  zona: La Habana
+  pais: Cuba
+  region: Centroamérica y Caribe
+  iso3: CUB
+  lat: 23.1
+  lon: -82.4
+  nivel_respaldo: 2
+  nota: Seguro médico obligatorio y escasez frecuente de efectivo y suministros
+- id: varadero
+  ciudad: Varadero
+  zona: Matanzas
+  pais: Cuba
+  region: Centroamérica y Caribe
+  iso3: CUB
+  lat: 23.2
+  lon: -81.2
+  nivel_respaldo: 2
+- id: kingston
+  ciudad: Kingston
+  zona: Surrey
+  pais: Jamaica
+  region: Centroamérica y Caribe
+  iso3: JAM
+  lat: 18.0
+  lon: -76.8
+  nivel_respaldo: 2
+- id: montego_bay
+  ciudad: Montego Bay
+  zona: Cornwall
+  pais: Jamaica
+  region: Centroamérica y Caribe
+  iso3: JAM
+  lat: 18.5
+  lon: -77.9
+  nivel_respaldo: 2
+- id: oranjestad
+  ciudad: Oranjestad
+  zona: Aruba
+  pais: Aruba
+  region: Centroamérica y Caribe
+  iso3: ABW
+  lat: 12.5
+  lon: -70.0
+  nivel_respaldo: 1
+- id: willemstad
+  ciudad: Willemstad
+  zona: Curazao
+  pais: Curazao
+  region: Centroamérica y Caribe
+  iso3: CUW
+  lat: 12.1
+  lon: -68.9
+  nivel_respaldo: 1
+- id: philipsburg
+  ciudad: Philipsburg
+  zona: Sint Maarten
+  pais: Sint Maarten
+  region: Centroamérica y Caribe
+  iso3: SXM
+  lat: 18.0
+  lon: -63.0
+  nivel_respaldo: 1
+- id: bridgetown
+  ciudad: Bridgetown
+  zona: Barbados
+  pais: Barbados
+  region: Centroamérica y Caribe
+  iso3: BRB
+  lat: 13.1
+  lon: -59.6
+  nivel_respaldo: 1
+- id: castries
+  ciudad: Castries
+  zona: Santa Lucía
+  pais: Santa Lucía
+  region: Centroamérica y Caribe
+  iso3: LCA
+  lat: 14.0
+  lon: -61.0
+  nivel_respaldo: 1
+- id: st_john_s
+  ciudad: St. John's
+  zona: Antigua
+  pais: Antigua y Barbuda
+  region: Centroamérica y Caribe
+  iso3: ATG
+  lat: 17.1
+  lon: -61.8
+  nivel_respaldo: 1
+- id: antigua_guatemala
+  ciudad: Antigua Guatemala
+  zona: Sacatepéquez
+  pais: Guatemala
+  region: Centroamérica y Caribe
+  iso3: GTM
+  lat: 14.6
+  lon: -90.7
+  nivel_respaldo: 3
+  nota: Guatemala está en nivel 3 a nivel nacional
+- id: roatan
+  ciudad: Roatán
+  zona: Islas de la Bahía
+  pais: Honduras
+  region: Centroamérica y Caribe
+  iso3: HND
+  lat: 16.3
+  lon: -86.5
+  nivel_respaldo: 3
+  nota: Honduras es nivel 3; Roatán tiene índices muy inferiores al continente
+- id: orlando
+  ciudad: Orlando
+  zona: Florida
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 28.5
+  lon: -81.4
+  nivel_manual: 0
+- id: nueva_york
+  ciudad: Nueva York
+  zona: Nueva York
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 40.7
+  lon: -74.0
+  nivel_manual: 0
+- id: washington_d_c
+  ciudad: Washington D.C.
+  zona: Distrito de Columbia
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 38.9
+  lon: -77.0
+  nivel_manual: 0
+- id: boston
+  ciudad: Boston
+  zona: Massachusetts
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 42.4
+  lon: -71.1
+  nivel_manual: 0
+- id: chicago
+  ciudad: Chicago
+  zona: Illinois
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 41.9
+  lon: -87.6
+  nivel_manual: 0
+- id: los_angeles
+  ciudad: Los Ángeles
+  zona: California
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 34.1
+  lon: -118.2
+  nivel_manual: 0
+- id: san_francisco
+  ciudad: San Francisco
+  zona: California
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 37.8
+  lon: -122.4
+  nivel_manual: 0
+- id: las_vegas
+  ciudad: Las Vegas
+  zona: Nevada
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 36.2
+  lon: -115.1
+  nivel_manual: 0
+- id: austin
+  ciudad: Austin
+  zona: Texas
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 30.3
+  lon: -97.7
+  nivel_manual: 0
+- id: houston
+  ciudad: Houston
+  zona: Texas
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 29.8
+  lon: -95.4
+  nivel_manual: 0
+- id: denver
+  ciudad: Denver
+  zona: Colorado
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 39.7
+  lon: -105.0
+  nivel_manual: 0
+- id: seattle
+  ciudad: Seattle
+  zona: Washington
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 47.6
+  lon: -122.3
+  nivel_manual: 0
+- id: san_juan
+  ciudad: San Juan
+  zona: Puerto Rico
+  pais: Estados Unidos
+  region: Norteamérica
+  iso3: USA
+  lat: 18.5
+  lon: -66.1
+  nivel_manual: 0
+  nota: 'Territorio de EE. UU.: requiere la misma visa B1/B2'
+- id: montreal
+  ciudad: Montreal
+  zona: Quebec
+  pais: Canadá
+  region: Norteamérica
+  iso3: CAN
+  lat: 45.5
+  lon: -73.6
+  nivel_respaldo: 1
+- id: ciudad_de_quebec
+  ciudad: Ciudad de Quebec
+  zona: Quebec
+  pais: Canadá
+  region: Norteamérica
+  iso3: CAN
+  lat: 46.8
+  lon: -71.2
+  nivel_respaldo: 1
+- id: ottawa
+  ciudad: Ottawa
+  zona: Ontario
+  pais: Canadá
+  region: Norteamérica
+  iso3: CAN
+  lat: 45.4
+  lon: -75.7
+  nivel_respaldo: 1
+- id: vancouver
+  ciudad: Vancouver
+  zona: Columbia Británica
+  pais: Canadá
+  region: Norteamérica
+  iso3: CAN
+  lat: 49.3
+  lon: -123.1
+  nivel_respaldo: 1
+- id: calgary
+  ciudad: Calgary
+  zona: Alberta
+  pais: Canadá
+  region: Norteamérica
+  iso3: CAN
+  lat: 51.0
+  lon: -114.1
+  nivel_respaldo: 1
+- id: oporto
+  ciudad: Oporto
+  zona: Oporto
+  pais: Portugal
+  region: Europa
+  iso3: PRT
+  lat: 41.1
+  lon: -8.6
+  nivel_respaldo: 1
+- id: faro
+  ciudad: Faro
+  zona: Algarve
+  pais: Portugal
+  region: Europa
+  iso3: PRT
+  lat: 37.0
+  lon: -7.9
+  nivel_respaldo: 1
+- id: funchal
+  ciudad: Funchal
+  zona: Madeira
+  pais: Portugal
+  region: Europa
+  iso3: PRT
+  lat: 32.6
+  lon: -16.9
+  nivel_respaldo: 1
+- id: sofia
+  ciudad: Sofía
+  zona: Sofía
+  pais: Bulgaria
+  region: Europa
+  iso3: BGR
+  lat: 42.7
+  lon: 23.3
+  nivel_respaldo: 1
+- id: plovdiv
+  ciudad: Plovdiv
+  zona: Plovdiv
+  pais: Bulgaria
+  region: Europa
+  iso3: BGR
+  lat: 42.1
+  lon: 24.7
+  nivel_respaldo: 1
+- id: bucarest
+  ciudad: Bucarest
+  zona: Bucarest
+  pais: Rumania
+  region: Europa
+  iso3: ROU
+  lat: 44.4
+  lon: 26.1
+  nivel_respaldo: 1
+- id: brasov
+  ciudad: Brasov
+  zona: Brasov
+  pais: Rumania
+  region: Europa
+  iso3: ROU
+  lat: 45.7
+  lon: 25.6
+  nivel_respaldo: 1
+- id: cracovia
+  ciudad: Cracovia
+  zona: Pequeña Polonia
+  pais: Polonia
+  region: Europa
+  iso3: POL
+  lat: 50.1
+  lon: 19.9
+  nivel_respaldo: 1
+- id: varsovia
+  ciudad: Varsovia
+  zona: Mazovia
+  pais: Polonia
+  region: Europa
+  iso3: POL
+  lat: 52.2
+  lon: 21.0
+  nivel_respaldo: 1
+- id: gdansk
+  ciudad: Gdansk
+  zona: Pomerania
+  pais: Polonia
+  region: Europa
+  iso3: POL
+  lat: 54.4
+  lon: 18.6
+  nivel_respaldo: 1
+- id: budapest
+  ciudad: Budapest
+  zona: Budapest
+  pais: Hungría
+  region: Europa
+  iso3: HUN
+  lat: 47.5
+  lon: 19.1
+  nivel_respaldo: 1
+- id: praga
+  ciudad: Praga
+  zona: Bohemia
+  pais: Chequia
+  region: Europa
+  iso3: CZE
+  lat: 50.1
+  lon: 14.4
+  nivel_respaldo: 1
+- id: liubliana
+  ciudad: Liubliana
+  zona: Liubliana
+  pais: Eslovenia
+  region: Europa
+  iso3: SVN
+  lat: 46.1
+  lon: 14.5
+  nivel_respaldo: 1
+- id: split
+  ciudad: Split
+  zona: Dalmacia
+  pais: Croacia
+  region: Europa
+  iso3: HRV
+  lat: 43.5
+  lon: 16.4
+  nivel_respaldo: 1
+- id: dubrovnik
+  ciudad: Dubrovnik
+  zona: Dalmacia
+  pais: Croacia
+  region: Europa
+  iso3: HRV
+  lat: 42.6
+  lon: 18.1
+  nivel_respaldo: 1
+- id: zagreb
+  ciudad: Zagreb
+  zona: Zagreb
+  pais: Croacia
+  region: Europa
+  iso3: HRV
+  lat: 45.8
+  lon: 16.0
+  nivel_respaldo: 1
+- id: atenas
+  ciudad: Atenas
+  zona: Ática
+  pais: Grecia
+  region: Europa
+  iso3: GRC
+  lat: 38.0
+  lon: 23.7
+  nivel_respaldo: 1
+- id: santorini
+  ciudad: Santorini
+  zona: Cícladas
+  pais: Grecia
+  region: Europa
+  iso3: GRC
+  lat: 36.4
+  lon: 25.4
+  nivel_respaldo: 1
+- id: creta
+  ciudad: Creta
+  zona: Creta
+  pais: Grecia
+  region: Europa
+  iso3: GRC
+  lat: 35.3
+  lon: 25.1
+  nivel_respaldo: 1
+- id: tallin
+  ciudad: Tallin
+  zona: Harju
+  pais: Estonia
+  region: Europa
+  iso3: EST
+  lat: 59.4
+  lon: 24.8
+  nivel_respaldo: 1
+- id: riga
+  ciudad: Riga
+  zona: Riga
+  pais: Letonia
+  region: Europa
+  iso3: LVA
+  lat: 56.9
+  lon: 24.1
+  nivel_respaldo: 1
+- id: vilna
+  ciudad: Vilna
+  zona: Vilna
+  pais: Lituania
+  region: Europa
+  iso3: LTU
+  lat: 54.7
+  lon: 25.3
+  nivel_respaldo: 1
+- id: valeta
+  ciudad: Valeta
+  zona: Malta
+  pais: Malta
+  region: Europa
+  iso3: MLT
+  lat: 35.9
+  lon: 14.5
+  nivel_respaldo: 1
+- id: viena
+  ciudad: Viena
+  zona: Viena
+  pais: Austria
+  region: Europa
+  iso3: AUT
+  lat: 48.2
+  lon: 16.4
+  nivel_respaldo: 1
+- id: salzburgo
+  ciudad: Salzburgo
+  zona: Salzburgo
+  pais: Austria
+  region: Europa
+  iso3: AUT
+  lat: 47.8
+  lon: 13.0
+  nivel_respaldo: 1
+- id: zurich
+  ciudad: Zúrich
+  zona: Zúrich
+  pais: Suiza
+  region: Europa
+  iso3: CHE
+  lat: 47.4
+  lon: 8.5
+  nivel_respaldo: 1
+- id: interlaken
+  ciudad: Interlaken
+  zona: Berna
+  pais: Suiza
+  region: Europa
+  iso3: CHE
+  lat: 46.7
+  lon: 7.9
+  nivel_respaldo: 1
+- id: oslo
+  ciudad: Oslo
+  zona: Oslo
+  pais: Noruega
+  region: Europa
+  iso3: NOR
+  lat: 59.9
+  lon: 10.8
+  nivel_respaldo: 1
+- id: bergen
+  ciudad: Bergen
+  zona: Vestland
+  pais: Noruega
+  region: Europa
+  iso3: NOR
+  lat: 60.4
+  lon: 5.3
+  nivel_respaldo: 1
+- id: reikiavik
+  ciudad: Reikiavik
+  zona: Capital
+  pais: Islandia
+  region: Europa
+  iso3: ISL
+  lat: 64.1
+  lon: -21.9
+  nivel_respaldo: 1
+- id: tiflis
+  ciudad: Tiflis
+  zona: Tiflis
+  pais: Georgia
+  region: Europa
+  iso3: GEO
+  lat: 41.7
+  lon: 44.8
+  nivel_respaldo: 1
+  nota: Abjasia y Osetia del Sur están en nivel 4 y son inaccesibles
+- id: batumi
+  ciudad: Batumi
+  zona: Adjara
+  pais: Georgia
+  region: Europa
+  iso3: GEO
+  lat: 41.6
+  lon: 41.6
+  nivel_respaldo: 1
+- id: kotor
+  ciudad: Kotor
+  zona: Kotor
+  pais: Montenegro
+  region: Europa
+  iso3: MNE
+  lat: 42.4
+  lon: 18.8
+  nivel_respaldo: 1
+- id: skopie
+  ciudad: Skopie
+  zona: Skopie
+  pais: Macedonia del Norte
+  region: Europa
+  iso3: MKD
+  lat: 42.0
+  lon: 21.4
+  nivel_respaldo: 1
+- id: dublin
+  ciudad: Dublín
+  zona: Leinster
+  pais: Irlanda
+  region: Europa
+  iso3: IRL
+  lat: 53.3
+  lon: -6.3
+  nivel_respaldo: 1
+- id: madrid
+  ciudad: Madrid
+  zona: Madrid
+  pais: España
+  region: Europa
+  iso3: ESP
+  lat: 40.4
+  lon: -3.7
+  nivel_respaldo: 2
+- id: barcelona
+  ciudad: Barcelona
+  zona: Cataluña
+  pais: España
+  region: Europa
+  iso3: ESP
+  lat: 41.4
+  lon: 2.2
+  nivel_respaldo: 2
+  nota: Carterismo intenso en Las Ramblas y el metro
+- id: valencia
+  ciudad: Valencia
+  zona: Valencia
+  pais: España
+  region: Europa
+  iso3: ESP
+  lat: 39.5
+  lon: -0.4
+  nivel_respaldo: 2
+- id: sevilla
+  ciudad: Sevilla
+  zona: Andalucía
+  pais: España
+  region: Europa
+  iso3: ESP
+  lat: 37.4
+  lon: -6.0
+  nivel_respaldo: 2
+- id: malaga
+  ciudad: Málaga
+  zona: Andalucía
+  pais: España
+  region: Europa
+  iso3: ESP
+  lat: 36.7
+  lon: -4.4
+  nivel_respaldo: 2
+- id: palma_de_mallorca
+  ciudad: Palma de Mallorca
+  zona: Baleares
+  pais: España
+  region: Europa
+  iso3: ESP
+  lat: 39.6
+  lon: 2.7
+  nivel_respaldo: 2
+- id: roma
+  ciudad: Roma
+  zona: Lacio
+  pais: Italia
+  region: Europa
+  iso3: ITA
+  lat: 41.9
+  lon: 12.5
+  nivel_respaldo: 2
+- id: florencia
+  ciudad: Florencia
+  zona: Toscana
+  pais: Italia
+  region: Europa
+  iso3: ITA
+  lat: 43.8
+  lon: 11.3
+  nivel_respaldo: 2
+- id: venecia
+  ciudad: Venecia
+  zona: Véneto
+  pais: Italia
+  region: Europa
+  iso3: ITA
+  lat: 45.4
+  lon: 12.3
+  nivel_respaldo: 2
+  nota: Tasa de acceso a la ciudad en días pico
+- id: milan
+  ciudad: Milán
+  zona: Lombardía
+  pais: Italia
+  region: Europa
+  iso3: ITA
+  lat: 45.5
+  lon: 9.2
+  nivel_respaldo: 2
+- id: napoles
+  ciudad: Nápoles
+  zona: Campania
+  pais: Italia
+  region: Europa
+  iso3: ITA
+  lat: 40.9
+  lon: 14.3
+  nivel_respaldo: 2
+- id: palermo
+  ciudad: Palermo
+  zona: Sicilia
+  pais: Italia
+  region: Europa
+  iso3: ITA
+  lat: 38.1
+  lon: 13.4
+  nivel_respaldo: 2
+- id: paris
+  ciudad: París
+  zona: Isla de Francia
+  pais: Francia
+  region: Europa
+  iso3: FRA
+  lat: 48.9
+  lon: 2.4
+  nivel_respaldo: 2
+- id: niza
+  ciudad: Niza
+  zona: Costa Azul
+  pais: Francia
+  region: Europa
+  iso3: FRA
+  lat: 43.7
+  lon: 7.3
+  nivel_respaldo: 2
+- id: lyon
+  ciudad: Lyon
+  zona: Auvernia-Ródano
+  pais: Francia
+  region: Europa
+  iso3: FRA
+  lat: 45.8
+  lon: 4.8
+  nivel_respaldo: 2
+- id: berlin
+  ciudad: Berlín
+  zona: Berlín
+  pais: Alemania
+  region: Europa
+  iso3: DEU
+  lat: 52.5
+  lon: 13.4
+  nivel_respaldo: 2
+- id: munich
+  ciudad: Múnich
+  zona: Baviera
+  pais: Alemania
+  region: Europa
+  iso3: DEU
+  lat: 48.1
+  lon: 11.6
+  nivel_respaldo: 2
+- id: hamburgo
+  ciudad: Hamburgo
+  zona: Hamburgo
+  pais: Alemania
+  region: Europa
+  iso3: DEU
+  lat: 53.6
+  lon: 10.0
+  nivel_respaldo: 2
+- id: amsterdam
+  ciudad: Ámsterdam
+  zona: Holanda Septentrional
+  pais: Países Bajos
+  region: Europa
+  iso3: NLD
+  lat: 52.4
+  lon: 4.9
+  nivel_respaldo: 2
+- id: londres
+  ciudad: Londres
+  zona: Gran Londres
+  pais: Reino Unido
+  region: Europa
+  iso3: GBR
+  lat: 51.5
+  lon: -0.1
+  nivel_respaldo: 2
+- id: edimburgo
+  ciudad: Edimburgo
+  zona: Escocia
+  pais: Reino Unido
+  region: Europa
+  iso3: GBR
+  lat: 55.9
+  lon: -3.2
+  nivel_respaldo: 2
+- id: tirana
+  ciudad: Tirana
+  zona: Tirana
+  pais: Albania
+  region: Europa
+  iso3: ALB
+  lat: 41.3
+  lon: 19.8
+  nivel_respaldo: 2
+- id: belgrado
+  ciudad: Belgrado
+  zona: Belgrado
+  pais: Serbia
+  region: Europa
+  iso3: SRB
+  lat: 44.8
+  lon: 20.5
+  nivel_respaldo: 2
+- id: estambul
+  ciudad: Estambul
+  zona: Mármara
+  pais: Turquía
+  region: Europa
+  iso3: TUR
+  lat: 41.0
+  lon: 29.0
+  nivel_respaldo: 2
+  nota: Las provincias del sureste, en la frontera con Siria e Irak, están en nivel 4
+- id: capadocia
+  ciudad: Capadocia
+  zona: Nevsehir
+  pais: Turquía
+  region: Europa
+  iso3: TUR
+  lat: 38.6
+  lon: 34.8
+  nivel_respaldo: 2
+- id: antalya
+  ciudad: Antalya
+  zona: Antalya
+  pais: Turquía
+  region: Europa
+  iso3: TUR
+  lat: 36.9
+  lon: 30.7
+  nivel_respaldo: 2
+- id: kuala_lumpur
+  ciudad: Kuala Lumpur
+  zona: Territorio Federal
+  pais: Malasia
+  region: Asia y Pacífico
+  iso3: MYS
+  lat: 3.1
+  lon: 101.7
+  nivel_respaldo: 1
+  nota: El este de Sabah está señalado aparte por riesgo de secuestro
+- id: penang
+  ciudad: Penang
+  zona: Penang
+  pais: Malasia
+  region: Asia y Pacífico
+  iso3: MYS
+  lat: 5.4
+  lon: 100.3
+  nivel_respaldo: 1
+- id: hanoi
+  ciudad: Hanói
+  zona: Hanói
+  pais: Vietnam
+  region: Asia y Pacífico
+  iso3: VNM
+  lat: 21.0
+  lon: 105.9
+  nivel_respaldo: 1
+- id: da_nang
+  ciudad: Da Nang
+  zona: Da Nang
+  pais: Vietnam
+  region: Asia y Pacífico
+  iso3: VNM
+  lat: 16.1
+  lon: 108.2
+  nivel_respaldo: 1
+- id: ciudad_ho_chi_minh
+  ciudad: Ciudad Ho Chi Minh
+  zona: Ho Chi Minh
+  pais: Vietnam
+  region: Asia y Pacífico
+  iso3: VNM
+  lat: 10.8
+  lon: 106.7
+  nivel_respaldo: 1
+- id: seul
+  ciudad: Seúl
+  zona: Seúl
+  pais: Corea del Sur
+  region: Asia y Pacífico
+  iso3: KOR
+  lat: 37.6
+  lon: 127.0
+  nivel_respaldo: 1
+- id: busan
+  ciudad: Busan
+  zona: Busan
+  pais: Corea del Sur
+  region: Asia y Pacífico
+  iso3: KOR
+  lat: 35.2
+  lon: 129.1
+  nivel_respaldo: 1
+- id: tokio
+  ciudad: Tokio
+  zona: Kanto
+  pais: Japón
+  region: Asia y Pacífico
+  iso3: JPN
+  lat: 35.7
+  lon: 139.7
+  nivel_respaldo: 1
+- id: kioto
+  ciudad: Kioto
+  zona: Kansai
+  pais: Japón
+  region: Asia y Pacífico
+  iso3: JPN
+  lat: 35.0
+  lon: 135.8
+  nivel_respaldo: 1
+- id: osaka
+  ciudad: Osaka
+  zona: Kansai
+  pais: Japón
+  region: Asia y Pacífico
+  iso3: JPN
+  lat: 34.7
+  lon: 135.5
+  nivel_respaldo: 1
+- id: taipei
+  ciudad: Taipéi
+  zona: Taipéi
+  pais: Taiwán
+  region: Asia y Pacífico
+  iso3: TWN
+  lat: 25.0
+  lon: 121.6
+  nivel_respaldo: 1
+- id: singapur
+  ciudad: Singapur
+  zona: Singapur
+  pais: Singapur
+  region: Asia y Pacífico
+  iso3: SGP
+  lat: 1.4
+  lon: 103.8
+  nivel_respaldo: 1
+- id: samarcanda
+  ciudad: Samarcanda
+  zona: Samarcanda
+  pais: Uzbekistán
+  region: Asia y Pacífico
+  iso3: UZB
+  lat: 39.7
+  lon: 67.0
+  nivel_respaldo: 1
+- id: ulan_bator
+  ciudad: Ulán Bator
+  zona: Ulán Bator
+  pais: Mongolia
+  region: Asia y Pacífico
+  iso3: MNG
+  lat: 47.9
+  lon: 106.9
+  nivel_respaldo: 1
+- id: sidney
+  ciudad: Sídney
+  zona: Nueva Gales del Sur
+  pais: Australia
+  region: Asia y Pacífico
+  iso3: AUS
+  lat: -33.9
+  lon: 151.2
+  nivel_respaldo: 1
+- id: melbourne
+  ciudad: Melbourne
+  zona: Victoria
+  pais: Australia
+  region: Asia y Pacífico
+  iso3: AUS
+  lat: -37.8
+  lon: 145.0
+  nivel_respaldo: 1
+- id: cairns
+  ciudad: Cairns
+  zona: Queensland
+  pais: Australia
+  region: Asia y Pacífico
+  iso3: AUS
+  lat: -16.9
+  lon: 145.8
+  nivel_respaldo: 1
+- id: auckland
+  ciudad: Auckland
+  zona: Auckland
+  pais: Nueva Zelanda
+  region: Asia y Pacífico
+  iso3: NZL
+  lat: -36.9
+  lon: 174.8
+  nivel_respaldo: 1
+- id: queenstown
+  ciudad: Queenstown
+  zona: Otago
+  pais: Nueva Zelanda
+  region: Asia y Pacífico
+  iso3: NZL
+  lat: -45.0
+  lon: 168.7
+  nivel_respaldo: 1
+- id: nadi
+  ciudad: Nadi
+  zona: Viti Levu
+  pais: Fiyi
+  region: Asia y Pacífico
+  iso3: FJI
+  lat: -17.8
+  lon: 177.4
+  nivel_respaldo: 1
+- id: manila
+  ciudad: Manila
+  zona: Región Capital
+  pais: Filipinas
+  region: Asia y Pacífico
+  iso3: PHL
+  lat: 14.6
+  lon: 121.0
+  nivel_respaldo: 2
+  nota: Mindanao y el archipiélago de Sulú están en nivel 4
+- id: el_nido
+  ciudad: El Nido
+  zona: Palawan
+  pais: Filipinas
+  region: Asia y Pacífico
+  iso3: PHL
+  lat: 11.2
+  lon: 119.4
+  nivel_respaldo: 2
+- id: cebu
+  ciudad: Cebú
+  zona: Cebú
+  pais: Filipinas
+  region: Asia y Pacífico
+  iso3: PHL
+  lat: 10.3
+  lon: 123.9
+  nivel_respaldo: 2
+- id: bali
+  ciudad: Bali
+  zona: Bali
+  pais: Indonesia
+  region: Asia y Pacífico
+  iso3: IDN
+  lat: -8.7
+  lon: 115.2
+  nivel_respaldo: 2
+  nota: Papúa central está en nivel 4; Bali no tiene relación con esa zona
+- id: yogyakarta
+  ciudad: Yogyakarta
+  zona: Java Central
+  pais: Indonesia
+  region: Asia y Pacífico
+  iso3: IDN
+  lat: -7.8
+  lon: 110.4
+  nivel_respaldo: 2
+- id: chiang_mai
+  ciudad: Chiang Mai
+  zona: Chiang Mai
+  pais: Tailandia
+  region: Asia y Pacífico
+  iso3: THA
+  lat: 18.8
+  lon: 99.0
+  nivel_respaldo: 2
+- id: phuket
+  ciudad: Phuket
+  zona: Phuket
+  pais: Tailandia
+  region: Asia y Pacífico
+  iso3: THA
+  lat: 7.9
+  lon: 98.4
+  nivel_respaldo: 2
+- id: delhi
+  ciudad: Delhi
+  zona: Delhi
+  pais: India
+  region: Asia y Pacífico
+  iso3: IND
+  lat: 28.6
+  lon: 77.2
+  nivel_respaldo: 2
+  nota: Jammu y Cachemira y la frontera con Pakistán están en nivel 4
+- id: goa
+  ciudad: Goa
+  zona: Goa
+  pais: India
+  region: Asia y Pacífico
+  iso3: IND
+  lat: 15.3
+  lon: 74.0
+  nivel_respaldo: 2
+- id: colombo
+  ciudad: Colombo
+  zona: Occidental
+  pais: Sri Lanka
+  region: Asia y Pacífico
+  iso3: LKA
+  lat: 6.9
+  lon: 79.9
+  nivel_respaldo: 2
+- id: male
+  ciudad: Malé
+  zona: Kaafu
+  pais: Maldivas
+  region: Asia y Pacífico
+  iso3: MDV
+  lat: 4.2
+  lon: 73.5
+  nivel_respaldo: 2
+- id: dubai
+  ciudad: Dubái
+  zona: Dubái
+  pais: E.A.U.
+  region: Asia y Pacífico
+  iso3: ARE
+  lat: 25.2
+  lon: 55.3
+  nivel_respaldo: 3
+  nota: Emiratos pasó a nivel 3 en marzo de 2026
+- id: abu_dabi
+  ciudad: Abu Dabi
+  zona: Abu Dabi
+  pais: E.A.U.
+  region: Asia y Pacífico
+  iso3: ARE
+  lat: 24.5
+  lon: 54.4
+  nivel_respaldo: 3
+  nota: Emiratos pasó a nivel 3 en marzo de 2026
+- id: marrakech
+  ciudad: Marrakech
+  zona: Marrakech-Safi
+  pais: Marruecos
+  region: África
+  iso3: MAR
+  lat: 31.6
+  lon: -8.0
+  nivel_respaldo: 2
+- id: fez
+  ciudad: Fez
+  zona: Fez-Mequinez
+  pais: Marruecos
+  region: África
+  iso3: MAR
+  lat: 34.0
+  lon: -5.0
+  nivel_respaldo: 2
+- id: chefchauen
+  ciudad: Chefchauen
+  zona: Tánger-Tetuán
+  pais: Marruecos
+  region: África
+  iso3: MAR
+  lat: 35.2
+  lon: -5.3
+  nivel_respaldo: 2
+- id: el_cairo
+  ciudad: El Cairo
+  zona: El Cairo
+  pais: Egipto
+  region: África
+  iso3: EGY
+  lat: 30.0
+  lon: 31.2
+  nivel_respaldo: 2
+  nota: El Sinaí y el desierto occidental están en nivel 4
+- id: luxor
+  ciudad: Luxor
+  zona: Luxor
+  pais: Egipto
+  region: África
+  iso3: EGY
+  lat: 25.7
+  lon: 32.6
+  nivel_respaldo: 2
+- id: dakar
+  ciudad: Dakar
+  zona: Dakar
+  pais: Senegal
+  region: África
+  iso3: SEN
+  lat: 14.7
+  lon: -17.5
+  nivel_respaldo: 1
+- id: ciudad_del_cabo
+  ciudad: Ciudad del Cabo
+  zona: Cabo Occidental
+  pais: Sudáfrica
+  region: África
+  iso3: ZAF
+  lat: -33.9
+  lon: 18.4
+  nivel_respaldo: 2
+  nota: Los municipios periféricos tienen niveles de crimen muy superiores al centro
+- id: johannesburgo
+  ciudad: Johannesburgo
+  zona: Gauteng
+  pais: Sudáfrica
+  region: África
+  iso3: ZAF
+  lat: -26.2
+  lon: 28.0
+  nivel_respaldo: 2
+- id: zanzibar
+  ciudad: Zanzíbar
+  zona: Zanzíbar
+  pais: Tanzania
+  region: África
+  iso3: TZA
+  lat: -6.2
+  lon: 39.2
+  nivel_respaldo: 3
+  nota: Tanzania está en nivel 3 a nivel nacional
+- id: mahe
+  ciudad: Mahé
+  zona: Mahé
+  pais: Seychelles
+  region: África
+  iso3: SYC
+  lat: -4.6
+  lon: 55.5
+  nivel_respaldo: 1

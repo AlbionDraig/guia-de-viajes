@@ -1,0 +1,112 @@
+"""
+Descarga los niveles de alerta del Departamento de Estado de EE. UU.
+
+Fuente primaria : https://cadataapi.state.gov/api/TravelAdvisories   (JSON oficial)
+Fuente de respaldo: https://travel.state.gov/_res/rss/TAsTWs.xml      (RSS oficial)
+
+Salida: data/generado/alertas.json
+"""
+import re
+import sys
+from pathlib import Path
+
+import yaml
+from salida import ahora, guardar_json
+from sesion import sesion_con_reintentos
+
+RAIZ = Path(__file__).resolve().parents[1]
+SALIDA = RAIZ / "data" / "generado" / "alertas.json"
+MAPA_ISO = RAIZ / "data" / "paises_iso.yml"
+
+API = "https://cadataapi.state.gov/api/TravelAdvisories"
+RSS = "https://travel.state.gov/_res/rss/TAsTWs.xml"
+UA = {"User-Agent": "viajes-desde-bogota/1.0 (proyecto personal)"}
+SESION = sesion_con_reintentos()
+
+# "Mexico - Level 2: Exercise Increased Caution"
+PATRON = re.compile(r"^(.*?)\s*[-–]\s*Level\s*(\d)", re.I)
+
+
+def nivel_desde_titulo(titulo: str):
+    m = PATRON.match(titulo.strip())
+    if not m:
+        return None, None
+    return m.group(1).strip(), int(m.group(2))
+
+
+def desde_api():
+    r = SESION.get(API, headers=UA, timeout=30)
+    r.raise_for_status()
+    datos = r.json()
+    filas = datos if isinstance(datos, list) else datos.get("value", datos.get("data", []))
+    salida = []
+    for it in filas:
+        titulo = it.get("Title") or it.get("title") or ""
+        pais, nivel = nivel_desde_titulo(titulo)
+        if not nivel:
+            continue
+        salida.append({
+            "pais": pais,
+            "nivel": nivel,
+            "fecha": it.get("PubDate") or it.get("pubDate") or "",
+            "url": it.get("Link") or it.get("link") or "",
+        })
+    return salida
+
+
+def desde_rss():
+    import xml.etree.ElementTree as ET
+    r = SESION.get(RSS, headers=UA, timeout=30)
+    r.raise_for_status()
+    raiz = ET.fromstring(r.content)
+    salida = []
+    for item in raiz.iter("item"):
+        titulo = (item.findtext("title") or "").strip()
+        pais, nivel = nivel_desde_titulo(titulo)
+        if not nivel:
+            continue
+        salida.append({
+            "pais": pais,
+            "nivel": nivel,
+            "fecha": (item.findtext("pubDate") or "").strip(),
+            "url": (item.findtext("link") or "").strip(),
+        })
+    return salida
+
+
+def main():
+    try:
+        filas = desde_api()
+        fuente = "cadataapi"
+        if len(filas) < 100:
+            raise ValueError(f"la API devolvió solo {len(filas)} registros")
+    except Exception as e:                       # noqa: BLE001
+        print(f"[aviso] API no disponible ({e}); usando el RSS", file=sys.stderr)
+        filas = desde_rss()
+        fuente = "rss"
+
+    if len(filas) < 100:
+        sys.exit(f"[error] solo se obtuvieron {len(filas)} alertas; se esperaban 200+. Se aborta "
+                 f"para no sobrescribir datos buenos con datos incompletos.")
+
+    # nombre en inglés -> ISO3, para poder pintar el mapa
+    iso = yaml.safe_load(MAPA_ISO.read_text(encoding="utf-8")) if MAPA_ISO.exists() else {}
+    sin_iso = []
+    for f in filas:
+        f["iso3"] = iso.get(f["pais"])
+        if not f["iso3"]:
+            sin_iso.append(f["pais"])
+
+    doc = {
+        "actualizado": ahora(),
+        "fuente": fuente,
+        "total": len(filas),
+        "sin_iso": sorted(set(sin_iso)),
+        "alertas": sorted(filas, key=lambda x: x["pais"]),
+    }
+    guardar_json(SALIDA, doc)
+    print(f"OK · {len(filas)} alertas desde {fuente} · {len(set(sin_iso))} países sin ISO3")
+
+
+if __name__ == "__main__":
+    main()

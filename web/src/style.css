@@ -1,0 +1,290 @@
+  :root{
+    /* Marca y neutrales — paleta clara, profesional */
+    --brand:#2454E0; --brand-dark:#1B3FB8; --brand-soft:#EAEFFC;
+    --ink:#0F172A; --ink-soft:#55617A; --ink-faint:#8592A8;
+    --bg:#F5F6FA; --card:#FFFFFF; --line:#E3E7F0;
+    --deep:#0B1220; /* fondo oscuro, solo para la superficie del mapa */
+
+    /* Niveles de alerta — reconocibles, pero coherentes con la paleta clara */
+    --n1:#16A34A; --n1-bg:#E9F8EF;
+    --n2:#B45309; --n2-bg:#FDF3E2;
+    --n3:#DC2626; --n3-bg:#FCEAEA;
+    --n4:#7C2D2D; --n4-bg:#F4E4E4;
+    --nx:#64748B; --nx-bg:#EEF1F5;
+
+    --radius:12px; --radius-sm:8px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 16px rgba(15,23,42,.06);
+
+    --font-sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  /* Mientras se arrastra el mapa (Mapa.jsx la agrega/quita en body), nada en
+     la página debe quedar seleccionable — si el arrastre se sale del mapa
+     (ej. hacia la leyenda de abajo), el navegador igual intenta seleccionar
+     texto ahí si no se bloquea a este nivel. */
+  body.arrastrando-mapa{user-select:none;-webkit-user-select:none;}
+  body{background:var(--bg);color:var(--ink);
+    font-family:var(--font-sans);
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 40px;}
+  /* La última sección no necesita su propio margen inferior — el padding de
+     .wrap ya separa el contenido del footer; sumar los dos dejaba un hueco
+     grande e innecesario antes del pie de página. */
+  .wrap > section:last-of-type{margin-bottom:0;}
+
+  /* ===== ENCABEZADO ===== */
+  .cover{background:var(--deep);color:#fff;margin:0 0 32px;padding:52px 18px 44px;}
+  .cover-inner{max-width:1180px;margin:0 auto;}
+  .eyebrow{font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.03em;
+    text-transform:uppercase;color:#8FA6E0;margin:0 0 14px;}
+  h1{font-family:var(--font-sans);font-weight:700;font-size:clamp(30px,5vw,50px);
+    line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;max-width:18ch;color:#fff;}
+  h1 em{font-style:normal;color:#7FA0F5;}
+  .lede{max-width:64ch;color:#B9C3DC;font-size:17px;line-height:1.6;margin:0;}
+
+  /* ===== CONTROLES ===== */
+  /* Pegados arriba al hacer scroll, para no tener que volver hasta el tope
+     de la página cada vez que se quiere cambiar un filtro. Dos filas fijas
+     en vez de un solo flex-wrap: antes "Restablecer filtros" caía en la fila
+     que le tocara según el ancho disponible, dejando huecos irregulares. */
+  .controls{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin:0 0 24px;box-shadow:var(--shadow);
+    position:sticky;top:12px;z-index:20;}
+  .controls-filtros{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;}
+  .controls-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px 16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+  .controls-footer .btn-clear{margin:0;}
+  .ctrl label{display:block;font-family:var(--font-sans);font-size:12.5px;font-weight:500;
+    color:var(--ink-soft);margin-bottom:7px;}
+  .ctrl input{font-family:var(--font-sans);font-size:14px;font-weight:500;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+    width:120px;padding:9px 10px;}
+  .ctrl input.sm{width:66px;}
+  .ctrl input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
+  .seg{display:flex;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);
+    border-radius:var(--radius-sm);padding:3px;gap:2px;}
+  .seg button{font-family:var(--font-sans);font-size:13px;font-weight:500;
+    padding:7px 12px;background:transparent;color:var(--ink-soft);
+    border:none;border-radius:6px;cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600;
+    box-shadow:0 1px 2px rgba(15,23,42,.08);}
+  .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+  .count{font-family:var(--font-sans);font-size:13px;color:var(--ink-soft);}
+  .partyline{font-family:var(--font-sans);font-size:13.5px;color:var(--brand-dark);
+    background:var(--brand-soft);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:10px 14px;margin:0 0 24px;}
+  .partyline b{color:var(--brand-dark);}
+
+  /* ===== PESTAÑAS ===== */
+  /* Mapa / Comparador / Todas las ciudades son paneles separados — solo uno
+     visible a la vez — en vez de un solo scroll largo con todo junto. */
+  .tabbar{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:5px;margin:0 0 8px;box-shadow:var(--shadow);}
+  .tabbar button{flex:1;min-width:140px;font-family:var(--font-sans);font-size:14px;font-weight:600;
+    padding:11px 16px;background:transparent;color:var(--ink-soft);
+    border:none;border-radius:var(--radius-sm);cursor:pointer;}
+  .tabbar button:hover:not([aria-selected="true"]){background:var(--bg);color:var(--ink);}
+  .tabbar button[aria-selected="true"]{background:var(--brand);color:#fff;}
+  .tabbar button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+  [role="tabpanel"] > section:first-child{border-top:none;padding-top:0;}
+
+  section{margin:0 0 48px;padding-top:28px;border-top:1px solid var(--line);}
+  h2{font-family:var(--font-sans);font-weight:700;
+    font-size:clamp(20px,3vw,26px);letter-spacing:-.01em;line-height:1.2;
+    margin:0 0 6px;color:var(--ink);}
+  .sub{color:var(--ink-soft);font-size:14px;margin:0 0 20px;max-width:70ch;}
+
+  /* ===== MAPA ===== */
+  /* Nada dentro de la sección del mapa debería quedar seleccionable — ni el
+     mapa mismo, ni la leyenda, ni el título/textos de alrededor. Cubre toda
+     la sección (no solo .mapshell) para que un doble clic o un arrastre que
+     se salga un poco del cuadro del mapa no siga seleccionando texto. */
+  .mapa-seccion{user-select:none;-webkit-user-select:none;}
+  .mapshell{position:relative;background:var(--deep);border-radius:var(--radius) var(--radius) 0 0;
+    overflow:hidden;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;}
+  #map{display:block;width:100%;height:clamp(380px,60vh,620px);cursor:grab;touch-action:none;}
+  @supports (height:100dvh){ #map{height:clamp(380px,60dvh,620px);} }
+  #map.drag{cursor:grabbing;}
+  .land{fill:#233A5C;stroke:var(--deep);stroke-width:.4;vector-effect:non-scaling-stroke;}
+  /* Anillo claro (no oscuro) alrededor de cada punto: un marcador del mismo
+     color que el país detrás se perdía; así siempre queda un borde que
+     contrasta, sea cual sea el color debajo. La sombra lo separa del mapa. */
+  .mk{cursor:pointer;transition:transform .12s ease;transform-box:fill-box;transform-origin:center;}
+  .mk:hover{transform:scale(1.45);}
+  .mk circle{stroke:rgba(255,255,255,.75);stroke-width:1.3;vector-effect:non-scaling-stroke;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+  .mk.sel circle{stroke:#7FA0F5;stroke-width:2.8;}
+  /* Fondo sólido (no rgba translúcido) — sobre el mapa, un país claro
+     detrás dejaba estos botones casi ilegibles. */
+  .maptools{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:5;}
+  .maptools button{width:34px;height:34px;background:#182642;color:#C7D2E6;
+    border:1px solid #2C3D60;border-radius:8px;font-family:var(--font-sans);font-size:16px;
+    cursor:pointer;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+  .maptools button:hover{background:#243458;color:#fff;}
+  .zones{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:5;max-width:72%;}
+  .zones button{background:#182642;color:#C7D2E6;border:1px solid #2C3D60;
+    font-family:var(--font-sans);font-size:11.5px;font-weight:500;
+    border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+  .zones button:hover{background:#243458;color:#fff;}
+  #tip{position:absolute;pointer-events:none;z-index:9;background:var(--card);color:var(--ink);
+    border-radius:var(--radius-sm);border:1px solid var(--line);padding:14px 16px;font-size:13px;
+    max-width:290px;display:none;box-shadow:0 10px 28px rgba(15,23,42,.2);}
+  #tip > b{font-family:var(--font-sans);font-weight:600;font-size:14.5px;display:block;margin-bottom:2px;}
+  #tip .tip-sub{font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);margin-bottom:9px;}
+  #tip .tip-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;
+    border-bottom:1px solid var(--line);}
+  #tip .tip-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    font-family:var(--font-sans);font-size:12.5px;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;padding:2px 0;}
+  #tip .tip-row b{color:var(--ink);font-weight:600;}
+  #tip .tip-highlight{margin-top:5px;padding-top:8px;border-top:1px solid var(--line);}
+  #tip .tip-highlight b{color:var(--brand-dark);font-size:13.5px;}
+  #tip .warn{color:var(--n3);font-size:12px;margin-top:9px;}
+  /* Visualmente es una sola pieza con el mapa (sin borde entre ambos), pero
+     en el DOM está fuera de .mapshell — así que necesita su propio
+     user-select:none; si no, un doble clic ahí (sin arrastrar nada) seguía
+     seleccionando texto, porque solo estaba protegido el mapa en sí. */
+  .maplegend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 16px;background:var(--card);
+    border:1px solid var(--line);border-top:none;border-radius:0 0 var(--radius) var(--radius);
+    font-size:13px;user-select:none;-webkit-user-select:none;}
+  .maplegend span{display:flex;align-items:center;gap:7px;color:var(--ink-soft);}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;}
+  .hint{font-family:var(--font-sans);font-size:12.5px;color:var(--ink-faint);margin:12px 0 0;}
+
+  /* ===== COMPARADOR ===== */
+  .picker{margin:0 0 12px;}
+  .picker-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-sans);font-size:13px;
+    font-weight:500;padding:6px 10px 6px 13px;border-radius:999px;border:1px solid var(--brand);
+    background:var(--brand-soft);color:var(--brand-dark);cursor:pointer;}
+  .chip .x{font-size:15px;line-height:1;opacity:.6;}
+  .chip:hover .x{opacity:1;}
+  .chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+  /* Combobox de búsqueda-y-selección, compartido por el picker del
+     comparador y el buscador principal de arriba. */
+  .combo{position:relative;max-width:420px;}
+  .combo input{width:100%;font-family:var(--font-sans);font-size:14px;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;}
+  .combo input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
+  .combo input:disabled{background:var(--bg);color:var(--ink-faint);cursor:not-allowed;}
+  .combo-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:6;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+    box-shadow:0 10px 28px rgba(15,23,42,.14);max-height:260px;overflow-y:auto;}
+  .combo-hint{padding:7px 12px;font-family:var(--font-sans);font-size:11px;font-weight:600;
+    letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint);
+    background:var(--bg);border-bottom:1px solid var(--line);}
+  .combo-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;
+    text-align:left;font-family:var(--font-sans);padding:9px 12px;background:none;border:none;
+    border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;color:var(--ink);}
+  .combo-item:last-child{border-bottom:none;}
+  .combo-item:hover,.combo-item.active,.combo-item:focus-visible{background:var(--brand-soft);outline:none;}
+  .combo-item small{color:var(--ink-faint);font-size:12px;}
+  .combo-empty{padding:12px;font-size:13px;color:var(--ink-faint);}
+  .btn-clear{display:inline-flex;align-items:center;font-family:var(--font-sans);font-size:13px;
+    font-weight:500;padding:8px 14px;background:var(--card);color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer;margin:0 0 14px;}
+  .btn-clear:hover{border-color:var(--ink-faint);color:var(--ink);background:var(--bg);}
+  .btn-clear:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+  .cmp-empty{background:var(--bg);border:1px dashed var(--line);border-radius:var(--radius);
+    padding:32px 18px;text-align:center;color:var(--ink-soft);font-size:14px;}
+  .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+  .cmp{border-collapse:collapse;width:100%;min-width:600px;font-size:13.5px;}
+  .cmp th{background:var(--bg);color:var(--ink);padding:12px;text-align:left;
+    font-family:var(--font-sans);font-weight:600;font-size:13px;
+    border-bottom:1px solid var(--line);vertical-align:bottom;}
+  .cmp th small{display:block;font-weight:400;font-size:11px;color:var(--ink-faint);margin-top:2px;}
+  .cmp td{padding:10px 12px;border-bottom:1px solid var(--line);
+    font-family:var(--font-sans);font-size:13px;vertical-align:top;font-variant-numeric:tabular-nums;}
+  .cmp td:first-child{font-size:12px;color:var(--ink-soft);white-space:nowrap;background:var(--bg);
+    font-variant-numeric:normal;}
+  .cmp td.txt{font-size:13px;white-space:normal;min-width:150px;font-variant-numeric:normal;}
+  .cmp tr.sep td{background:var(--bg);color:var(--ink-soft);font-size:11px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;}
+  .best{color:var(--n1);font-weight:600;}
+  .worst{color:var(--n3);}
+  .cmp-chart{background:var(--card);border:1px solid var(--line);border-top:none;padding:18px 16px 12px;
+    border-radius:0 0 var(--radius) var(--radius);}
+  .cmp-holder{position:relative;height:310px;}
+
+  /* ===== TABLA ===== */
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);max-height:640px;}
+  table.big{border-collapse:collapse;width:100%;min-width:960px;font-size:13.5px;}
+  .big thead th{background:var(--bg);color:var(--ink-soft);text-align:right;position:sticky;top:0;z-index:2;
+    font-family:var(--font-sans);font-weight:600;font-size:11.5px;
+    letter-spacing:.02em;text-transform:uppercase;padding:12px;white-space:nowrap;
+    border-bottom:1px solid var(--line);}
+  .big thead th.tl{text-align:left;}
+  .big tbody td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;
+    font-family:var(--font-sans);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .big tbody td.tl{text-align:left;font-variant-numeric:normal;}
+  .big tbody tr{cursor:pointer;}
+  .big tbody tr:hover{background:var(--bg);}
+  .big tbody tr.on{background:var(--brand-soft);box-shadow:inset 3px 0 0 var(--brand);}
+  .big tbody tr:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;}
+  .zn{color:var(--ink-faint);font-size:12.5px;}
+  .region td{background:var(--bg);font-family:var(--font-sans);font-size:11px;
+    letter-spacing:.04em;text-transform:uppercase;font-weight:600;padding:8px 12px;color:var(--ink-soft);
+    border-bottom:1px solid var(--line);text-align:left;position:sticky;top:39px;z-index:1;}
+  .cop{color:var(--ink-faint);font-size:12.5px;}
+  .tag{display:inline-flex;align-items:center;font-family:var(--font-sans);font-size:12px;
+    font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .t1{color:var(--n1);background:var(--n1-bg);}
+  .t2{color:var(--n2);background:var(--n2-bg);}
+  .t3{color:var(--n3);background:var(--n3-bg);}
+  .t4{color:#fff;background:var(--n4);}
+  .t3b{color:var(--n3);background:var(--n3-bg);}
+  .tx{color:var(--nx);background:var(--nx-bg);}
+
+  /* ===== NOTAS ===== */
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink-faint);
+    border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);}
+  .note.alert{border-left-color:var(--n3);}
+  .note.good{border-left-color:var(--n1);}
+  .note strong{display:block;font-family:var(--font-sans);font-weight:600;
+    font-size:14px;color:var(--ink);margin-bottom:6px;}
+  .note p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+
+  /* ===== FOOTER ===== */
+  /* Antes no tenía el mismo max-width/padding que ".wrap" — el texto corría
+     de punta a punta de la ventana en vez de alinearse con el resto del
+     contenido, lo que lo hacía ver suelto/sin diseño. Sin margin-top propio:
+     el padding-bottom de .wrap ya deja el espacio antes del footer. */
+  footer{max-width:1180px;margin:0 auto;padding:22px 18px 32px;
+    border-top:1px solid var(--line);
+    font-family:var(--font-sans);font-size:12px;color:var(--ink-faint);line-height:1.6;}
+  /* Antes era un solo párrafo con cinco fuentes separadas por "·" — se leía
+     como texto corrido y desordenado. Una fuente por fila, con su propia
+     etiqueta, se escanea mucho más rápido. */
+  .footer-fuentes{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 16px;}
+  .footer-fuente{display:contents;}
+  .footer-fuente-label{font-weight:600;color:var(--ink-soft);white-space:nowrap;}
+  .footer-modelo{margin:0;padding-top:14px;border-top:1px solid var(--line);}
+  footer a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px;}
+  footer a:hover{color:var(--brand-dark);}
+  footer a:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:640px){
+    .controls-filtros{flex-direction:column;align-items:stretch;gap:14px;}
+    .controls-footer{flex-direction:column;align-items:stretch;}
+    .controls-footer .btn-clear{justify-content:center;}
+    .ctrl input,.ctrl input.sm{width:100%;}
+    .seg button{flex:1;}
+    .cmp-holder{height:340px;}
+    .footer-fuentes{grid-template-columns:1fr;gap:2px 0;}
+    .footer-fuente{display:block;margin-bottom:8px;}
+    .footer-fuente-label{display:block;}
+  }
+  @media (pointer:coarse){
+    .maptools button{width:40px;height:40px;font-size:17px;}
+    .seg button{padding:11px 13px;}
+    .zones button{padding:8px 12px;}
+    .chip{padding:8px 14px;}
+    .btn-clear{padding:10px 14px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}

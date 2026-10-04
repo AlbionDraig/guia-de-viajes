@@ -1,0 +1,70 @@
+"""
+Validación de esquema para los YAML curados a mano en data/.
+Falla rápido y con mensaje claro si algo quedó mal escrito, en vez de dejar
+que el error aparezca silenciosamente en datos.json o en el sitio.
+"""
+from datetime import date
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, Field
+
+
+class Ciudad(BaseModel):
+    id: str
+    ciudad: str
+    zona: str
+    pais: str
+    region: str
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    iso3: str | None = None
+    iata: str | None = None
+    nivel_manual: int | None = Field(default=None, ge=0, le=4)
+    nivel_respaldo: int | None = Field(default=None, ge=0, le=4)
+    nota: str | None = None
+
+
+class CostoCiudad(BaseModel):
+    vuelo: float = Field(ge=0)
+    aloj_eco: float = Field(ge=0)
+    pers_eco: float = Field(ge=0)
+    aloj_med: float = Field(ge=0)
+    pers_med: float = Field(ge=0)
+    # Opcionales: no rompen las filas existentes. Ver scripts/migrar_procedencia.py
+    # para poblarlos la primera vez y scripts/vigilar_datos_vencidos.py para el
+    # aviso de filas que lleven mucho sin revisarse.
+    fuente: str | None = None
+    verificado: date | None = None
+
+
+class EntradaPais(BaseModel):
+    tipo: str
+    texto: str
+    estadia: str
+    tarifa: float = Field(ge=0)
+    fuente: str | None = None
+    verificado: date | None = None
+
+
+def cargar_ciudades(raiz: Path) -> list[dict]:
+    crudo = yaml.safe_load((raiz / "data" / "ciudades.yml").read_text(encoding="utf-8"))
+    ciudades = [Ciudad(**c) for c in crudo]
+    ids = [c.id for c in ciudades]
+    repetidos = {i for i in ids if ids.count(i) > 1}
+    if repetidos:
+        raise ValueError(f"ids de ciudad repetidos en ciudades.yml: {sorted(repetidos)}")
+    return [c.model_dump(exclude_none=True) for c in ciudades]
+
+
+def _cargar_dict(raiz: Path, archivo: str, modelo: type[BaseModel]) -> dict[str, dict]:
+    crudo = yaml.safe_load((raiz / "data" / archivo).read_text(encoding="utf-8")) or {}
+    return {clave: modelo(**v).model_dump() for clave, v in crudo.items()}
+
+
+def cargar_costos(raiz: Path) -> dict[str, dict]:
+    return _cargar_dict(raiz, "costos.yml", CostoCiudad)
+
+
+def cargar_entradas(raiz: Path) -> dict[str, dict]:
+    return _cargar_dict(raiz, "entradas.yml", EntradaPais)

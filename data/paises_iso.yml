@@ -1,0 +1,213 @@
+# Nombre del país como lo escribe el Departamento de Estado -> ISO3.
+# Se completa iterando: fetch_alertas.py reporta los que le faltan en el campo sin_iso.
+# Verificado contra una descarga real de la RSS el 2026-08-09 (214 países, 79 resueltos).
+# Completado contra scripts/completar_paises_iso.py el 2026-10-03 (ISO 3166-1 alpha-3 estándar,
+# 124 países más). Los pendientes en EXCLUIDOS de ese script no están aquí a propósito.
+
+Afghanistan: AFG
+Albania: ALB
+Algeria: DZA
+Andorra: AND
+Angola: AGO
+Anguilla: AIA
+Antigua and Barbuda: ATG
+Argentina: ARG
+Armenia: ARM
+Aruba: ABW
+Australia: AUS
+Austria: AUT
+Azerbaijan: AZE
+Bahrain: BHR
+Bangladesh: BGD
+Barbados: BRB
+Belarus: BLR
+Belgium: BEL
+Belize: BLZ
+Benin: BEN
+Bermuda: BMU
+Bhutan: BTN
+Bolivia: BOL
+Bosnia and Herzegovina: BIH
+Botswana: BWA
+Brazil: BRA
+British Virgin Islands: VGB
+Brunei: BRN
+Bulgaria: BGR
+Burkina Faso: BFA
+Burma: MMR
+Burundi: BDI
+Cabo Verde: CPV
+Cambodia: KHM
+Cameroon: CMR
+Canada: CAN
+Cayman Islands: CYM
+Central African Republic: CAF
+Chad: TCD
+Chile: CHL
+Colombia: COL
+Comoros: COM
+Costa Rica: CRI
+Cote d Ivoire: CIV
+Croatia: HRV
+Cuba: CUB
+Curaçao: CUW
+Cyprus: CYP
+Czechia: CZE
+Democratic Republic of the Congo: COD
+Djibouti: DJI
+Dominica: DMA
+Dominican Republic: DOM
+Ecuador: ECU
+Egypt: EGY
+El Salvador: SLV
+Equatorial Guinea: GNQ
+Eritrea: ERI
+Estonia: EST
+Eswatini: SWZ
+Ethiopia: ETH
+Federated States of Micronesia: FSM
+Fiji: FJI
+Finland: FIN
+France: FRA
+French Guiana: GUF
+French Polynesia: PYF
+Gabon: GAB
+Georgia: GEO
+Germany: DEU
+Ghana: GHA
+Greece: GRC
+Greenland: GRL
+Grenada: GRD
+Guadeloupe: GLP
+Guatemala: GTM
+Guinea: GIN
+Guinea-Bissau: GNB
+Guyana: GUY
+Haiti: HTI
+Honduras: HND
+Hong Kong: HKG
+Hungary: HUN
+Iceland: ISL
+India: IND
+Indonesia: IDN
+Iran: IRN
+Iraq: IRQ
+Ireland: IRL
+Israel: ISR
+Italy: ITA
+Jamaica: JAM
+Japan: JPN
+Jordan: JOR
+Kazakhstan: KAZ
+Kenya: KEN
+Kingdom of Denmark: DNK
+Kiribati: KIR
+Kuwait: KWT
+Laos: LAO
+Latvia: LVA
+Lebanon: LBN
+Lesotho: LSO
+Liberia: LBR
+Libya: LBY
+Liechtenstein: LIE
+Lithuania: LTU
+Luxembourg: LUX
+Macau: MAC
+Madagascar: MDG
+Malawi: MWI
+Malaysia: MYS
+Maldives: MDV
+Mali: MLI
+Malta: MLT
+Marshall Islands: MHL
+Mauritania: MRT
+Mauritius: MUS
+Mexico Travel Advisory: MEX
+Moldova: MDA
+Mongolia: MNG
+Montenegro: MNE
+Montserrat: MSR
+Morocco: MAR
+Mozambique: MOZ
+Namibia: NAM
+Nauru: NRU
+Nepal: NPL
+Netherlands: NLD
+New Caledonia: NCL
+New Zealand: NZL
+Nicaragua: NIC
+Niger: NER
+Nigeria: NGA
+North Korea: PRK
+North Macedonia: MKD
+Norway: NOR
+Oman: OMN
+Pakistan: PAK
+Palau: PLW
+Panama: PAN
+Papua New Guinea: PNG
+Paraguay: PRY
+Peru: PER
+Philippines: PHL
+Poland: POL
+Portugal: PRT
+Qatar: QAT
+Republic of the Congo: COG
+Romania: ROU
+Russia: RUS
+Rwanda: RWA
+Saint Barthelemy: BLM
+Saint Kitts and Nevis: KNA
+Saint Lucia: LCA
+Saint Vincent and the Grenadines: VCT
+Samoa: WSM
+Sao Tome and Principe: STP
+Saudi Arabia: SAU
+Senegal: SEN
+Serbia: SRB
+Seychelles: SYC
+Sierra Leone: SLE
+Singapore: SGP
+Sint Maarten: SXM
+Slovakia: SVK
+Slovenia: SVN
+Solomon Islands: SLB
+Somalia: SOM
+South Africa: ZAF
+South Korea: KOR
+South Sudan: SSD
+Spain: ESP
+Sri Lanka: LKA
+Sudan: SDN
+Suriname: SUR
+Sweden: SWE
+Switzerland: CHE
+Syria: SYR
+Taiwan: TWN
+Tajikistan: TJK
+Tanzania: TZA
+Thailand: THA
+The Bahamas: BHS
+The Gambia: GMB
+The Kyrgyz Republic: KGZ
+Timor-Leste: TLS
+Togo: TGO
+Tonga: TON
+Trinidad and Tobago: TTO
+Tunisia: TUN
+Turkey: TUR
+Turkmenistan: TKM
+Turks and Caicos Islands: TCA
+Tuvalu: TUV
+Uganda: UGA
+Ukraine: UKR
+United Arab Emirates: ARE
+United Kingdom: GBR
+Uruguay: URY
+Uzbekistan: UZB
+Vanuatu: VUT
+Venezuela: VEN
+Vietnam: VNM
+Yemen: YEM
+Zambia: ZMB
+Zimbabwe: ZWE

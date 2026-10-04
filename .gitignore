@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+cambios.md
+vencidos.md
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+web/node_modules/
+web/dist/
+.claude/

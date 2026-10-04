@@ -1,0 +1,104 @@
+# =============================================================================
+# Desarrollo local del pipeline y del sitio, sin instalar Python ni Node en la
+# máquina — todo corre en contenedores. Cuatro servicios:
+#
+#   pipeline  → descarga datos y arma web/public/datos.json      (run, puntual)
+#   dev       → sitio en vivo con recarga en caliente (Vite)     (up, queda corriendo)
+#   prd       → sirve el build de producción ya generado         (up, queda corriendo)
+#   web       → utilitario para tests/build de una sola vez      (run, puntual)
+#
+# Comandos típicos:
+#   docker compose run --rm pipeline scripts/fetch_alertas.py
+#   docker compose run --rm pipeline scripts/fetch_trm.py
+#   docker compose run --rm pipeline scripts/build.py
+#   docker compose run --rm web npm run build     # genera web/dist/ (hace falta antes de "up prd")
+#   docker compose up -d dev                      # DEV → http://localhost:5173
+#   docker compose up -d prd                      # PRD → http://localhost:8000
+#   docker compose run --rm web                   # npm ci + npm test (calc.js, filtros.js, componentes)
+#   docker compose down                           # baja dev/prd cuando ya no se necesiten
+#
+# Nota sobre la imagen de "pipeline": se re-usa la ya construida salvo que
+# corras "docker compose build pipeline" — si editas requirements.txt o el
+# Dockerfile, hay que reconstruir a mano (scripts/*.py sí se ve en vivo, ver
+# el volumen más abajo).
+#
+# Nombres y agrupación: todos los contenedores quedan bajo el proyecto
+# "guia-de-viajes" (visible en Docker Desktop / `docker compose ls`). "dev" y
+# "prd" tienen nombre fijo y legible en `docker ps` porque se levantan con
+# "up" (contenedores de larga duración, un solo reemplazo posible a la vez).
+# "pipeline"/"web" se usan con "run" para comandos puntuales — ahí Docker
+# Compose siempre agrega un sufijo aleatorio al nombre, así se le ponga
+# container_name o no, precisamente para poder correr varios al tiempo sin
+# que se choquen entre sí.
+# =============================================================================
+name: guia-de-viajes
+
+# Ancla YAML: "dev" y "web" corren la misma imagen de Node — un solo lugar
+# para el hash, así no se pueden desincronizar si un PR de Dependabot
+# actualiza uno y se olvida el otro. Pinneada por digest (no por tag
+# flotante) para que el build sea reproducible; Dependabot la mantiene al día.
+x-node-image: &node-image node:24-slim@sha256:3638d9a6fe4030bd716be989438248074489337ba3275657f93595428be4fc03
+
+services:
+  # Fetchers + build.py: bajan datos de las fuentes oficiales y arman el
+  # datos.json que consume el frontend. Se usa siempre con "run" y un script
+  # puntual — nunca queda corriendo solo.
+  pipeline:
+    container_name: pipeline
+    build: .
+    volumes:
+      - ./data:/app/data   # data/generado/*.json queda versionado en git, no atrapado en la imagen
+      - ./web:/app/web     # build.py escribe acá web/public/datos.json
+      # también se monta en vivo (además de venir COPY-eado en la imagen):
+      # así un cambio en scripts/*.py se ve de inmediato sin "docker compose
+      # build" — la imagen ya construida solo importa para el cron real.
+      - ./scripts:/app/scripts
+
+  # DEV: servidor de Vite con recarga en caliente — para trabajar sobre el
+  # código. Cambios en web/src/* y en web/public/datos.json se reflejan
+  # solos en el navegador, sin build ni reinicio manual. Pensado para quedar
+  # corriendo toda la sesión de trabajo ("up -d"), no para "run".
+  dev:
+    container_name: dev
+    image: *node-image
+    working_dir: /app
+    volumes:
+      - ./web:/app                        # código fuente, montado tal cual
+      - web_node_modules:/app/node_modules # ver nota de node_modules abajo
+    ports:
+      - "5173:5173"
+    command: sh -c "npm ci && npm run dev"
+
+  # PRD: sirve el build de producción ya generado (web/dist/) tal cual
+  # quedaría publicado en GitHub Pages — hay que generarlo primero con
+  # `docker compose run --rm web npm run build`; si no, Docker monta un
+  # directorio vacío en silencio en vez de fallar. Imagen genérica de Python
+  # solo como servidor HTTP estático, no corre nada del pipeline.
+  prd:
+    container_name: prd
+    image: python:3.12-slim
+    working_dir: /app/web
+    volumes:
+      - ./web/dist:/app/web
+    ports:
+      - "8000:8000"
+    command: ["python", "-m", "http.server", "8000"]
+
+  # Utilitario para comandos puntuales de Node (tests, build) — siempre con
+  # "run --rm", nunca queda corriendo. El comando por defecto (sin argumentos)
+  # corre la suite de Vitest.
+  web:
+    container_name: web
+    image: *node-image
+    working_dir: /app
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+    command: sh -c "npm ci && npm test"
+
+volumes:
+  # Nombrado (no bind mount): el node_modules que instala el contenedor
+  # (Linux) no se debe mezclar con el que haya instalado el host — traen
+  # binarios nativos distintos (esbuild/rollup) según la plataforma. Lo
+  # comparten "dev" y "web" para no reinstalar dependencias dos veces.
+  web_node_modules:

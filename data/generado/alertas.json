@@ -1,0 +1,1540 @@
+{
+ "actualizado": "2026-10-04T00:31:54+00:00",
+ "fuente": "cadataapi",
+ "total": 217,
+ "sin_iso": [
+  "Antarctica",
+  "Bonaire",
+  "French West Indies",
+  "Gaza",
+  "Guadeloupe",
+  "Israel",
+  "Kosovo",
+  "Mainland China, Hong Kong & Macau - See Summaries",
+  "Mali",
+  "Saba and Sint Eustatius",
+  "Saint Barthelemy",
+  "West Bank"
+ ],
+ "alertas": [
+  {
+   "pais": "Afghanistan",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/afghanistan-advisory.html",
+   "iso3": "AFG"
+  },
+  {
+   "pais": "Albania",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/albania-travel-advisory.html",
+   "iso3": "ALB"
+  },
+  {
+   "pais": "Algeria",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dza.html",
+   "iso3": "DZA"
+  },
+  {
+   "pais": "Andorra",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/andorra-travel-advisory.html",
+   "iso3": "AND"
+  },
+  {
+   "pais": "Angola",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/angola-travel-advisory.html",
+   "iso3": "AGO"
+  },
+  {
+   "pais": "Anguilla",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/anguilla-travel-advisory.html",
+   "iso3": "AIA"
+  },
+  {
+   "pais": "Antarctica",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/antarctica-travel-advisory.html",
+   "iso3": null
+  },
+  {
+   "pais": "Antigua and Barbuda",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.atg.html",
+   "iso3": "ATG"
+  },
+  {
+   "pais": "Argentina",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.arg.html",
+   "iso3": "ARG"
+  },
+  {
+   "pais": "Armenia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/armenia-travel-advisory.html",
+   "iso3": "ARM"
+  },
+  {
+   "pais": "Aruba",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/aruba-travel-advisory.html",
+   "iso3": "ABW"
+  },
+  {
+   "pais": "Australia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/australia-travel-advisory.html",
+   "iso3": "AUS"
+  },
+  {
+   "pais": "Austria",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/austria-travel-advisory.html",
+   "iso3": "AUT"
+  },
+  {
+   "pais": "Azerbaijan",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aze.html",
+   "iso3": "AZE"
+  },
+  {
+   "pais": "Bahrain",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bahrain-travel-advisory.html",
+   "iso3": "BHR"
+  },
+  {
+   "pais": "Bangladesh",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bangladesh-travel-advisory.html",
+   "iso3": "BGD"
+  },
+  {
+   "pais": "Barbados",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html",
+   "iso3": "BRB"
+  },
+  {
+   "pais": "Belarus",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/belarus-travel-advisory.html",
+   "iso3": "BLR"
+  },
+  {
+   "pais": "Belgium",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bel.html",
+   "iso3": "BEL"
+  },
+  {
+   "pais": "Belize",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/belizetravel-advisory.html",
+   "iso3": "BLZ"
+  },
+  {
+   "pais": "Benin",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/benin-travel-advisory.html",
+   "iso3": "BEN"
+  },
+  {
+   "pais": "Bermuda",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bermuda-travel-advisory.html",
+   "iso3": "BMU"
+  },
+  {
+   "pais": "Bhutan",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bhutan-travel-advisory.html",
+   "iso3": "BTN"
+  },
+  {
+   "pais": "Bolivia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bolivia-travel-advisory.html",
+   "iso3": "BOL"
+  },
+  {
+   "pais": "Bonaire",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bes.html",
+   "iso3": null
+  },
+  {
+   "pais": "Bosnia and Herzegovina",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bosinia-and-herzegovina-travel-advisory.html",
+   "iso3": "BIH"
+  },
+  {
+   "pais": "Botswana",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/botswana-travel-advisory.html",
+   "iso3": "BWA"
+  },
+  {
+   "pais": "Brazil",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/brazil-travel-advisory.html",
+   "iso3": "BRA"
+  },
+  {
+   "pais": "British Virgin Islands",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vgb.html",
+   "iso3": "VGB"
+  },
+  {
+   "pais": "Brunei",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/brunei-travel-advisory.html",
+   "iso3": "BRN"
+  },
+  {
+   "pais": "Bulgaria",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bulgaria-travel-advisory.html",
+   "iso3": "BGR"
+  },
+  {
+   "pais": "Burkina Faso",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/burkina-faso-travel-advisory.html",
+   "iso3": "BFA"
+  },
+  {
+   "pais": "Burma",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/burma-travel-advisory.html",
+   "iso3": "MMR"
+  },
+  {
+   "pais": "Burundi",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/burundi-travel-advisory.html",
+   "iso3": "BDI"
+  },
+  {
+   "pais": "Cabo Verde",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/cabo-verde-travel-advisory.html",
+   "iso3": "CPV"
+  },
+  {
+   "pais": "Cambodia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/cambodia-travel-advisory.html",
+   "iso3": "KHM"
+  },
+  {
+   "pais": "Cameroon",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/cameroon-travel-advisory.html",
+   "iso3": "CMR"
+  },
+  {
+   "pais": "Canada",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/canada-travel-advisory.html",
+   "iso3": "CAN"
+  },
+  {
+   "pais": "Cayman Islands",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/cayman-islands-travel-advisory.html",
+   "iso3": "CYM"
+  },
+  {
+   "pais": "Central African Republic",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/central-african-republic-travel-advisory.html",
+   "iso3": "CAF"
+  },
+  {
+   "pais": "Chad",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/chad-travel-advisory.html",
+   "iso3": "TCD"
+  },
+  {
+   "pais": "Chile",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/chile-travel-advisory.html",
+   "iso3": "CHL"
+  },
+  {
+   "pais": "Colombia",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/colombia-travel-advisory.html",
+   "iso3": "COL"
+  },
+  {
+   "pais": "Comoros",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/comoros-travel-advisory.html",
+   "iso3": "COM"
+  },
+  {
+   "pais": "Costa Rica",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/costa-rica-travel-advisory.html",
+   "iso3": "CRI"
+  },
+  {
+   "pais": "Cote d Ivoire",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/cote-d-ivoire-travel-advisory.html",
+   "iso3": "CIV"
+  },
+  {
+   "pais": "Croatia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/croatia-travel-advisory.html",
+   "iso3": "HRV"
+  },
+  {
+   "pais": "Cuba",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/cuba-travel-advisory.html",
+   "iso3": "CUB"
+  },
+  {
+   "pais": "Curaçao",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cuw.html",
+   "iso3": "CUW"
+  },
+  {
+   "pais": "Cyprus",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cyp.html",
+   "iso3": "CYP"
+  },
+  {
+   "pais": "Czechia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/czechia-travel-advisory.html",
+   "iso3": "CZE"
+  },
+  {
+   "pais": "Democratic Republic of the Congo",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cod.html",
+   "iso3": "COD"
+  },
+  {
+   "pais": "Djibouti",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dji.html",
+   "iso3": "DJI"
+  },
+  {
+   "pais": "Dominica",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/dominica-travel-advisory.html",
+   "iso3": "DMA"
+  },
+  {
+   "pais": "Dominican Republic",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/dominican-republic-travel-advisory.html",
+   "iso3": "DOM"
+  },
+  {
+   "pais": "Ecuador",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ecuador-travel-advisory.html",
+   "iso3": "ECU"
+  },
+  {
+   "pais": "Egypt",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/egypt-travel-advisory.html",
+   "iso3": "EGY"
+  },
+  {
+   "pais": "El Salvador",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/el-salvador-travel-advisory.html",
+   "iso3": "SLV"
+  },
+  {
+   "pais": "Equatorial Guinea",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/equatorial-guinea-travel-advisory.html",
+   "iso3": "GNQ"
+  },
+  {
+   "pais": "Eritrea",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/eritrea-travel-advisory.html",
+   "iso3": "ERI"
+  },
+  {
+   "pais": "Estonia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.est.html",
+   "iso3": "EST"
+  },
+  {
+   "pais": "Eswatini",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/eswatini-travel-advisory.html",
+   "iso3": "SWZ"
+  },
+  {
+   "pais": "Ethiopia",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ethiopia-travel-advisory.html",
+   "iso3": "ETH"
+  },
+  {
+   "pais": "Federated States of Micronesia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.fsm.html",
+   "iso3": "FSM"
+  },
+  {
+   "pais": "Fiji",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/fiji-travel-advisory.html",
+   "iso3": "FJI"
+  },
+  {
+   "pais": "Finland",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/finland-travel-advisory.html",
+   "iso3": "FIN"
+  },
+  {
+   "pais": "France",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/france-travel-advisory.html",
+   "iso3": "FRA"
+  },
+  {
+   "pais": "French Guiana",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/french-guiana-travel-advisory.html",
+   "iso3": "GUF"
+  },
+  {
+   "pais": "French Polynesia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/french-polynesia-travel-advisory.html",
+   "iso3": "PYF"
+  },
+  {
+   "pais": "French West Indies",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/french-west-indies-travel-advisory.html",
+   "iso3": null
+  },
+  {
+   "pais": "Gabon",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/gabon-travel-advisory.html",
+   "iso3": "GAB"
+  },
+  {
+   "pais": "Gaza",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/Gaza.html",
+   "iso3": null
+  },
+  {
+   "pais": "Georgia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.geo.html",
+   "iso3": "GEO"
+  },
+  {
+   "pais": "Germany",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/germany-travel-advisory.html",
+   "iso3": "DEU"
+  },
+  {
+   "pais": "Ghana",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ghana-travel-advisory.html",
+   "iso3": "GHA"
+  },
+  {
+   "pais": "Greece",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/greece-travel-advisory.html",
+   "iso3": "GRC"
+  },
+  {
+   "pais": "Greenland",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/greenland-travel-advisory.html",
+   "iso3": "GRL"
+  },
+  {
+   "pais": "Grenada",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grd.html",
+   "iso3": "GRD"
+  },
+  {
+   "pais": "Guadeloupe",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.glp.html",
+   "iso3": null
+  },
+  {
+   "pais": "Guatemala",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/guatemala-travel-advisory.html",
+   "iso3": "GTM"
+  },
+  {
+   "pais": "Guinea",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/guinea-travel-advisory.html",
+   "iso3": "GIN"
+  },
+  {
+   "pais": "Guinea-Bissau",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/guinea-bissau-travel-advisory.html",
+   "iso3": "GNB"
+  },
+  {
+   "pais": "Guyana",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/guyana-travel-advisory.html",
+   "iso3": "GUY"
+  },
+  {
+   "pais": "Haiti",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/haiti-travel-advisory.html",
+   "iso3": "HTI"
+  },
+  {
+   "pais": "Honduras",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/honduras-travel-advisory.html",
+   "iso3": "HND"
+  },
+  {
+   "pais": "Hong Kong",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/hong-kong-travel-advisory.html",
+   "iso3": "HKG"
+  },
+  {
+   "pais": "Hungary",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/hungary-travel-advisory.html",
+   "iso3": "HUN"
+  },
+  {
+   "pais": "Iceland",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/iceland-travel-advisory.html",
+   "iso3": "ISL"
+  },
+  {
+   "pais": "India",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/india-travel-advisory.html",
+   "iso3": "IND"
+  },
+  {
+   "pais": "Indonesia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/indonesia-travel-advisory.html",
+   "iso3": "IDN"
+  },
+  {
+   "pais": "Iran",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/iran-travel-advisory.html",
+   "iso3": "IRN"
+  },
+  {
+   "pais": "Iraq",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irq.html",
+   "iso3": "IRQ"
+  },
+  {
+   "pais": "Ireland",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ireland-travel-advisory.html",
+   "iso3": "IRL"
+  },
+  {
+   "pais": "Israel",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/israel-west-bank-and-gaza-travel-advisory.html",
+   "iso3": null
+  },
+  {
+   "pais": "Italy",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/italy-travel-advisory.html",
+   "iso3": "ITA"
+  },
+  {
+   "pais": "Jamaica",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/jamaica-travel-advisory.html",
+   "iso3": "JAM"
+  },
+  {
+   "pais": "Japan",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/japan-travel-advisory.html",
+   "iso3": "JPN"
+  },
+  {
+   "pais": "Jordan",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/jordan-travel-advisory.html",
+   "iso3": "JOR"
+  },
+  {
+   "pais": "Kazakhstan",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kazakhstan-travel-advisory.html",
+   "iso3": "KAZ"
+  },
+  {
+   "pais": "Kenya",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html",
+   "iso3": "KEN"
+  },
+  {
+   "pais": "Kingdom of Denmark",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/denmark-travel-advisory.html",
+   "iso3": "DNK"
+  },
+  {
+   "pais": "Kiribati",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kiribati-travel-advisory.html",
+   "iso3": "KIR"
+  },
+  {
+   "pais": "Kosovo",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kosovo-travel-advisory.html",
+   "iso3": null
+  },
+  {
+   "pais": "Kuwait",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kuwait-travel-advisory.html",
+   "iso3": "KWT"
+  },
+  {
+   "pais": "Laos",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/laos-travel-advisory.html",
+   "iso3": "LAO"
+  },
+  {
+   "pais": "Latvia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lva.html",
+   "iso3": "LVA"
+  },
+  {
+   "pais": "Lebanon",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/lebanon-travel-advisory.html",
+   "iso3": "LBN"
+  },
+  {
+   "pais": "Lesotho",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/lesotho-travel-advisory.html",
+   "iso3": "LSO"
+  },
+  {
+   "pais": "Liberia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/liberia-travel-advisory.html",
+   "iso3": "LBR"
+  },
+  {
+   "pais": "Libya",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/libya-travel-advisory.html",
+   "iso3": "LBY"
+  },
+  {
+   "pais": "Liechtenstein",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/Liechtenstein-Travel-Advisory.html",
+   "iso3": "LIE"
+  },
+  {
+   "pais": "Lithuania",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ltu.html",
+   "iso3": "LTU"
+  },
+  {
+   "pais": "Luxembourg",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/luxembourg-travel-advisory.html",
+   "iso3": "LUX"
+  },
+  {
+   "pais": "Macau",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/macau-travel-advisory.html",
+   "iso3": "MAC"
+  },
+  {
+   "pais": "Madagascar",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/madagascar-travel-advisory.html",
+   "iso3": "MDG"
+  },
+  {
+   "pais": "Mainland China, Hong Kong & Macau - See Summaries",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/hong-kong-travel-advisory1.html",
+   "iso3": null
+  },
+  {
+   "pais": "Mainland China, Hong Kong & Macau - See Summaries",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/macau-travel-advisory1.html",
+   "iso3": null
+  },
+  {
+   "pais": "Mainland China, Hong Kong & Macau - See Summaries",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/china-travel-advisory.html",
+   "iso3": null
+  },
+  {
+   "pais": "Malawi",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/malawi-travel-advisory.html",
+   "iso3": "MWI"
+  },
+  {
+   "pais": "Malaysia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/malaysia-travel-advisory.html",
+   "iso3": "MYS"
+  },
+  {
+   "pais": "Maldives",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/maldives-travel-advisory.html",
+   "iso3": "MDV"
+  },
+  {
+   "pais": "Mali",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mali-travel-advisory.html",
+   "iso3": null
+  },
+  {
+   "pais": "Malta",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mlt.html",
+   "iso3": "MLT"
+  },
+  {
+   "pais": "Marshall Islands",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/marshall-islands-travel-advisory.html",
+   "iso3": "MHL"
+  },
+  {
+   "pais": "Mauritania",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mrt.html",
+   "iso3": "MRT"
+  },
+  {
+   "pais": "Mauritius",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mauritius-travel-advisory.html",
+   "iso3": "MUS"
+  },
+  {
+   "pais": "Mexico Travel Advisory",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mexico-travel-advisory.html",
+   "iso3": "MEX"
+  },
+  {
+   "pais": "Moldova",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/moldova-travel-advisory.html",
+   "iso3": "MDA"
+  },
+  {
+   "pais": "Mongolia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mongolia-travel-advisory.html",
+   "iso3": "MNG"
+  },
+  {
+   "pais": "Montenegro",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/montenegro-travel-advisory.html",
+   "iso3": "MNE"
+  },
+  {
+   "pais": "Montserrat",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/montserrat-travel-advisory.html",
+   "iso3": "MSR"
+  },
+  {
+   "pais": "Morocco",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/morocco-travel-advisory.html",
+   "iso3": "MAR"
+  },
+  {
+   "pais": "Mozambique",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mozambique-travel-advisory.html",
+   "iso3": "MOZ"
+  },
+  {
+   "pais": "Namibia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/namibia-travel-advisory.html",
+   "iso3": "NAM"
+  },
+  {
+   "pais": "Nauru",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nauru-travel-advisory.html",
+   "iso3": "NRU"
+  },
+  {
+   "pais": "Nepal",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nepal-travel-advisory.html",
+   "iso3": "NPL"
+  },
+  {
+   "pais": "Netherlands",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/netherlands-travel-advisory.html",
+   "iso3": "NLD"
+  },
+  {
+   "pais": "New Caledonia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/new-caledonia-travel-advisory.html",
+   "iso3": "NCL"
+  },
+  {
+   "pais": "New Zealand",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/new-zealand-travel-advisory.html",
+   "iso3": "NZL"
+  },
+  {
+   "pais": "Nicaragua",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nicaragua-travel-advisory.html",
+   "iso3": "NIC"
+  },
+  {
+   "pais": "Niger",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/niger-travel-advisory.html",
+   "iso3": "NER"
+  },
+  {
+   "pais": "Nigeria",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nigeria-travel-advisory.html",
+   "iso3": "NGA"
+  },
+  {
+   "pais": "North Macedonia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/north-macedonia-travel-advisory.html",
+   "iso3": "MKD"
+  },
+  {
+   "pais": "Norway",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/norway-travel-advisory.html",
+   "iso3": "NOR"
+  },
+  {
+   "pais": "Oman",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/oman-travel-advisory.html",
+   "iso3": "OMN"
+  },
+  {
+   "pais": "Pakistan",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/pakistan-travel-advisory.html",
+   "iso3": "PAK"
+  },
+  {
+   "pais": "Palau",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/palau-travel-advisory.html",
+   "iso3": "PLW"
+  },
+  {
+   "pais": "Panama",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pan.html",
+   "iso3": "PAN"
+  },
+  {
+   "pais": "Papua New Guinea",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/papua-new-guinea-travel-advisory.html",
+   "iso3": "PNG"
+  },
+  {
+   "pais": "Paraguay",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/paraguay-travel-advisory.html",
+   "iso3": "PRY"
+  },
+  {
+   "pais": "Peru",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/peru-travel-advisory.html",
+   "iso3": "PER"
+  },
+  {
+   "pais": "Philippines",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/philippines-travel-advisory.html",
+   "iso3": "PHL"
+  },
+  {
+   "pais": "Poland",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/poland-travel-advisory.html",
+   "iso3": "POL"
+  },
+  {
+   "pais": "Portugal",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/portugal-travel-advisory.html",
+   "iso3": "PRT"
+  },
+  {
+   "pais": "Qatar",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/qatar-travel-advisory.html",
+   "iso3": "QAT"
+  },
+  {
+   "pais": "Republic of the Congo",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/republic-of-the-congo-travel-advisory.html",
+   "iso3": "COG"
+  },
+  {
+   "pais": "Romania",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/romania-travel-advisory.html",
+   "iso3": "ROU"
+  },
+  {
+   "pais": "Russia",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/russia-travel-advisory.html",
+   "iso3": "RUS"
+  },
+  {
+   "pais": "Rwanda",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/rwanda-travel-advisory.html",
+   "iso3": "RWA"
+  },
+  {
+   "pais": "Saba and Sint Eustatius",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.xqx.html",
+   "iso3": null
+  },
+  {
+   "pais": "Saint Barthelemy",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.blm.html",
+   "iso3": null
+  },
+  {
+   "pais": "Saint Kitts and Nevis",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kn.html",
+   "iso3": "KNA"
+  },
+  {
+   "pais": "Saint Kitts and Nevis",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/saint-kitts-and-nevis-travel-advisory.html",
+   "iso3": "KNA"
+  },
+  {
+   "pais": "Saint Lucia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lca.html",
+   "iso3": "LCA"
+  },
+  {
+   "pais": "Saint Vincent and the Grenadines",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vct.html",
+   "iso3": "VCT"
+  },
+  {
+   "pais": "Samoa",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/samoa-travel-advisory.html",
+   "iso3": "WSM"
+  },
+  {
+   "pais": "Sao Tome and Principe",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/sao-tome-and-principe-travel-advisory.html",
+   "iso3": "STP"
+  },
+  {
+   "pais": "Saudi Arabia",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/saudi-arabia-travel-advisory.html",
+   "iso3": "SAU"
+  },
+  {
+   "pais": "Senegal",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/senegal-travel-advisory.html",
+   "iso3": "SEN"
+  },
+  {
+   "pais": "Serbia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.srb.html",
+   "iso3": "SRB"
+  },
+  {
+   "pais": "Seychelles",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/seychelles-travel-advisory.html",
+   "iso3": "SYC"
+  },
+  {
+   "pais": "Sierra Leone",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/sierra-leone-travel-advisory.html",
+   "iso3": "SLE"
+  },
+  {
+   "pais": "Singapore",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/singapore-travel-advisory.html",
+   "iso3": "SGP"
+  },
+  {
+   "pais": "Sint Maarten",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/sint-maarten-travel-advisory.html",
+   "iso3": "SXM"
+  },
+  {
+   "pais": "Slovakia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/slovakia-travel-advisory.html",
+   "iso3": "SVK"
+  },
+  {
+   "pais": "Slovenia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/slovenia-travel-advisory.html",
+   "iso3": "SVN"
+  },
+  {
+   "pais": "Solomon Islands",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/solomon-island-travel-advisory.html",
+   "iso3": "SLB"
+  },
+  {
+   "pais": "Somalia",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/somalia-travel-advisory.html",
+   "iso3": "SOM"
+  },
+  {
+   "pais": "South Africa",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/south-africa-travel-advisory.html",
+   "iso3": "ZAF"
+  },
+  {
+   "pais": "South Korea",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/south-korea-travel-advisory.html",
+   "iso3": "KOR"
+  },
+  {
+   "pais": "South Sudan",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/south-sudan-travel-advisory.html",
+   "iso3": "SSD"
+  },
+  {
+   "pais": "Spain",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/spain-travel-advisory.html",
+   "iso3": "ESP"
+  },
+  {
+   "pais": "Sri Lanka",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/sri-lanka-travel-advisory.html",
+   "iso3": "LKA"
+  },
+  {
+   "pais": "Sudan",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/sudan-travel-advisory.html",
+   "iso3": "SDN"
+  },
+  {
+   "pais": "Suriname",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/suriname-travel-advisory.html",
+   "iso3": "SUR"
+  },
+  {
+   "pais": "Sweden",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/sweden-travel-advisory.html",
+   "iso3": "SWE"
+  },
+  {
+   "pais": "Switzerland",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/switzerland-travel-advisory.html",
+   "iso3": "CHE"
+  },
+  {
+   "pais": "Syria",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/syria-travel-advisory.html",
+   "iso3": "SYR"
+  },
+  {
+   "pais": "Taiwan",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/taiwan-travel-advisory.html",
+   "iso3": "TWN"
+  },
+  {
+   "pais": "Tajikistan",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tajikistan-travel-advisory.html",
+   "iso3": "TJK"
+  },
+  {
+   "pais": "Tanzania",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tza.html",
+   "iso3": "TZA"
+  },
+  {
+   "pais": "Thailand",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/thailand-travel-advisory.html",
+   "iso3": "THA"
+  },
+  {
+   "pais": "The Bahamas",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhs.html",
+   "iso3": "BHS"
+  },
+  {
+   "pais": "The Gambia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/the-gambia-travel-advisory.html",
+   "iso3": "GMB"
+  },
+  {
+   "pais": "The Kyrgyz Republic",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/the-kyrgyz-republic-travel-advisory.html",
+   "iso3": "KGZ"
+  },
+  {
+   "pais": "Timor-Leste",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/timor-leste-travel-advisory.html",
+   "iso3": "TLS"
+  },
+  {
+   "pais": "Togo",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/togo-travel-advisory.html",
+   "iso3": "TGO"
+  },
+  {
+   "pais": "Tonga",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tonga-travel-advisory.html",
+   "iso3": "TON"
+  },
+  {
+   "pais": "Trinidad and Tobago",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/trinidad-and-tobago-travel-advisory.html",
+   "iso3": "TTO"
+  },
+  {
+   "pais": "Tunisia",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tunisia-travel-advisory.html",
+   "iso3": "TUN"
+  },
+  {
+   "pais": "Turkey",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/turkey-travel-advisory.html",
+   "iso3": "TUR"
+  },
+  {
+   "pais": "Turkmenistan",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tkm.html",
+   "iso3": "TKM"
+  },
+  {
+   "pais": "Turks and Caicos Islands",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tca.html",
+   "iso3": "TCA"
+  },
+  {
+   "pais": "Tuvalu",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tuvalu-travel-advisory.html",
+   "iso3": "TUV"
+  },
+  {
+   "pais": "Uganda",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/uganda-travel-advisory.html",
+   "iso3": "UGA"
+  },
+  {
+   "pais": "Ukraine",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ukraine-travel-advisory.html",
+   "iso3": "UKR"
+  },
+  {
+   "pais": "United Arab Emirates",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/united-arab-emirates-travel-advisory.html",
+   "iso3": "ARE"
+  },
+  {
+   "pais": "United Kingdom",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/united-kingdom-travel-advisory.html",
+   "iso3": "GBR"
+  },
+  {
+   "pais": "Uruguay",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ury.html",
+   "iso3": "URY"
+  },
+  {
+   "pais": "Uzbekistan",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/uzbekistan-travel-advisory.html",
+   "iso3": "UZB"
+  },
+  {
+   "pais": "Vanuatu",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/vanuatu-travel-advisory.html",
+   "iso3": "VUT"
+  },
+  {
+   "pais": "Venezuela",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/venezuela-travel-advisory.html",
+   "iso3": "VEN"
+  },
+  {
+   "pais": "Vietnam",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/vietnam-travel-advisory.html",
+   "iso3": "VNM"
+  },
+  {
+   "pais": "West Bank",
+   "nivel": 3,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/west-bank.html",
+   "iso3": null
+  },
+  {
+   "pais": "Yemen",
+   "nivel": 4,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/yemen-travel-advisory.html",
+   "iso3": "YEM"
+  },
+  {
+   "pais": "Zambia",
+   "nivel": 1,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zmb.html",
+   "iso3": "ZMB"
+  },
+  {
+   "pais": "Zimbabwe",
+   "nivel": 2,
+   "fecha": "",
+   "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
+   "iso3": "ZWE"
+  }
+ ]
+}
