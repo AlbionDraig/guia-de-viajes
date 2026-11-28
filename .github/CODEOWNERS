@@ -1,2 +1,8 @@
-# Revisión obligatoria del dueño en todo el repo.
-* @AlbionDraig
+# Revisión del dueño donde un error llega directo al sitio o a la confianza en los
+# datos. No incluye lockfiles, package.json, pyproject.toml ni workflows: así los
+# PRs de Dependabot no piden revisión (ni mandan un correo) por cada actualización.
+/data/            @AlbionDraig
+/scripts/         @AlbionDraig
+/web/src/         @AlbionDraig
+/.claude/         @AlbionDraig
+/docs/adr/        @AlbionDraig
