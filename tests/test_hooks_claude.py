@@ -88,15 +88,26 @@ def test_deja_editar_archivos_fuente(ruta):
         'echo "a; # b" > data/generado/trm.json',
         "echo x > data/generado/trm.json  # comentario al final",
         "# solo un comentario\necho x > data/generado/trm.json",
+        # Una comilla que el escáner ve abierta no puede colar una escritura detrás de un `git`.
+        "cat <<'EOF' | wc -l\ngit isn't\nEOF\necho x > data/generado/a.json",
+        'git commit -m "wip"\ngit log --format=\'%h" && echo x > data/generado/a.json',
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 2, cmd
 
 
-def test_bloquea_powershell_que_escribe_generados():
-    r = correr(PROTEGER, comando("Set-Content web/public/datos.json '{}'", tool="PowerShell"))
-    assert r.returncode == 2
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "Set-Content web/public/datos.json '{}'",
+        # En PowerShell `\` es separador de ruta, no escape: `"C:\repo\"` cierra la comilla.
+        "git -C \"C:\\repo\\\" status; Set-Content web/public/datos.json 'x'",
+    ],
+)
+def test_bloquea_powershell_que_escribe_generados(cmd):
+    r = correr(PROTEGER, comando(cmd, tool="PowerShell"))
+    assert r.returncode == 2, cmd
 
 
 @pytest.mark.parametrize(
@@ -115,6 +126,9 @@ def test_bloquea_powershell_que_escribe_generados():
         "echo 'build.py => web/public/datos.json'",
         "echo 'docs: corre docker compose run --rm pipeline para regenerar web/public/datos.json'",
         "ls  # echo x > data/generado/trm.json",
+        "grep -r trm data/generado/",
+        "cat web/public/datos.json | jq .",
+        'git commit -m "regenera web/public/datos.json; rm viejo"',
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):

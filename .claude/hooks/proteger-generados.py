@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comun import como_posix, fallar, leer_evento, rutas_tocadas  # noqa: E402
@@ -55,21 +55,35 @@ def revisar_rutas(evento: dict[str, Any]) -> None:
                 fallar(f"Bloqueado: `{r}` es un archivo generado ({quien}). No se edita a mano. {MENSAJE}")
 
 
-def segmentos(comando: str) -> list[str]:
+class Segmento(NamedTuple):
+    texto: str
+    # Una sola línea física y con las comillas cerradas: solo entonces el escáner
+    # sabe con certeza dónde empieza y termina el segmento.
+    limpio: bool
+
+
+def segmentos(comando: str, powershell: bool = False) -> list[Segmento]:
     """Parte una cadena (`a && b; c || d`, o varias líneas) en segmentos y les quita
     los comentarios de shell (`# ...` hasta el fin de línea), que son texto y no se
     ejecutan. Es heurística, con un escáner simple de comillas: un `#`, `;` o `&&`
     entre comillas simples o dobles es parte del argumento, así que
     `echo "a # b" > data/generado/x.json` sigue contando como redirección. Un `#`
-    solo abre comentario al inicio de una palabra y seguido de espacio."""
-    partes: list[str] = []
+    solo abre comentario al inicio de una palabra y seguido de espacio.
+
+    El carácter de escape es `\\` en bash y la comilla invertida en PowerShell (donde
+    `\\` es separador de ruta: `"C:\\repo\\"` cierra la comilla). No modela `$'...'`
+    de bash, heredocs ni subshells: una comilla que el escáner cree abierta se traga
+    el resto del comando, y por eso ese segmento sale con `limpio=False`."""
+    escape = "`" if powershell else "\\"
+    partes: list[Segmento] = []
     actual: list[str] = []
     comilla: str | None = None
     en_comentario = False
     i, n = 0, len(comando)
 
     def cortar() -> None:
-        partes.append("".join(actual))
+        texto = "".join(actual)
+        partes.append(Segmento(texto, comilla is None and "\n" not in texto))
         actual.clear()
 
     while i < n:
@@ -82,10 +96,10 @@ def segmentos(comando: str) -> list[str]:
             actual.append(c)
             if c == comilla:
                 comilla = None
-            elif c == "\\" and comilla == '"' and i + 1 < n:
+            elif c == escape and comilla == '"' and i + 1 < n:
                 actual.append(comando[i + 1])  # `\"` no cierra la comilla doble
                 i += 1
-        elif c == "\\" and i + 1 < n:
+        elif c == escape and i + 1 < n:
             actual.append(comando[i : i + 2])  # `\#`, `\'`... escapados: literales
             i += 1
         elif c in "'\"":
@@ -105,10 +119,15 @@ def segmentos(comando: str) -> list[str]:
     return partes
 
 
-def revisar_comando(comando: str) -> None:
+def revisar_comando(comando: str, powershell: bool = False) -> None:
     # Cada segmento de una cadena (`a && b; c | d`) se evalúa por separado.
-    for segmento in segmentos(comando):
-        if SOLO_GIT.match(segmento):
+    for segmento, limpio in segmentos(comando, powershell):
+        # La exención de git solo vale si el segmento es de verdad un comando git:
+        # uno multilínea o con una comilla sin cerrar puede arrastrar comandos que
+        # vinieron después (`git log --format='%h" && echo x > data/generado/a.json`).
+        # Coste aceptado: un `git commit -m` multilínea que nombra una ruta generada y
+        # una palabra como `rm` se bloquea (falso positivo que ya existía).
+        if limpio and SOLO_GIT.match(segmento):
             continue
         if REDIRECCION.search(segmento) or (RUTA_GENERADA.search(segmento) and ESCRITURA.search(segmento)):
             fallar(
@@ -119,8 +138,9 @@ def revisar_comando(comando: str) -> None:
 
 def main() -> None:
     evento = leer_evento()
-    if evento.get("tool_name") in ("Bash", "PowerShell"):
-        revisar_comando((evento.get("tool_input") or {}).get("command") or "")
+    tool = evento.get("tool_name")
+    if tool in ("Bash", "PowerShell"):
+        revisar_comando((evento.get("tool_input") or {}).get("command") or "", tool == "PowerShell")
     else:
         revisar_rutas(evento)
 
