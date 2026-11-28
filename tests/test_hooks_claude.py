@@ -180,6 +180,49 @@ def test_validar_datos_sin_dependencias_usa_el_python_de_venv():
     assert r.stdout == ""  # validó con .venv: ni error ni aviso
 
 
+# ---------------------------------------------------------------- formatear-python
+
+
+def _formatear() -> ModuleType:
+    ruta = HOOKS / "formatear-python.py"
+    spec = importlib.util.spec_from_file_location("formatear_python", ruta)
+    assert spec is not None and spec.loader is not None
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+@pytest.mark.parametrize("rel", [".venv/Scripts/ruff.exe", ".venv/bin/ruff"])
+def test_comando_ruff_prefiere_el_de_venv(tmp_path, monkeypatch, rel):
+    hook = _formatear()
+    ruff = tmp_path / rel
+    ruff.parent.mkdir(parents=True)
+    ruff.touch()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    # Aunque haya otro ruff en el PATH, gana el del proyecto.
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    assert hook.comando_ruff() == [str(ruff)]
+
+
+def test_comando_ruff_sin_venv_cae_al_path(tmp_path, monkeypatch):
+    hook = _formatear()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    assert hook.comando_ruff() == ["ruff"]
+
+
+def test_comando_ruff_sin_ninguno_devuelve_none(tmp_path, monkeypatch):
+    hook = _formatear()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: None)
+
+    def sin_ruff(*_a: Any, **_k: Any) -> None:
+        raise FileNotFoundError
+
+    monkeypatch.setattr(hook.subprocess, "run", sin_ruff)
+    assert hook.comando_ruff() is None
+
+
 # ---------------------------------------------------------------- auditoría de datos
 
 
