@@ -96,6 +96,13 @@ def test_resolver_iso3_no_pinta_antartida_ni_por_url_ni_por_nombre():
     assert resolver_iso3(por_nombre, {"Antarctica": "ATA"}) == (None, None)
 
 
+def test_bonaire_resuelve_a_bes_sin_colisionar_con_saba_y_sint_eustatius():
+    bonaire = {"pais": "Bonaire", "url": f"{BASE}/destination.bes.html"}
+    saba = {"pais": "Saba and Sint Eustatius", "url": f"{BASE}/destination.xqx.html"}
+    assert resolver_iso3(bonaire, {}) == ("BES", "url")
+    assert resolver_iso3(saba, {}) == (None, None)
+
+
 def test_main_resuelve_iso3_y_registra_el_origen(monkeypatch, tmp_path):
     filas = [
         {"pais": "Denmark", "nivel": 2, "fecha": "", "url": f"{BASE}/destination.dnk.html"},
