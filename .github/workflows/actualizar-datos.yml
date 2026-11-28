@@ -55,19 +55,27 @@ jobs:
 
       # vigilar_cambios.py necesita `git show HEAD:...` sobre el checkout real
       # de este job, así que corre en el runner (con uv y uv.lock), no en el
-      # contenedor. Sin `|| true`: si el script falla, el run falla y se abre
-      # el issue pipeline-fallido, en vez de perder el aviso en silencio.
+      # contenedor. `--no-dev`: no necesita pytest/mypy.
+      # Los dos pasos vigilar_* son avisos: `continue-on-error` evita que un
+      # fallo suyo deje el job en failure y salte `publicar` (los datos ya
+      # se habrían commiteado sin republicar el sitio). El fallo no se
+      # esconde: "Avisar si el pipeline falló" mira su `outcome` y abre el
+      # issue pipeline-fallido igual.
       - name: Detectar cambios de nivel
+        id: vigilar_cambios
         if: always()
-        run: uv run python scripts/vigilar_cambios.py > cambios.md
+        continue-on-error: true
+        run: uv run --no-dev python scripts/vigilar_cambios.py > cambios.md
 
-      # No bloqueante (a diferencia de los pasos anteriores, no depende de
-      # ningún fetch): avisa cuando un dato manual (costos.yml/entradas.yml)
-      # lleva más de ~6 meses sin verificarse. Mismo mecanismo de issue que
-      # "Avisar si cambió algún nivel de alerta", con su propia etiqueta.
+      # Avisa cuando un dato manual (costos.yml/entradas.yml) lleva más de
+      # ~6 meses sin verificarse. No depende de ningún fetch. Mismo mecanismo
+      # de issue que "Avisar si cambió algún nivel de alerta", con su propia
+      # etiqueta; si el script falla, mismo trato que el paso anterior.
       - name: Detectar datos manuales vencidos
+        id: vigilar_vencidos
         if: always()
-        run: uv run python scripts/vigilar_datos_vencidos.py > vencidos.md
+        continue-on-error: true
+        run: uv run --no-dev python scripts/vigilar_datos_vencidos.py > vencidos.md
 
       - name: Guardar cambios
         if: always()
@@ -130,8 +138,13 @@ jobs:
               });
             }
 
+      # failure() no ve los pasos con continue-on-error (su conclusion es
+      # success), así que se mira su outcome explícitamente.
       - name: Avisar si el pipeline falló
-        if: failure()
+        if: >-
+          failure() ||
+          steps.vigilar_cambios.outcome == 'failure' ||
+          steps.vigilar_vencidos.outcome == 'failure'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
