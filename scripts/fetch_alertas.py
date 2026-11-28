@@ -77,6 +77,18 @@ def resolver_iso3(fila: dict[str, Any], por_nombre: dict[str, str]) -> tuple[str
     return iso3, origen
 
 
+def iso3_con_niveles_distintos(filas: list[dict[str, Any]]) -> dict[str, list[int]]:
+    """ISO3 al que llegan dos o más avisos con niveles distintos -> esos niveles, ordenados.
+
+    build.py se queda con el último sin avisar; aquí solo se detecta para reportarlo.
+    """
+    niveles: dict[str, set[int]] = {}
+    for f in filas:
+        if f.get("iso3"):
+            niveles.setdefault(f["iso3"], set()).add(f["nivel"])
+    return {iso3: sorted(n) for iso3, n in sorted(niveles.items()) if len(n) > 1}
+
+
 def desde_api() -> list[dict[str, Any]]:
     r = SESION.get(API, headers=UA, timeout=30)
     r.raise_for_status()
@@ -146,6 +158,8 @@ def main() -> None:
         f["iso3"], f["iso3_origen"] = resolver_iso3(f, iso)
         if not f["iso3"]:
             sin_iso.append(f["pais"])
+    for iso3, niveles in iso3_con_niveles_distintos(filas).items():
+        print(f"[aviso] varios avisos resuelven a {iso3} con niveles {niveles}", file=sys.stderr)
 
     doc = {
         "actualizado": ahora(),

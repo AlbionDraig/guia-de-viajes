@@ -7,7 +7,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 import fetch_alertas  # noqa: E402
-from fetch_alertas import iso3_desde_url, nivel_desde_titulo, resolver_iso3  # noqa: E402
+from fetch_alertas import (  # noqa: E402
+    iso3_con_niveles_distintos,
+    iso3_desde_url,
+    nivel_desde_titulo,
+    resolver_iso3,
+)
 
 BASE = "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories"
 VIEJA = "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories"
@@ -103,17 +108,38 @@ def test_bonaire_resuelve_a_bes_sin_colisionar_con_saba_y_sint_eustatius():
     assert resolver_iso3(saba, {}) == (None, None)
 
 
-def test_main_resuelve_iso3_y_registra_el_origen(monkeypatch, tmp_path):
+def test_iso3_con_niveles_distintos_ignora_duplicados_con_el_mismo_nivel():
+    filas = [
+        {"pais": "Tonga", "nivel": 1, "iso3": "TON"},
+        {"pais": "Tonga", "nivel": 1, "iso3": "TON"},
+        {"pais": "Gaza", "nivel": 4, "iso3": None},
+        {"pais": "Otro Gaza", "nivel": 3, "iso3": None},
+    ]
+    assert iso3_con_niveles_distintos(filas) == {}
+
+
+def test_iso3_con_niveles_distintos_detecta_el_conflicto():
+    filas = [
+        {"pais": "Tonga", "nivel": 3, "iso3": "TON"},
+        {"pais": "Tonga", "nivel": 1, "iso3": "TON"},
+        {"pais": "Peru", "nivel": 2, "iso3": "PER"},
+    ]
+    assert iso3_con_niveles_distintos(filas) == {"TON": [1, 3]}
+
+
+def test_main_resuelve_iso3_y_registra_el_origen(monkeypatch, tmp_path, capsys):
     filas = [
         {"pais": "Denmark", "nivel": 2, "fecha": "", "url": f"{BASE}/destination.dnk.html"},
         {"pais": "Gaza", "nivel": 4, "fecha": "", "url": f"{BASE}/destination.xgz.html"},
         {"pais": "Antarctica", "nivel": 2, "fecha": "", "url": f"{BASE}/destination.ata.html"},
+        {"pais": "Tonga", "nivel": 1, "fecha": "", "url": f"{BASE}/destination.ton.html"},
+        {"pais": "Tonga", "nivel": 3, "fecha": "", "url": f"{VIEJA}/tonga-travel-advisory.html"},
     ] + [
         {"pais": f"Pais {i}", "nivel": 1, "fecha": "", "url": f"{VIEJA}/p{i}-travel-advisory.html"}
         for i in range(100)
     ]
     mapa = tmp_path / "paises_iso.yml"
-    mapa.write_text("Pais 0: AAA\n", encoding="utf-8")
+    mapa.write_text("Pais 0: AAA\nTonga: TON\n", encoding="utf-8")
     salida = tmp_path / "alertas.json"
     monkeypatch.setattr(fetch_alertas, "desde_api", MagicMock(return_value=filas))
     monkeypatch.setattr(fetch_alertas, "MAPA_ISO", mapa)
@@ -131,3 +157,4 @@ def test_main_resuelve_iso3_y_registra_el_origen(monkeypatch, tmp_path):
     assert por_pais["Antarctica"]["iso3"] is None
     assert "Antarctica" in doc["sin_iso"]
     assert "Denmark" not in doc["sin_iso"]
+    assert "[aviso] varios avisos resuelven a TON con niveles [1, 3]" in capsys.readouterr().err
