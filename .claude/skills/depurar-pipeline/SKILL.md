@@ -12,7 +12,7 @@ description: Diagnostica y reproduce un fallo del cron diario de datos (workflow
    docker compose run --rm pipeline scripts/fetch_trm.py
    docker compose run --rm pipeline scripts/build.py
    ```
-   O nativo: `python scripts/<script>.py`.
+   O nativo: `uv run python scripts/<script>.py`.
 3. **Clasificar la causa**:
    | Síntoma | Causa probable | Acción |
    |---|---|---|

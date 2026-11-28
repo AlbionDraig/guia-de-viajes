@@ -31,5 +31,5 @@ Sin mise: los mismos comandos están en las tareas de `mise.toml`, con `uv run` 
 | vitest | ✅ / ❌ | n tests, cobertura |
 | vite build | ✅ / ❌ | tamaño del bundle |
 
-Nota: `python scripts/build.py` reescribe `web/public/datos.json` (cambia `generado`). Si no
+Nota: `uv run python scripts/build.py` reescribe `web/public/datos.json` (cambia `generado`). Si no
 había cambios de datos, avisa a la persona para que decida si descartar ese diff.

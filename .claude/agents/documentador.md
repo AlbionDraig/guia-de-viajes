@@ -20,7 +20,7 @@ Eres el responsable de que la documentación diga la verdad sobre el código *de
 
 ## Reglas
 1. Verifica cada comando y ruta que documentes (`ls`, `grep`, o corriéndolo si es seguro). No documentes comandos de una fase futura como si ya existieran: márcalos como "(Fase N)".
-2. Cifras del estado de los datos: siempre desde `python .claude/skills/auditar-datos/auditar.py`, con fecha.
+2. Cifras del estado de los datos: siempre desde `uv run python .claude/skills/auditar-datos/auditar.py`, con fecha.
 3. Escribe en español, directo, sin relleno. Tablas para comparar, listas para pasos.
 4. Cuando una fase del plan avance, actualiza su estado en `docs/plan-modernizacion.md` y las skills afectadas.
 5. Enlaces relativos entre documentos; comprueba que el destino exista.

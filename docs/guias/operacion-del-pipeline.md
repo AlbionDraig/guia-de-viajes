@@ -13,7 +13,7 @@ las 06:00 de Colombia y puede lanzarse a mano desde Actions. Abre tres tipos de 
 
 Skill: `/triage-alertas` (usa el agente `revisor-alertas`).
 
-1. `python scripts/vigilar_cambios.py` muestra qué subió, qué bajó y qué países son nuevos.
+1. `uv run python scripts/vigilar_cambios.py` muestra qué subió, qué bajó y qué países son nuevos.
 2. Por cada país: leer el aviso oficial (campo `url` en `data/generado/alertas.json`), listar las ciudades del catálogo en ese país y decidir si alguna necesita `nivel_manual`.
 3. Un nivel no se baja con un override sin una fuente gubernamental subnacional.
 4. País nuevo sin ISO3: agregarlo a `data/paises_iso.yml`, o a `EXCLUIDOS` en `scripts/completar_paises_iso.py` con la razón si no es mapeable 1:1.
@@ -37,5 +37,5 @@ Skill: `/depurar-pipeline`.
 ## Frescura
 
 Mientras no exista el chequeo automático (Fase 4), revisar a mano:
-`python .claude/skills/auditar-datos/auditar.py`, sección "Frescura de datos automáticos". Las
+`mise run auditar`, sección "Frescura de datos automáticos". Las
 alertas no deberían tener más de 36 h.

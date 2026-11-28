@@ -7,7 +7,7 @@ description: Procesa un cambio de niveles de alerta de viaje (issue con etiqueta
 
 1. **Ver qué cambió**
    ```bash
-   python scripts/vigilar_cambios.py
+   uv run python scripts/vigilar_cambios.py
    git log -p -2 -- data/generado/alertas.json | head -200
    ```
 2. **Analizar**: delega al agente `revisor-alertas` con la lista de países. Devuelve, por país, el motivo con enlace oficial, las ciudades afectadas, los overrides propuestos y la cobertura del mapa.

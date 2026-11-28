@@ -120,7 +120,7 @@ Hallazgo para la Fase 2: el feed del Departamento de Estado renombró países ("
 | Cron estable | 1 corrida (2026-11-28) | 14 días seguidos |
 | Cobertura de tests Python | 54 % | ≥ 90 % |
 
-Medición: `python .claude/skills/auditar-datos/auditar.py`.
+Medición: `mise run auditar`.
 
 ### Fase 3 · Frontend de producto
 
