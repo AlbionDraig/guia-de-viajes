@@ -10,7 +10,8 @@ agentes de IA.
 2. **Cada commit deja el repo verde.** `mise run check` pasa en cada commit, no solo al final
    del PR; así `git bisect` funciona y cualquier commit se puede revertir solo.
 3. **Tamaño orientativo:** un commit cambia hasta ~200 líneas y un PR hasta ~400, sin contar
-   lo que no se revisa a mano (lockfiles, archivos generados, formato automático).
+   lockfiles ni archivos generados. Un commit de solo formato automático no se revisa línea por
+   línea, pero sí cuenta para el aviso de CI: mejor en un PR propio, y se dice en la descripción.
 4. **No mezclar tipos de cambio.** Van siempre en commits propios:
    - formato automático (`ruff format`, Prettier) y renombres masivos;
    - regeneración de lockfiles (`uv.lock`, `package-lock.json`);
@@ -29,7 +30,7 @@ agentes de IA.
 
 ## Cómo se aplica
 
-- El workflow `pr.yml` cuenta las líneas del PR (sin lockfiles ni generados) y deja un aviso si
-  pasa de 400. No bloquea: hay excepciones legítimas, pero obliga a justificarlas.
+- El workflow `pr.yml` cuenta las líneas del PR (sin lockfiles ni generados; el formato sí
+  cuenta) y deja un aviso si pasa de 400. No bloquea: hay excepciones legítimas, pero obliga a justificarlas.
 - El agente `revisor-calidad` revisa esta política en su checklist.
 - Antes de abrir un PR grande, pregúntate cómo partirlo en PRs apilados.

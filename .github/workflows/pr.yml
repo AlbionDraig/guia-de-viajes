@@ -41,19 +41,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: 2 # el merge commit del PR y su primer padre (la punta de la rama base)
           persist-credentials: false
 
       # Política de cambios pequeños (docs/guias/politica-de-commits.md): avisa, no bloquea.
       - name: Contar líneas revisables
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
           LIMITE: "400"
+        # HEAD es el merge commit que GitHub arma para el PR; HEAD^1 es la base tal como
+        # está hoy. Comparar con base.sha del evento contaría commits ajenos si la base avanzó.
         run: |
-          lineas=$(git diff --numstat "$BASE"...HEAD -- . \
+          lineas=$(git diff --numstat HEAD^1 HEAD -- . \
             ':!uv.lock' ':!web/package-lock.json' ':!data/generado/**' ':!web/public/datos.json' \
             | awk '$1 != "-" { s += $1 + $2 } END { print s + 0 }')
           echo "Líneas revisables cambiadas: $lineas (límite orientativo: $LIMITE)"
           if [ "$lineas" -gt "$LIMITE" ]; then
-            echo "::warning title=PR grande::$lineas líneas (sin lockfiles ni generados). La política pide ~$LIMITE: parte el PR en PRs apilados o justifica la excepción en la descripción."
+            echo "::warning title=PR grande::$lineas líneas (sin lockfiles ni generados; el formato automático sí cuenta). La política pide ~$LIMITE: parte el PR en PRs apilados o justifica la excepción en la descripción."
           fi
