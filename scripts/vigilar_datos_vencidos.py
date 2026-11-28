@@ -8,6 +8,7 @@ solo viejos).
 
 Uso: python scripts/vigilar_datos_vencidos.py > vencidos.md
 """
+
 import sys
 from datetime import date
 from pathlib import Path

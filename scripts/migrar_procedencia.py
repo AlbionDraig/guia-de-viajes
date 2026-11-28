@@ -17,6 +17,7 @@ No se ejecuta como parte del pipeline diario. Se corre una vez.
 
 Uso: python scripts/migrar_procedencia.py
 """
+
 import re
 from pathlib import Path
 
@@ -37,10 +38,7 @@ def migrar(ruta: Path, fuente: str) -> int:
         m = PATRON_FILA.match(linea)
         if not m or "fuente:" in m["cuerpo"]:
             continue  # comentario, línea vacía, o ya migrada
-        lineas[i] = (
-            f"{m['clave']}:{m['espacio']}{{{m['cuerpo']}, "
-            f'fuente: "{fuente}", verificado: {HOY}}}'
-        )
+        lineas[i] = f'{m["clave"]}:{m["espacio"]}{{{m["cuerpo"]}, fuente: "{fuente}", verificado: {HOY}}}'
         tocadas += 1
     ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
     return tocadas

@@ -1,4 +1,5 @@
 """Escritura compartida por los scripts que generan data/generado/*.json y web/datos.json."""
+
 import json
 from datetime import UTC, datetime
 from pathlib import Path

@@ -51,8 +51,18 @@ def test_costo_sin_fuente_ni_verificado_sigue_siendo_valido():
 
 
 def test_costo_con_fuente_y_verificado():
-    c = CostoCiudad(vuelo=1, aloj_eco=1, pers_eco=1, aloj_med=1, pers_med=1,
-                     fuente="Numbeo", verificado="2026-10-03")  # type: ignore[arg-type]  # pydantic convierte el texto a date
+    # Como lo carga esquema.py desde el YAML: un dict; pydantic convierte el texto a date.
+    c = CostoCiudad.model_validate(
+        {
+            "vuelo": 1,
+            "aloj_eco": 1,
+            "pers_eco": 1,
+            "aloj_med": 1,
+            "pers_med": 1,
+            "fuente": "Numbeo",
+            "verificado": "2026-10-03",
+        }
+    )
     assert c.fuente == "Numbeo"
     assert str(c.verificado) == "2026-10-03"
 

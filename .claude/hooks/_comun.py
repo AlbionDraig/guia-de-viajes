@@ -5,6 +5,7 @@ Convención de salida (ver docs de hooks de Claude Code):
   - exit 0  -> continúa normal
   - exit 2  -> bloquea (PreToolUse) o le devuelve el mensaje de stderr al agente (PostToolUse)
 """
+
 from __future__ import annotations
 
 import json

@@ -10,6 +10,7 @@ fuente) y se pisa en la siguiente corrida.
   legítimos (`python scripts/build.py`, los fetch_*.py) siguen funcionando, y los
   comandos de git (restaurar, ver diffs) también.
 """
+
 from __future__ import annotations
 
 import re
@@ -25,8 +26,10 @@ GENERADOS = {
     "web/public/datos.json": "lo escribe scripts/build.py",
     "web/dist/": "lo escribe `npm run build`",
 }
-MENSAJE = ("Cambia la fuente (data/*.yml o el script) y regenera con `python scripts/build.py` "
-           "(o el fetch_*.py correspondiente).")
+MENSAJE = (
+    "Cambia la fuente (data/*.yml o el script) y regenera con `python scripts/build.py` "
+    "(o el fetch_*.py correspondiente)."
+)
 
 _RUTA = r"data[\\/]+generado|web[\\/]+public[\\/]+datos\.json|web[\\/]+dist\b"
 RUTA_GENERADA = re.compile(_RUTA, re.IGNORECASE)
@@ -57,8 +60,10 @@ def revisar_comando(comando: str) -> None:
         if SOLO_GIT.match(segmento):
             continue
         if REDIRECCION.search(segmento) or (RUTA_GENERADA.search(segmento) and ESCRITURA.search(segmento)):
-            fallar("Bloqueado: el comando parece escribir en un archivo generado "
-                   f"(`{segmento.strip()[:120]}`). Esos archivos no se editan a mano. {MENSAJE}")
+            fallar(
+                "Bloqueado: el comando parece escribir en un archivo generado "
+                f"(`{segmento.strip()[:120]}`). Esos archivos no se editan a mano. {MENSAJE}"
+            )
 
 
 def main() -> None:

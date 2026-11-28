@@ -14,6 +14,7 @@ reemplazo (candidatos sin explorar todavía: Tripgic, Duffel).
 
 Salida: data/generado/vuelos.json
 """
+
 import os
 import sys
 import time
@@ -27,7 +28,7 @@ from sesion import sesion_con_reintentos
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "data" / "generado" / "vuelos.json"
 CIUDADES = RAIZ / "data" / "ciudades.yml"
-BASE = "https://test.api.amadeus.com"   # produccion: https://api.amadeus.com
+BASE = "https://test.api.amadeus.com"  # produccion: https://api.amadeus.com
 SESION = sesion_con_reintentos()
 
 
@@ -45,9 +46,11 @@ def token() -> str | None:
         r.raise_for_status()
         tk: str = r.json()["access_token"]
         return tk
-    except Exception as e:                        # noqa: BLE001
-        print(f"[aviso] token de Amadeus no disponible ({e}); se omite la actualización de vuelos",
-              file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(
+            f"[aviso] token de Amadeus no disponible ({e}); se omite la actualización de vuelos",
+            file=sys.stderr,
+        )
         return None
 
 
@@ -97,9 +100,9 @@ def main() -> None:
                 precios[c["id"]] = round(p)
             else:
                 fallidos.append(c["id"])
-        except Exception as e:                   # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
             fallidos.append(f"{c['id']}: {e}")
-        time.sleep(0.4)                          # respeta el límite de la capa gratuita
+        time.sleep(0.4)  # respeta el límite de la capa gratuita
 
     doc = {
         "actualizado": ahora(),

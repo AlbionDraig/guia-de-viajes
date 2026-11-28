@@ -12,3 +12,6 @@ web/dist/
 # solo lo personal queda fuera.
 .claude/settings.local.json
 .claude/**/__pycache__/
+web/coverage/
+.audit-req.txt
+.coverage

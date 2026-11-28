@@ -7,6 +7,7 @@ Regla de precedencia:
   2. dato descargado automáticamente
   3. valor curado como respaldo
 """
+
 import json
 from pathlib import Path
 from typing import Any
@@ -82,7 +83,7 @@ def resolver_ciudad(
     cid = c["id"]
 
     if "nivel_manual" in c:
-        nivel, origen = c["nivel_manual"], "manual"     # estados de México, zonas con excepción
+        nivel, origen = c["nivel_manual"], "manual"  # estados de México, zonas con excepción
     elif c.get("iso3") in por_iso:
         nivel, origen = por_iso[c["iso3"]], "state_dept"
     else:
@@ -96,15 +97,28 @@ def resolver_ciudad(
 
     ent = entradas.get(c["pais"], {})
     return {
-        "id": cid, "ciudad": c["ciudad"], "zona": c["zona"], "pais": c["pais"],
-        "region": c["region"], "iso3": c.get("iso3"), "iata": c.get("iata"),
-        "lat": c["lat"], "lon": c["lon"], "nota": c.get("nota", ""),
-        "nivel": nivel, "nivel_origen": origen,
-        "vuelo": vuelo, "vuelo_origen": origen_vuelo,
-        "aloj_eco": cst.get("aloj_eco"), "pers_eco": cst.get("pers_eco"),
-        "aloj_med": cst.get("aloj_med"), "pers_med": cst.get("pers_med"),
-        "visa": ent.get("tipo", "verificar"), "visa_texto": ent.get("texto", "Verificar"),
-        "estadia": ent.get("estadia", "—"), "tarifa": ent.get("tarifa", 0),
+        "id": cid,
+        "ciudad": c["ciudad"],
+        "zona": c["zona"],
+        "pais": c["pais"],
+        "region": c["region"],
+        "iso3": c.get("iso3"),
+        "iata": c.get("iata"),
+        "lat": c["lat"],
+        "lon": c["lon"],
+        "nota": c.get("nota", ""),
+        "nivel": nivel,
+        "nivel_origen": origen,
+        "vuelo": vuelo,
+        "vuelo_origen": origen_vuelo,
+        "aloj_eco": cst.get("aloj_eco"),
+        "pers_eco": cst.get("pers_eco"),
+        "aloj_med": cst.get("aloj_med"),
+        "pers_med": cst.get("pers_med"),
+        "visa": ent.get("tipo", "verificar"),
+        "visa_texto": ent.get("texto", "Verificar"),
+        "estadia": ent.get("estadia", "—"),
+        "tarifa": ent.get("tarifa", 0),
     }
 
 

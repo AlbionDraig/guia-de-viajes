@@ -3,6 +3,7 @@ Validación de esquema para los YAML curados a mano en data/.
 Falla rápido y con mensaje claro si algo quedó mal escrito, en vez de dejar
 que el error aparezca silenciosamente en datos.json o en el sitio.
 """
+
 from datetime import date
 from pathlib import Path
 from typing import Any

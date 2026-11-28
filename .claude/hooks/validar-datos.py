@@ -2,6 +2,7 @@
 los mismos modelos pydantic que usa el pipeline (scripts/esquema.py), y le
 devuelve al agente el error exacto si algo quedó mal escrito.
 """
+
 from __future__ import annotations
 
 import re
@@ -18,12 +19,15 @@ ISO3 = re.compile(r"^[A-Z]{3}$")
 def validar(ruta: str) -> None:
     try:
         import yaml
+
         sys.path.insert(0, str(RAIZ / "scripts"))
         import esquema
     except ImportError as e:
         # Sin dependencias instaladas no se puede validar: avisar (visible) sin bloquear.
-        avisar(f"[validar-datos] omitido: falta una dependencia ({e}); `{ruta}` NO se validó. "
-               "Instala con `pip install -r scripts/requirements-dev.txt`.")
+        avisar(
+            f"[validar-datos] omitido: falta una dependencia ({e}); `{ruta}` NO se validó. "
+            "Instala con `pip install -r scripts/requirements-dev.txt`."
+        )
 
     try:
         if ruta == "data/ciudades.yml":
@@ -38,8 +42,10 @@ def validar(ruta: str) -> None:
             if malos:
                 raise ValueError(f"valores que no son ISO3 en mayúsculas: {malos}")
     except Exception as e:  # noqa: BLE001 - cualquier fallo de carga es un dato inválido
-        fallar(f"`{ruta}` no pasa la validación del esquema:\n{e}\n"
-               "Corrige el archivo antes de seguir (ver scripts/esquema.py).")
+        fallar(
+            f"`{ruta}` no pasa la validación del esquema:\n{e}\n"
+            "Corrige el archivo antes de seguir (ver scripts/esquema.py)."
+        )
 
 
 def main() -> None:

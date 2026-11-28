@@ -11,6 +11,7 @@ que son transitorios en una edición a medias; el CI los sigue revisando.
 Por qué no `ruff format`: el código actual no está formateado con ruff; se
 activa cuando la Fase 1 formatee todo el repo en un solo commit.
 """
+
 from __future__ import annotations
 
 import shutil
@@ -40,18 +41,26 @@ def main() -> None:
         return
     ruff = comando_ruff()
     if ruff is None:
-        avisar("[formatear-python] ruff no está instalado; se omite el lint. "
-               "Instala con `pip install -r scripts/requirements-dev.txt`.")
+        avisar(
+            "[formatear-python] ruff no está instalado; se omite el lint. "
+            "Instala con `pip install -r scripts/requirements-dev.txt`."
+        )
         return
     for ruta in rutas:
         r = como_posix(ruta)
         res = subprocess.run(
             [*ruff, "check", "--no-fix", "--ignore", IGNORAR, "--output-format", "concise", r],
-            cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            cwd=RAIZ,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         if res.returncode != 0:
-            fallar(f"ruff encontró problemas en `{r}` (si son de una edición a medias, "
-                   f"ignóralos hasta terminar):\n{res.stdout}{res.stderr}")
+            fallar(
+                f"ruff encontró problemas en `{r}` (si son de una edición a medias, "
+                f"ignóralos hasta terminar):\n{res.stdout}{res.stderr}"
+            )
 
 
 if __name__ == "__main__":
