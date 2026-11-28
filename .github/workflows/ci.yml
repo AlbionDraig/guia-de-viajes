@@ -21,7 +21,7 @@ jobs:
         run: pip install -r scripts/requirements-dev.txt
 
       - name: Lint (ruff)
-        run: ruff check scripts/ tests/
+        run: ruff check scripts/ tests/ .claude/
 
       - name: Vulnerabilidades conocidas (pip-audit)
         run: pip-audit -r scripts/requirements.txt
