@@ -89,10 +89,18 @@ def test_resolver_iso3_con_url_vieja_o_ausente_usa_el_nombre():
     assert resolver_iso3({"pais": "Tonga"}, {"Tonga": "TON"}) == ("TON", "nombre")
 
 
+def test_resolver_iso3_no_pinta_antartida_ni_por_url_ni_por_nombre():
+    por_url = {"pais": "Antarctica", "url": f"{BASE}/destination.ata.html"}
+    por_nombre = {"pais": "Antarctica", "url": ""}
+    assert resolver_iso3(por_url, {}) == (None, None)
+    assert resolver_iso3(por_nombre, {"Antarctica": "ATA"}) == (None, None)
+
+
 def test_main_resuelve_iso3_y_registra_el_origen(monkeypatch, tmp_path):
     filas = [
         {"pais": "Denmark", "nivel": 2, "fecha": "", "url": f"{BASE}/destination.dnk.html"},
         {"pais": "Gaza", "nivel": 4, "fecha": "", "url": f"{BASE}/destination.xgz.html"},
+        {"pais": "Antarctica", "nivel": 2, "fecha": "", "url": f"{BASE}/destination.ata.html"},
     ] + [
         {"pais": f"Pais {i}", "nivel": 1, "fecha": "", "url": f"{VIEJA}/p{i}-travel-advisory.html"}
         for i in range(100)
@@ -113,4 +121,6 @@ def test_main_resuelve_iso3_y_registra_el_origen(monkeypatch, tmp_path):
     assert por_pais["Gaza"]["iso3"] is None
     assert por_pais["Gaza"]["iso3_origen"] is None
     assert "Gaza" in doc["sin_iso"]
+    assert por_pais["Antarctica"]["iso3"] is None
+    assert "Antarctica" in doc["sin_iso"]
     assert "Denmark" not in doc["sin_iso"]

@@ -31,6 +31,14 @@ PATRON = re.compile(r"^(.*?)\s*[-–]\s*Level\s*(\d)", re.I)
 # ".../travel-advisories/destination.civ.html" -> "civ"
 PATRON_URL = re.compile(r"/destination\.([a-z]{3})\.html$", re.I)
 
+# ISO3 válidos que a propósito no llegan al mapa, vengan de la URL o del nombre: el aviso
+# queda con iso3=None y en sin_iso. (Las exclusiones por nombre viven en
+# EXCLUIDOS de scripts/completar_paises_iso.py.)
+NO_PINTAR = {
+    "ATA": "Antártida no es un destino con viajeros ni ciudades; pintarla teñiría toda la "
+    "franja inferior del mapa con su nivel. Se deja gris.",
+}
+
 
 def nivel_desde_titulo(titulo: str) -> tuple[str | None, int | None]:
     m = PATRON.match(titulo.strip())
@@ -56,14 +64,17 @@ def iso3_desde_url(url: str) -> str | None:
 
 
 def resolver_iso3(fila: dict[str, Any], por_nombre: dict[str, str]) -> tuple[str | None, str | None]:
-    """ISO3 de un aviso y el método que lo resolvió: primero la URL, luego el nombre."""
-    desde_url = iso3_desde_url(fila.get("url") or "")
-    if desde_url:
-        return desde_url, "url"
-    desde_nombre = por_nombre.get(fila.get("pais") or "")
-    if desde_nombre:
-        return desde_nombre, "nombre"
-    return None, None
+    """ISO3 de un aviso y el método que lo resolvió: primero la URL, luego el nombre.
+
+    Un ISO3 de NO_PINTAR se descarta venga de donde venga: (None, None).
+    """
+    iso3: str | None = iso3_desde_url(fila.get("url") or "")
+    origen = "url"
+    if not iso3:
+        iso3, origen = por_nombre.get(fila.get("pais") or ""), "nombre"
+    if not iso3 or iso3 in NO_PINTAR:
+        return None, None
+    return iso3, origen
 
 
 def desde_api() -> list[dict[str, Any]]:
