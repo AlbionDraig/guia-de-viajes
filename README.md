@@ -3,7 +3,7 @@
 Mapa y comparador de destinos desde BOG, con costos estimados y niveles de alerta
 que se actualizan solos todos los días.
 
-**Sitio publicado:** `https://TU-USUARIO.github.io/viajes-desde-bogota/`
+**Sitio publicado:** https://albiondraig.github.io/guia-de-viajes/
 
 > **Estado:** en modernización. La base técnica es sólida, pero varios datos curados todavía son
 > estimados sin fuente ([diagnóstico](docs/datos/diagnostico.md)). Rumbo y fases en
@@ -59,8 +59,13 @@ que sepas qué tan viejo está.
 ├── .github/
 │   ├── workflows/
 │   │   ├── actualizar-datos.yml # cron diario (corre en Docker) + publicación en Pages
-│   │   └── ci.yml               # lint + tests + pip-audit (Python) y vitest (web) en cada PR
-│   └── dependabot.yml           # actualiza pip, npm, la imagen Docker y versiones de Actions
+│   │   ├── ci.yml               # puerta de calidad (mise run check:*), imagen del cron y gitleaks
+│   │   ├── codeql.yml           # análisis estático de seguridad (Python, JS, Actions)
+│   │   ├── scorecard.yml        # OpenSSF Scorecard
+│   │   ├── pr.yml               # título del PR con Conventional Commits
+│   │   └── release-please.yml   # versiones y CHANGELOG (apagado hasta habilitarlo)
+│   ├── CODEOWNERS
+│   └── dependabot.yml           # uv, npm, Docker y Actions, agrupados y con 14 días de espera
 ├── scripts/
 │   ├── fetch_alertas.py         # Departamento de Estado -> alertas.json
 │   ├── fetch_trm.py             # datos.gov.co -> trm.json
@@ -70,9 +75,7 @@ que sepas qué tan viejo está.
 │   ├── esquema.py               # valida los YAML de data/ (pydantic) antes de usarlos
 │   ├── sesion.py                # sesión de requests con reintentos/backoff
 │   ├── salida.py                # timestamp + escritura de JSON, compartido por fetch_*.py y build.py
-│   ├── migrar_catalogo.py       # migración de un solo uso (ver "Historia" más abajo)
-│   ├── requirements.txt         # dependencias de producción, versión pineada
-│   └── requirements-dev.txt     # + pytest, ruff y pip-audit, para desarrollo/CI
+│   └── migrar_catalogo.py       # migración de un solo uso (ver "Historia" más abajo)
 ├── tests/                       # pytest: reglas de precedencia, esquema, parseo de alertas
 ├── data/
 │   ├── ciudades.yml             # catálogo curado: ciudad, zona, coords, IATA
@@ -101,6 +104,8 @@ que sepas qué tan viejo está.
 ├── docs/                        # plan, arquitectura, diagnóstico de datos, ADRs, guías, referencia
 ├── .claude/                     # agentes, skills y hooks de IA (ver docs/guias/trabajar-con-agentes.md)
 ├── AGENTS.md                    # instrucciones canónicas para agentes de IA (CLAUDE.md lo importa)
+├── mise.toml                    # versiones de herramientas (uv, Node) y tareas: mise run check, dev, datos…
+├── pyproject.toml / uv.lock     # dependencias de Python (rangos / versiones exactas con hashes)
 ├── Dockerfile                   # imagen del pipeline (fetch_*.py + build.py), base pineada por digest
 ├── docker-compose.yml           # `docker compose run pipeline ...` para desarrollo local
 ├── pyproject.toml               # config de ruff y pytest
@@ -137,27 +142,28 @@ git push -u origin main
 Luego en GitHub:
 
 1. **Settings → Pages → Source: GitHub Actions**
-2. **Settings → Actions → General → Workflow permissions: Read and write**
-3. Opcional: **Settings → Secrets and variables → Actions** y agrega
+2. Opcional: **Settings → Secrets and variables → Actions** y agrega
    `AMADEUS_CLIENT_ID` y `AMADEUS_CLIENT_SECRET`
    (regístrate gratis en `developers.amadeus.com`)
-4. **Actions → Actualizar datos → Run workflow** para la primera corrida
+3. **Actions → Actualizar datos → Run workflow** para la primera corrida
 
-Local, con Python + Node:
+No hace falta dar permisos de escritura por defecto a Actions: cada workflow declara
+los permisos mínimos que usa.
+
+Local, con [mise](https://mise.jdx.dev) (instala uv y Node en las versiones del repo;
+Python 3.12 lo trae uv):
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r scripts/requirements-dev.txt
-python scripts/fetch_alertas.py
-python scripts/fetch_trm.py
-python scripts/build.py          # -> web/public/datos.json
-
-cd web
-npm install
-npm run dev                      # servidor de desarrollo con recarga en caliente
+mise install
+mise run instalar                # uv sync + npm ci
+mise run datos                   # descarga las fuentes y regenera web/public/datos.json
+mise run dev                     # servidor de desarrollo con recarga en caliente
 # o, para previsualizar el build de producción tal cual lo sirve Pages:
-npm run build && npm run preview
+cd web && npm run build && npm run preview
 ```
+
+Sin mise, lo mismo con `uv sync`, `uv run python scripts/build.py` y `npm ci --prefix web`
+(ver [AGENTS.md](AGENTS.md#comandos)).
 
 Local, con Docker (no requiere instalar Python, Node ni las dependencias a mano):
 
@@ -174,16 +180,10 @@ docker compose up dev
 Antes de un commit o PR:
 
 ```bash
-ruff check scripts/ tests/ .claude/
-pytest tests/
-pip-audit -r scripts/requirements.txt
-
-cd web && npm test    # calc.js — costos, habitaciones compartidas, filtros
-# o, sin instalar Node en la máquina: docker compose run --rm web
+mise run check          # o, por partes: mise run check:py | check:audit | check:web
 ```
 
-(`.github/workflows/ci.yml` corre exactamente esto en dos jobs paralelos —
-`validar` para Python, `web` para JS —, en cada PR. El cron
+(`.github/workflows/ci.yml` corre exactamente estas tareas en cada PR. El cron
 `actualizar-datos.yml` corre `fetch_*.py` y `build.py` dentro de la misma
 imagen de Docker, para que el resultado sea idéntico en local, en CI y en la
 corrida programada.)
@@ -206,13 +206,15 @@ corrida programada.)
 - **`scripts/esquema.py`** valida con `pydantic` cada YAML de `data/` al
   cargarlo — un campo mal escrito falla con un mensaje claro en vez de
   colarse silenciosamente hasta `datos.json`.
-- **`.github/workflows/ci.yml`** corre dos jobs en paralelo en cada PR:
-  `validar` (ruff + pytest + `pip-audit` + build en seco de Python) y `web`
-  (`npm test` con Vitest + `npm run build` en seco de Vite), separados del
-  cron que sí publica.
-- **`.github/dependabot.yml`** abre PRs semanales para `pip`, `npm` (`web/`),
-  la imagen base de Docker (pineada por digest, no por tag flotante) y las
-  versiones de Actions.
+- **Puerta de calidad** (`mise run check`, la misma en local y en CI): ruff
+  (lint y formato), mypy estricto, pytest con cobertura mínima, pip-audit sobre
+  `uv.lock`, ESLint (con reglas de accesibilidad), Prettier, Vitest con
+  cobertura mínima y el build de Vite. El CI además construye la imagen del
+  cron y busca secretos con gitleaks; CodeQL y OpenSSF Scorecard corren aparte.
+- **Cadena de suministro:** dependencias de Python fijadas con hashes en
+  `uv.lock`, de JS en `package-lock.json`, imágenes Docker por digest y
+  GitHub Actions por SHA. Dependabot agrupa las actualizaciones y espera 14
+  días antes de proponer una versión nueva.
 - Chart.js es dependencia de `npm` (`chart.js/auto`), no un `<script>` de
   CDN — Dependabot lo mantiene al día solo, en vez de depender de que alguien
   actualice a mano un hash de integridad (SRI) cada vez que cambia de versión.

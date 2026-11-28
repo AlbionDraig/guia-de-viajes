@@ -19,12 +19,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 HOOKS = RAIZ / ".claude" / "hooks"
 
 
-def correr(hook: Path, evento: dict[str, Any] | str) -> subprocess.CompletedProcess[str]:
+def correr(hook: Path, evento: dict[str, Any] | str, *flags: str) -> subprocess.CompletedProcess[str]:
     entrada = evento if isinstance(evento, str) else json.dumps(evento)
     # Sin `encoding`: el hook usa la codificación por defecto del sistema, igual que al
     # correr dentro de Claude Code; los mensajes que se comparan son ASCII.
     return subprocess.run(
-        [sys.executable, str(hook)], input=entrada, capture_output=True, text=True, errors="replace"
+        [sys.executable, *flags, str(hook)], input=entrada, capture_output=True, text=True, errors="replace"
     )
 
 
@@ -105,6 +105,8 @@ def test_bloquea_powershell_que_escribe_generados():
         "cd web && npm run build",
         "python -m pytest tests/ > salida.txt",
         "docker compose run --rm -v ./web/dist:/srv web",
+        "uv run python scripts/build.py   # -> web/public/datos.json",
+        "echo 'build.py => web/public/datos.json'",
         "echo 'docs: corre docker compose run --rm pipeline para regenerar web/public/datos.json'",
     ],
 )
@@ -157,6 +159,25 @@ def test_validar_datos_rechaza_iso3_invalido(repo_copia):
 def test_validar_datos_ignora_otros_archivos(repo_copia):
     r = correr(repo_copia / ".claude/hooks/validar-datos.py", editar("README.md"))
     assert r.returncode == 0
+
+
+# `python -S` no carga site-packages: simula el `python` del PATH sin pydantic.
+
+
+def test_validar_datos_sin_dependencias_ni_venv_avisa_sin_bloquear(repo_copia):
+    r = correr(repo_copia / ".claude/hooks/validar-datos.py", editar("data/ciudades.yml"), "-S")
+    assert r.returncode == 0
+    assert "NO se valid" in json.loads(r.stdout)["systemMessage"]
+
+
+@pytest.mark.skipif(
+    not ((RAIZ / ".venv/bin/python").exists() or (RAIZ / ".venv/Scripts/python.exe").exists()),
+    reason="requiere el .venv de uv (mise run instalar)",
+)
+def test_validar_datos_sin_dependencias_usa_el_python_de_venv():
+    r = correr(HOOKS / "validar-datos.py", editar("data/ciudades.yml"), "-S")
+    assert r.returncode == 0, r.stderr
+    assert r.stdout == ""  # validó con .venv: ni error ni aviso
 
 
 # ---------------------------------------------------------------- auditoría de datos

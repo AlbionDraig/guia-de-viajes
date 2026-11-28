@@ -7,6 +7,9 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 ### Agregado
 
+- Fase 1: `mise.toml` (versiones y tareas; `mise run check` es la puerta de calidad), `uv` con `uv.lock`, mypy estricto, cobertura con piso (Python 54 %, lógica del frontend 95 %), ESLint 9 con reglas de accesibilidad, Prettier, CodeQL, gitleaks, OpenSSF Scorecard, títulos de PR con Conventional Commits, release-please (apagado) y CODEOWNERS.
+- Repositorio publicado en GitHub, sitio en GitHub Pages y primera corrida del cron (2026-11-28).
+
 - Plan de acción y modernización por fases en `docs/plan-modernizacion.md`.
 - Diagnóstico medido de la base de datos (`docs/datos/diagnostico.md`) y catálogo de fuentes oficiales candidatas (`docs/datos/fuentes.md`).
 - Registro de decisiones de arquitectura: ADRs 0001–0011 en `docs/adr/`.
@@ -17,11 +20,17 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 ### Cambiado
 
+- Dependencias de Python en `pyproject.toml` + `uv.lock` (se eliminan `scripts/requirements*.txt`); la imagen de Docker instala desde el lock.
+- Todas las GitHub Actions fijadas por SHA, con permisos mínimos por job; Dependabot agrupa y espera 14 días.
+- Código formateado con ruff format y Prettier; saltos de línea LF fijados con `.gitattributes`.
 - `AGENTS.md` pasa a ser la instrucción canónica para agentes de IA; `CLAUDE.md` la importa en lugar de duplicarla.
 - `.gitignore` versiona `.claude/` salvo `settings.local.json`.
 
 ### Corregido
 
+- En Windows, con la unidad en minúscula (`c:\`), Vitest no recogía ningún test; `web/scripts/vitest.mjs` lo evita.
+- Los scripts `vigilar_*.py` del cron ya no ocultan sus fallos con `|| true`.
+- Hooks: salida en UTF-8 (los acentos llegaban como "�"), `validar-datos` usa el `.venv` del proyecto, y el hook de shell ya no confunde flechas `->` o comentarios con redirecciones.
 - Documentación: el servicio de Docker Compose que sirve `web/dist/` se llama `prd`, no `sitio`; el de recarga en caliente es `dev`.
 
 ## Commit inicial · 2026-10-03 (`0c3fbca`, sin versión)

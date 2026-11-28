@@ -23,7 +23,7 @@ consulta nada más.
 
 ## Puerta de calidad antes de terminar (corre y pega la salida real)
 ```bash
-cd web && npm test && npm run build
+mise run check:web      # ESLint, Prettier, Vitest con cobertura, build
 ```
 Si el cambio es visual, levanta `npm run dev` o `npm run preview` y verifícalo en el navegador
 (con la herramienta de navegador disponible) antes de darlo por hecho.

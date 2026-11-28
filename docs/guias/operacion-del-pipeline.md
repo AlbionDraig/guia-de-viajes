@@ -17,7 +17,7 @@ Skill: `/triage-alertas` (usa el agente `revisor-alertas`).
 2. Por cada país: leer el aviso oficial (campo `url` en `data/generado/alertas.json`), listar las ciudades del catálogo en ese país y decidir si alguna necesita `nivel_manual`.
 3. Un nivel no se baja con un override sin una fuente gubernamental subnacional.
 4. País nuevo sin ISO3: agregarlo a `data/paises_iso.yml`, o a `EXCLUIDOS` en `scripts/completar_paises_iso.py` con la razón si no es mapeable 1:1.
-5. `python scripts/build.py && python -m pytest tests/`.
+5. `uv run python scripts/build.py && mise run check:py`.
 
 ## Depurar un cron caído
 

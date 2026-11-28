@@ -35,7 +35,7 @@ Nunca edites `data/generado/` ni `web/public/datos.json` (los escribe el pipelin
 1. Lee las filas afectadas y su `fuente`/`verificado` actual.
 2. Busca la fuente según la jerarquía. Usa WebFetch sobre la página oficial, no un resumen de terceros.
 3. Edita solo las filas verificadas.
-4. Corre `python scripts/build.py` y `pytest tests/test_esquema.py tests/test_build.py`.
+4. Corre `uv run python scripts/build.py` y `uv run pytest tests/test_esquema.py tests/test_build.py`.
 5. Si cambió la calidad de los datos, corre `python .claude/skills/auditar-datos/auditar.py`.
 
 ## Formato de tu reporte final

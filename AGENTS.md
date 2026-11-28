@@ -32,18 +32,29 @@ calidad de los datos antes que las funciones nuevas.
 
 ## Comandos
 
-Local, sin Docker:
+Herramientas fijadas en `mise.toml` (uv, Node) y `.python-version` (Python 3.12). Con
+[mise](https://mise.jdx.dev) instalado:
 ```bash
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r scripts/requirements-dev.txt
-python scripts/fetch_alertas.py      # -> data/generado/alertas.json
-python scripts/fetch_trm.py          # -> data/generado/trm.json
-python scripts/build.py              # -> web/public/datos.json
-
-cd web && npm install
-npm run dev                          # servidor de Vite con recarga en caliente
-# o: npm run build && npm run preview
+mise install                 # uv y Node en las versiones del repo
+mise run instalar            # uv sync (Python, desde uv.lock) + npm ci (web)
+mise run check               # puerta de calidad completa: lo mismo que el CI
+mise run formatear           # ruff + Prettier sobre todo el repo
+mise run datos               # descarga fuentes y regenera web/public/datos.json
+mise run auditar             # procedencia y frescura de los datos (solo lee)
+mise run dev                 # Vite con recarga en caliente
 ```
+
+Sin mise, los mismos comandos a mano (con `uv` y Node 24):
+```bash
+uv sync && npm ci --prefix web
+uv run python scripts/build.py                                      # regenera datos.json
+uv run pytest tests/test_build.py::test_nivel_manual_gana_siempre   # un test
+cd web && npm run dev
+```
+Las tareas `check:py`, `check:audit` y `check:web` de `mise.toml` listan cada comando de la
+puerta (ruff, ruff format, mypy, pytest con cobertura, pip-audit, ESLint, Prettier, Vitest con
+cobertura, build). Las dependencias de Python se cambian con `uv add` / `uv remove`, que
+actualizan `pyproject.toml` y `uv.lock`; nunca a mano.
 
 Con Docker (en Git Bash de Windows, antepón `MSYS_NO_PATHCONV=1`):
 ```bash
@@ -55,19 +66,11 @@ docker compose up dev                        # Vite con recarga en caliente en :
 docker compose up prd                        # sirve web/dist/ en http://localhost:8000 (requiere npm run build antes)
 ```
 `data/`, `web/` y `scripts/` se montan como volúmenes, no se hornean en la imagen: son estado
-versionado en git y el pipeline escribe de vuelta en el checkout.
+versionado en git y el pipeline escribe de vuelta en el checkout. La imagen instala las
+dependencias desde `uv.lock`, igual que en local y en CI.
 
-Puerta de calidad (lo mismo que corre `.github/workflows/ci.yml`):
-```bash
-ruff check scripts/ tests/ .claude/
-pytest tests/
-pip-audit -r scripts/requirements.txt
-cd web && npm test && npm run build
-```
-Un test: `pytest tests/test_build.py::test_nivel_manual_gana_siempre`.
-
-Auditar la calidad de los datos (solo lee archivos):
-`python .claude/skills/auditar-datos/auditar.py` (`--ref HEAD` para lo commiteado).
+Windows: `npm test` pasa por `web/scripts/vitest.mjs`, que normaliza la letra de unidad; sin
+eso, Vitest no recoge ningún test si la terminal abre el repo como `c:\...` (minúscula).
 
 ## Arquitectura
 
@@ -120,15 +123,18 @@ versión anterior sin build: el *frontend* tiene build; el *pipeline* no.
 
 ### CI/CD
 
-- `.github/workflows/ci.yml`: dos jobs en paralelo en cada PR. `validar` (ruff, pip-audit, pytest y build en seco) y `web` (vitest y build en seco de Vite).
+- `.github/workflows/ci.yml`: en cada PR y push a `main`, cuatro jobs en paralelo: `validar` (`mise run check:py` + `check:audit` + build en seco), `web` (`mise run check:web`), `imagen` (construye la imagen del cron) y `secretos` (gitleaks). Además: `codeql.yml` (Python, JS y Actions), `scorecard.yml` (OpenSSF), `pr.yml` (título del PR con Conventional Commits) y `release-please.yml` (apagado hasta habilitarlo; ver el workflow).
+- Todas las actions están fijadas por SHA, con la versión en comentario, y cada job declara sus permisos mínimos.
 - `.github/workflows/actualizar-datos.yml`: cron diario (06:00 Colombia). El job `actualizar` corre cada `fetch_*.py` y `build.py` en la misma imagen Docker que en local, commitea a `main` con identidad de bot y abre issues `pipeline-fallido`, `alertas` o `datos-vencidos` según el caso. El job `publicar` hace `npm ci` + `npm run build` en `web/` y publica `web/dist/` en Pages.
-- La imagen base de Docker y `node:24-slim` están fijadas por digest y las actualiza Dependabot.
-- Hoy el repositorio no tiene remote, así que el cron nunca ha corrido (Fase 1 del plan).
+- La imagen base de Docker y `node:24-slim` están fijadas por digest. Dependabot agrupa las actualizaciones menores, mantiene `react` y `react-dom` juntos y espera 14 días antes de proponer una versión nueva.
+- El repositorio está en `github.com/AlbionDraig/guia-de-viajes` y el sitio se publica en `albiondraig.github.io/guia-de-viajes/`.
 
 ### Tests (`tests/`)
 
 `test_build.py` (precedencia), `test_esquema.py` (validación pydantic), `test_fetch_alertas.py`
-(parseo de títulos del Departamento de Estado), `test_fetch_trm.py` y `test_fetch_vuelos.py`.
+(parseo de títulos del Departamento de Estado), `test_fetch_trm.py`, `test_fetch_vuelos.py` y
+`test_hooks_claude.py` (hooks de `.claude/` y heurística de la auditoría). `pytest` mide cobertura
+y falla por debajo del piso de `pyproject.toml`; mypy es estricto en `scripts/` y `.claude/`.
 Varios tests corren contra el catálogo *real* de `data/` (p. ej.
 `test_catalogo_real_ids_unicos`, `test_catalogo_real_niveles_en_rango_0_a_4`): un YAML mal editado
 rompe el CI directamente. No los cambies a fixtures.

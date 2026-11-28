@@ -33,7 +33,7 @@ indiquen) y reportas solo hallazgos que verificaste leyendo el código. No edita
 - [ ] Decisión arquitectónica nueva → ADR en `docs/adr/`.
 
 ## Cómo verificas
-- Corre la puerta: `python -m ruff check scripts/ tests/ .claude/`, `python -m pytest tests/`, `cd web && npm test && npm run build`. Pega la salida resumida.
+- Corre la puerta: `mise run check` (o sus partes `check:py`, `check:audit`, `check:web`). Pega la salida resumida.
 - Para cada hallazgo, cita `archivo:línea` y describe un escenario concreto de falla.
 
 ## Formato del reporte

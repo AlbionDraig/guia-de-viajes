@@ -41,8 +41,9 @@ Barreras que se aplican aunque el modelo "se olvide" de una regla. Están probad
 | `validar-datos.py` | después de editar `data/*.yml` | valida con `scripts/esquema.py`; si falla, le devuelve el error al agente |
 | `formatear-python.py` | después de editar un `.py` | `ruff check` sin modificar el archivo; reporta los problemas (ignora F401 e I, que son transitorios en una edición a medias) |
 
-Requisitos: `python` en el PATH y `pip install -r scripts/requirements-dev.txt`. Sin las
-dependencias, los hooks muestran un aviso visible (`systemMessage`) y no bloquean. Se escribieron en Python para que funcionen igual
+Requisitos: `python` en el PATH y el entorno del proyecto (`mise run instalar` o `uv sync`).
+`validar-datos` usa el Python de `.venv` si el del PATH no tiene pydantic; si no hay ninguno,
+muestra un aviso visible (`systemMessage`) y no bloquea. Se escribieron en Python para que funcionen igual
 en Windows y en Linux.
 
 Probar un hook a mano:

@@ -35,7 +35,10 @@ _RUTA = r"data[\\/]+generado|web[\\/]+public[\\/]+datos\.json|web[\\/]+dist\b"
 RUTA_GENERADA = re.compile(_RUTA, re.IGNORECASE)
 # Redirección cuyo destino es una ruta generada (`> data/generado/x.json`). Una
 # redirección a otro lado (`2>/dev/null`) no cuenta aunque el comando lea una.
-REDIRECCION = re.compile(r">{1,2}\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
+# (?<![-=]): una flecha en texto ("build.py -> web/public/datos.json") no es redirección.
+REDIRECCION = re.compile(r"(?<![-=])>{1,2}\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
+# Comentario de shell al final de una línea: es texto, no algo que se ejecute.
+COMENTARIO = re.compile(r"(^|\s)#\s.*$")
 ESCRITURA = re.compile(
     # (?<![-\w]): `rm` como comando, no como flag (`docker compose run --rm`).
     r"\bsed\b[^|;&]*\s-i|\btee\b|(?<![-\w])(cp|mv|rm|truncate|touch|dd)\b|"
@@ -56,7 +59,8 @@ def revisar_rutas(evento: dict[str, Any]) -> None:
 
 def revisar_comando(comando: str) -> None:
     # Cada segmento de una cadena (`a && b; c | d`) se evalúa por separado.
-    for segmento in re.split(r"&&|\|\||;|\n", comando):
+    for crudo in re.split(r"&&|\|\||;|\n", comando):
+        segmento = COMENTARIO.sub("", crudo)
         if SOLO_GIT.match(segmento):
             continue
         if REDIRECCION.search(segmento) or (RUTA_GENERADA.search(segmento) and ESCRITURA.search(segmento)):

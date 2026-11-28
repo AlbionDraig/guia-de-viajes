@@ -9,26 +9,26 @@ Corre todo, aunque falle algo a la mitad, y reporta cada paso. Nunca digas "pasa
 visto en la salida.
 
 ```bash
-python -m ruff check scripts/ tests/ .claude/
-python -m pytest tests/ -q
-pip-audit -r scripts/requirements.txt        # requiere red; si no hay, dilo
-python scripts/build.py                      # build en seco: usa data/generado/ commiteado
-cd web && npm test && npm run build
+mise run check                              # check:py + check:audit + check:web
+uv run python scripts/build.py              # build en seco: usa data/generado/ commiteado
 ```
 
-Sin Node instalado: `docker compose run --rm web npm test`. La imagen del pipeline no incluye
-`tests/` ni las dependencias de desarrollo, así que para Python instala
-`pip install -r scripts/requirements-dev.txt`.
+Si una tarea falla, corre las otras por separado (`mise run check:py`, `check:audit`,
+`check:web`) para reportarlas todas. `check:audit` requiere red; si no hay, dilo.
+Sin mise: los mismos comandos están en las tareas de `mise.toml`, con `uv run` y
+`npm --prefix web`.
 
 ## Reporte
 
 | Paso | Resultado | Detalle |
 |---|---|---|
-| ruff | ✅ / ❌ | n.º de errores |
-| pytest | ✅ / ❌ | n pasaron, n fallaron |
+| ruff (lint y formato) | ✅ / ❌ | n.º de errores |
+| mypy | ✅ / ❌ | n.º de errores |
+| pytest | ✅ / ❌ | n pasaron, n fallaron, cobertura |
 | pip-audit | ✅ / ❌ / omitido | vulnerabilidades |
 | build.py | ✅ / ❌ | ciudades, avisos |
-| vitest | ✅ / ❌ | n tests |
+| ESLint / Prettier | ✅ / ❌ | n.º de problemas |
+| vitest | ✅ / ❌ | n tests, cobertura |
 | vite build | ✅ / ❌ | tamaño del bundle |
 
 Nota: `python scripts/build.py` reescribe `web/public/datos.json` (cambia `generado`). Si no

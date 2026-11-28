@@ -18,7 +18,7 @@
 #   docker compose down                           # baja dev/prd cuando ya no se necesiten
 #
 # Nota sobre la imagen de "pipeline": se re-usa la ya construida salvo que
-# corras "docker compose build pipeline" — si editas requirements.txt o el
+# corras "docker compose build pipeline" — si editas pyproject.toml/uv.lock o el
 # Dockerfile, hay que reconstruir a mano (scripts/*.py sí se ve en vivo, ver
 # el volumen más abajo).
 #

@@ -23,13 +23,12 @@ producto: si publica algo incorrecto, el sitio lo muestra como cierto.
 
 ## Puerta de calidad antes de terminar (corre y pega la salida real)
 ```bash
-python -m ruff check scripts/ tests/ .claude/
-python -m pytest tests/
-pip-audit -r scripts/requirements.txt   # si cambiaste dependencias
-python scripts/build.py
+mise run check:py       # ruff, ruff format, mypy --strict, pytest con cobertura
+mise run check:audit    # si cambiaste dependencias (uv add / uv remove)
+uv run python scripts/build.py
 ```
 
 ## Rumbo (Fase 2 del plan, `docs/plan-modernizacion.md`)
-Paquete `pipeline/src/viajes/` con CLI `typer`, `httpx`+`tenacity`, `structlog`, mypy strict, un
+Paquete `pipeline/src/viajes/` con CLI `typer`, `httpx`+`tenacity`, `structlog`, un
 adaptador por fuente y QA de datos como puerta del cron. Si un cambio te acerca a ese rumbo sin
 romper nada, prefiérelo; no hagas la migración completa sin que te la pidan.

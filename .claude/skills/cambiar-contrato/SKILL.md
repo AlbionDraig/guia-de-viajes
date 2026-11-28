@@ -17,8 +17,7 @@ implícito (la Fase 2 lo vuelve JSON Schema y la Fase 3 genera los tipos TS; ADR
 4. **Cambia en este orden**: modelo de entrada (`scripts/esquema.py` si viene de YAML) → `scripts/build.py` → test en `tests/test_build.py` → consumo en `web/src` (en `calc.js`/`filtros.js` si es lógica, con test) → `docs/referencia/datos-json.md`.
 5. **Regenera y verifica** (pega la salida real):
    ```bash
-   python scripts/build.py
-   python -m pytest tests/
-   cd web && npm test && npm run build
+   uv run python scripts/build.py
+   mise run check
    ```
 6. **Registra**: entrada en `CHANGELOG.md` (`[Sin publicar]`). Si el cambio no es aditivo, escribe un ADR (`/nuevo-adr`).
