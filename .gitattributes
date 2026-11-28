@@ -1,0 +1,5 @@
+# LF en todos los sistemas: Prettier y ruff format lo exigen, y evita diffs
+# de solo saltos de línea entre Windows y Linux.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
