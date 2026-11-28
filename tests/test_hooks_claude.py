@@ -21,8 +21,8 @@ HOOKS = RAIZ / ".claude" / "hooks"
 
 def correr(hook: Path, evento: dict[str, Any] | str, *flags: str) -> subprocess.CompletedProcess[str]:
     entrada = evento if isinstance(evento, str) else json.dumps(evento)
-    # Sin `encoding`: el hook usa la codificación por defecto del sistema, igual que al
-    # correr dentro de Claude Code; los mensajes que se comparan son ASCII.
+    # Sin `encoding`: se decodifica con la del sistema. El hook fuerza UTF-8 en su salida
+    # (_comun.py); los mensajes que se comparan son ASCII, así que coinciden igual.
     return subprocess.run(
         [sys.executable, *flags, str(hook)], input=entrada, capture_output=True, text=True, errors="replace"
     )
