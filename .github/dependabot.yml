@@ -27,6 +27,11 @@ updates:
       # vitest y sus @vitest/* comparten versión: por separado, npm ci falla (ERESOLVE).
       vitest:
         patterns: ["vitest", "@vitest/*"]
+      # Lo mismo cuando la actualización es de seguridad (los grupos de arriba solo
+      # aplican a las de versión).
+      vitest-seguridad:
+        applies-to: security-updates
+        patterns: ["vitest", "@vitest/*"]
       # react y react-dom deben ir siempre en la misma versión.
       react:
         patterns: ["react", "react-dom"]

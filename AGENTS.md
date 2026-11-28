@@ -126,7 +126,7 @@ versión anterior sin build: el *frontend* tiene build; el *pipeline* no.
 - `.github/workflows/ci.yml`: en cada PR y push a `main`, cuatro jobs en paralelo: `validar` (`mise run check:py` + `check:audit` + build en seco), `web` (`mise run check:web`), `imagen` (construye la imagen del cron) y `secretos` (gitleaks). Además: `codeql.yml` (Python, JS y Actions), `scorecard.yml` (OpenSSF), `pr.yml` (título del PR con Conventional Commits) y `release-please.yml` (apagado hasta habilitarlo; ver el workflow).
 - Todas las actions están fijadas por SHA, con la versión en comentario, y cada job declara sus permisos mínimos.
 - `.github/workflows/actualizar-datos.yml`: cron diario (06:00 Colombia). El job `actualizar` corre cada `fetch_*.py` y `build.py` en la misma imagen Docker que en local, commitea a `main` con identidad de bot y abre issues `pipeline-fallido`, `alertas` o `datos-vencidos` según el caso. El job `publicar` hace `npm ci` + `npm run build` en `web/` y publica `web/dist/` en Pages.
-- La imagen base de Docker y `node:24-slim` están fijadas por digest. Dependabot agrupa las actualizaciones menores, mantiene `react` y `react-dom` juntos y espera 14 días antes de proponer una versión nueva.
+- La imagen base de Docker y `node:24-slim` están fijadas por digest. Dependabot revisa una vez al mes (las de seguridad no esperan), agrupa las menores, mantiene juntos `react`+`react-dom` y `vitest`+`@vitest/*` (por separado `npm ci` falla), espera 14 días antes de proponer una versión nueva e ignora ESLint 10 mientras `eslint-plugin-jsx-a11y` no lo soporte.
 - El repositorio está en `github.com/AlbionDraig/guia-de-viajes` y el sitio se publica en `albiondraig.github.io/guia-de-viajes/`.
 
 ### Tests (`tests/`)

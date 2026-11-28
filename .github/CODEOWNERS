@@ -1,8 +1,15 @@
-# Revisión del dueño donde un error llega directo al sitio o a la confianza en los
-# datos. No incluye lockfiles, package.json, pyproject.toml ni workflows: así los
-# PRs de Dependabot no piden revisión (ni mandan un correo) por cada actualización.
-/data/            @AlbionDraig
-/scripts/         @AlbionDraig
-/web/src/         @AlbionDraig
-/.claude/         @AlbionDraig
-/docs/adr/        @AlbionDraig
+# Revisión del dueño donde un error llega directo al sitio, a la puerta de calidad
+# o a la confianza en los datos. Quedan fuera los archivos que solo toca
+# Dependabot (lockfiles, package.json, pyproject.toml, workflows, Dockerfile),
+# para que sus PRs no pidan revisión. Ojo: eso quita la solicitud de revisión,
+# no todos los correos; el resto depende de la suscripción al repo (Watch).
+/.github/CODEOWNERS      @AlbionDraig
+/data/                  @AlbionDraig
+/scripts/               @AlbionDraig
+/web/src/               @AlbionDraig
+/web/index.html         @AlbionDraig
+/web/vite.config.js     @AlbionDraig
+/web/eslint.config.js   @AlbionDraig
+/mise.toml              @AlbionDraig
+/.claude/               @AlbionDraig
+/docs/adr/              @AlbionDraig
