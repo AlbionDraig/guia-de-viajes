@@ -19,7 +19,9 @@ RUTA = "data/generado/alertas.json"
 
 def version_anterior() -> dict[str, Any] | None:
     try:
-        crudo = subprocess.check_output(["git", "show", f"HEAD:{RUTA}"], cwd=RAIZ, text=True)
+        crudo = subprocess.check_output(
+            ["git", "show", f"HEAD:{RUTA}"], cwd=RAIZ, text=True, encoding="utf-8"
+        )
         doc: dict[str, Any] = json.loads(crudo)
         return doc
     except Exception:  # noqa: BLE001
