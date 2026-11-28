@@ -8,4 +8,7 @@ vencidos.md
 .ruff_cache/
 web/node_modules/
 web/dist/
-.claude/
+# .claude/ se versiona (agentes, skills, hooks, settings.json compartido);
+# solo lo personal queda fuera.
+.claude/settings.local.json
+.claude/**/__pycache__/

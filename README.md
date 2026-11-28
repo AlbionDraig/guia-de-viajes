@@ -5,6 +5,10 @@ que se actualizan solos todos los días.
 
 **Sitio publicado:** `https://TU-USUARIO.github.io/viajes-desde-bogota/`
 
+> **Estado:** en modernización. La base técnica es sólida, pero varios datos curados todavía son
+> estimados sin fuente ([diagnóstico](docs/datos/diagnostico.md)). Rumbo y fases en
+> [docs/plan-modernizacion.md](docs/plan-modernizacion.md); toda la documentación en [docs/](docs/README.md).
+
 ---
 
 ## La decisión de diseño que importa
@@ -94,6 +98,9 @@ que sepas qué tan viejo está.
 │       ├── filtros.test.js      # vitest sobre filtros.js
 │       ├── mundo-geo.js         # geometría del mapa (paths por ISO3) + nivel nacional por defecto
 │       └── components/          # Mapa, Comparador, TablaCiudades, Controles, Filtros, etc.
+├── docs/                        # plan, arquitectura, diagnóstico de datos, ADRs, guías, referencia
+├── .claude/                     # agentes, skills y hooks de IA (ver docs/guias/trabajar-con-agentes.md)
+├── AGENTS.md                    # instrucciones canónicas para agentes de IA (CLAUDE.md lo importa)
 ├── Dockerfile                   # imagen del pipeline (fetch_*.py + build.py), base pineada por digest
 ├── docker-compose.yml           # `docker compose run pipeline ...` para desarrollo local
 ├── pyproject.toml               # config de ruff y pytest
@@ -159,15 +166,15 @@ docker compose run --rm pipeline scripts/fetch_alertas.py
 docker compose run --rm pipeline scripts/fetch_trm.py
 docker compose run --rm pipeline scripts/build.py
 docker compose run --rm web npm run build   # genera web/dist/
-docker compose up sitio                     # sirve web/dist/ en http://localhost:8000
-# o, con recarga en caliente:
-docker compose run --rm --service-ports web npm run dev
+docker compose up prd                       # sirve web/dist/ en http://localhost:8000
+# o, con recarga en caliente en http://localhost:5173:
+docker compose up dev
 ```
 
 Antes de un commit o PR:
 
 ```bash
-ruff check scripts/ tests/
+ruff check scripts/ tests/ .claude/
 pytest tests/
 pip-audit -r scripts/requirements.txt
 
