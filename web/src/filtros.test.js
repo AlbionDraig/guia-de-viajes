@@ -18,11 +18,13 @@ describe("FILTROS (estructura)", () => {
   });
 
   it("cada opción tiene value y label", () => {
-    FILTROS.forEach(f => f.options.forEach(o => {
-      expect(o.value).not.toBeUndefined();
-      expect(typeof o.label).toBe("string");
-      expect(o.label.length).toBeGreaterThan(0);
-    }));
+    FILTROS.forEach(f =>
+      f.options.forEach(o => {
+        expect(o.value).not.toBeUndefined();
+        expect(typeof o.label).toBe("string");
+        expect(o.label.length).toBeGreaterThan(0);
+      }),
+    );
   });
 });
 

@@ -4,11 +4,15 @@ import { budUSD, dayTot, feeTot, flyTot, nday, pass, pers, lodge, rooms, t30, t7
 // Ciudad de prueba: vuelo/alojamiento/gasto personal ficticios, con los
 // mismos nombres de campo que produce build.py en datos.json.
 const ciudad = {
-  nivel: 2, visa: "form", nota: "",
-  vuelo: 300,           // vuelo por persona (USD)
-  aloj_med: 80, aloj_eco: 40,   // alojamiento por habitación/noche: medio, económico
-  pers_med: 60, pers_eco: 30,   // gasto personal por día: medio, económico
-  tarifa: 50,           // tarifa de visa por persona
+  nivel: 2,
+  visa: "form",
+  nota: "",
+  vuelo: 300, // vuelo por persona (USD)
+  aloj_med: 80,
+  aloj_eco: 40, // alojamiento por habitación/noche: medio, económico
+  pers_med: 60,
+  pers_eco: 30, // gasto personal por día: medio, económico
+  tarifa: 50, // tarifa de visa por persona
 };
 
 describe("rooms", () => {

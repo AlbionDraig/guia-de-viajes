@@ -6,14 +6,18 @@
 
 export const FILTROS = [
   {
-    key: "modoCifras", label: "Mostrar cifras", default: "tot",
+    key: "modoCifras",
+    label: "Mostrar cifras",
+    default: "tot",
     options: [
       { value: "tot", label: "Total del grupo" },
       { value: "pp", label: "Por persona" },
     ],
   },
   {
-    key: "filtroAlerta", label: "Nivel de alerta", default: 2,
+    key: "filtroAlerta",
+    label: "Nivel de alerta",
+    default: 2,
     options: [
       { value: 1, label: "Solo 1" },
       { value: 2, label: "1 y 2" },
@@ -22,14 +26,18 @@ export const FILTROS = [
     ],
   },
   {
-    key: "filtroVisa", label: "Trámite", default: "all",
+    key: "filtroVisa",
+    label: "Trámite",
+    default: "all",
     options: [
       { value: "all", label: "Todos" },
       { value: "free", label: "Sin visa" },
     ],
   },
   {
-    key: "nivelGasto", label: "Gasto diario", default: "m",
+    key: "nivelGasto",
+    label: "Gasto diario",
+    default: "m",
     options: [
       { value: "e", label: "Económico" },
       { value: "m", label: "Medio" },

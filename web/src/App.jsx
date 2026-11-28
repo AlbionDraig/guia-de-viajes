@@ -54,7 +54,9 @@ export default function App() {
         if (!cancelado) setCargando(false);
       }
     })();
-    return () => { cancelado = true; };
+    return () => {
+      cancelado = true;
+    };
   }, []);
 
   // ================= MOTOR DE CÁLCULO =================
@@ -78,7 +80,7 @@ export default function App() {
   const div = () => (estado.modoCifras === "pp" ? N() : 1);
   const usd = calc.usd;
   const sh = n => usd(n / div());
-  const copM = u => "$" + ((u / div() * trmNum()) / 1e6).toFixed(2).replace(".", ",") + " M";
+  const copM = u => "$" + (((u / div()) * trmNum()) / 1e6).toFixed(2).replace(".", ",") + " M";
   const pass = d => calc.pass(d, { saf: estado.filtroAlerta, vis: estado.filtroVisa, busqueda });
   // Igual que `pass`, pero sin el texto de búsqueda — el mapa y la tabla son
   // para explorar/ubicar el catálogo (filtrado solo por nivel/visa/gasto),
@@ -95,7 +97,24 @@ export default function App() {
   // para ambos, independiente de `busqueda`.
   const catalogoVisible = useMemo(() => ciudades.filter(passSinTexto), [ciudades, estado]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const motor = { N, trmNum, budNum, rooms, lodge, pers, dayTot, flyTot, feeTot, t7, t30, nday, div, usd, sh, copM };
+  const motor = {
+    N,
+    trmNum,
+    budNum,
+    rooms,
+    lodge,
+    pers,
+    dayTot,
+    flyTot,
+    feeTot,
+    t7,
+    t30,
+    nday,
+    div,
+    usd,
+    sh,
+    copM,
+  };
 
   function alTogglear(nombre) {
     setSeleccion(prev => {
@@ -127,9 +146,10 @@ export default function App() {
 
   const n = N();
   const r = rooms();
-  const partyLineTexto = n === 1
-    ? "Un viajero · una habitación · el vuelo se paga una vez."
-    : `${n} personas · ${r} habitación${r > 1 ? "es" : ""} · ${n} tiquete${n > 1 ? "s" : ""}. El alojamiento se divide, la comida y el transporte no. Las cifras se muestran ${estado.modoCifras === "pp" ? "por persona" : "como total del grupo"}.`;
+  const partyLineTexto =
+    n === 1
+      ? "Un viajero · una habitación · el vuelo se paga una vez."
+      : `${n} personas · ${r} habitación${r > 1 ? "es" : ""} · ${n} tiquete${n > 1 ? "s" : ""}. El alojamiento se divide, la comida y el transporte no. Las cifras se muestran ${estado.modoCifras === "pp" ? "por persona" : "como total del grupo"}.`;
 
   const conteo = cargando ? "Cargando…" : `${catalogoVisible.length} de ${ciudades.length} ciudades`;
 
@@ -146,10 +166,14 @@ export default function App() {
             funciona"/"Por qué importa" más abajo, tapando ese contenido. */}
         <div className="area-pestanas">
           <Controles
-            ppl={ppl} onPplChange={setPpl}
-            trm={trm} onTrmChange={setTrm}
-            bud={bud} onBudChange={setBud}
-            estado={estado} onFiltroChange={(k, v) => setEstado(e => ({ ...e, [k]: v }))}
+            ppl={ppl}
+            onPplChange={setPpl}
+            trm={trm}
+            onTrmChange={setTrm}
+            bud={bud}
+            onBudChange={setBud}
+            estado={estado}
+            onFiltroChange={(k, v) => setEstado(e => ({ ...e, [k]: v }))}
             onReset={restablecerFiltros}
             conteo={conteo}
           />
@@ -158,9 +182,14 @@ export default function App() {
 
           <div className="tabbar" role="tablist" aria-label="Secciones">
             {PESTANAS.map(p => (
-              <button key={p.id} type="button" role="tab" aria-selected={pestana === p.id}
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                aria-selected={pestana === p.id}
                 className={pestana === p.id ? "on" : undefined}
-                onClick={() => setPestana(p.id)}>
+                onClick={() => setPestana(p.id)}
+              >
                 {p.label}
               </button>
             ))}
@@ -171,21 +200,38 @@ export default function App() {
               mapa, por ejemplo, se resetearía si se desmontara y volviera a
               montar. */}
           <div role="tabpanel" hidden={pestana !== "mapa"}>
-            <Mapa shown={catalogoVisible} seleccion={seleccion} onToggle={alTogglear} motor={motor}
-              nivelesPais={nivelesPais} />
+            <Mapa
+              shown={catalogoVisible}
+              seleccion={seleccion}
+              onToggle={alTogglear}
+              motor={motor}
+              nivelesPais={nivelesPais}
+            />
           </div>
 
           <div role="tabpanel" hidden={pestana !== "comparador"}>
             <Comparador
-              ciudades={ciudades} shown={shown} seleccion={seleccion}
-              onToggle={alTogglear} onLimpiar={limpiarSeleccion} aviso={avisoSeleccion}
-              estado={estado} motor={motor}
-              busqueda={busqueda} onBusquedaChange={setBusqueda}
+              ciudades={ciudades}
+              shown={shown}
+              seleccion={seleccion}
+              onToggle={alTogglear}
+              onLimpiar={limpiarSeleccion}
+              aviso={avisoSeleccion}
+              estado={estado}
+              motor={motor}
+              busqueda={busqueda}
+              onBusquedaChange={setBusqueda}
             />
           </div>
 
           <div role="tabpanel" hidden={pestana !== "tabla"}>
-            <TablaCiudades shown={catalogoVisible} seleccion={seleccion} onToggle={alTogglear} motor={motor} cargando={cargando} />
+            <TablaCiudades
+              shown={catalogoVisible}
+              seleccion={seleccion}
+              onToggle={alTogglear}
+              motor={motor}
+              cargando={cargando}
+            />
           </div>
         </div>
 

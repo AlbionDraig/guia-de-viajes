@@ -8,9 +8,9 @@ export default function Cover({ ciudades }) {
           Ciudad por <em>ciudad</em>, y para todo el grupo
         </h1>
         <p className="lede">
-          Cada punto es una ciudad con su propia calificación de alerta — la de su estado o
-          región, no la del país entero. Pon cuántos viajan y todos los costos se recalculan: el
-          vuelo se multiplica, la habitación se comparte.
+          Cada punto es una ciudad con su propia calificación de alerta — la de su estado o región, no la del
+          país entero. Pon cuántos viajan y todos los costos se recalculan: el vuelo se multiplica, la
+          habitación se comparte.
         </p>
       </div>
     </header>
