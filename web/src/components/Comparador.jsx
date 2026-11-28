@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Chart from "chart.js/auto";
+import { DESCUENTO_MENSUAL } from "../calc.js";
 import { TagNivel, TagVisa } from "./Etiquetas.jsx";
 
 const MAX_SUGERENCIAS = 8;
@@ -85,8 +86,8 @@ export default function Comparador({
         labels: seleccionadas.map(d => d.ciudad),
         datasets: [
           { label: "Vuelos", data: seleccionadas.map(d => motor.flyTot(d) / motor.div()), backgroundColor: "#1B3FB8", borderWidth: 0 },
-          { label: "Alojamiento · 30 noches", data: seleccionadas.map(d => (motor.lodge(d) * motor.rooms() * 30 * 0.85) / motor.div()), backgroundColor: "#2454E0", borderWidth: 0 },
-          { label: "Comida y transporte · 30 días", data: seleccionadas.map(d => (motor.pers(d) * motor.N() * 30 * 0.85) / motor.div()), backgroundColor: "#93A5D6", borderWidth: 0 },
+          { label: "Alojamiento · 30 noches", data: seleccionadas.map(d => (motor.lodge(d) * motor.rooms() * 30 * DESCUENTO_MENSUAL) / motor.div()), backgroundColor: "#2454E0", borderWidth: 0 },
+          { label: "Comida y transporte · 30 días", data: seleccionadas.map(d => (motor.pers(d) * motor.N() * 30 * DESCUENTO_MENSUAL) / motor.div()), backgroundColor: "#93A5D6", borderWidth: 0 },
           { label: "Trámites", data: seleccionadas.map(d => motor.feeTot(d) / motor.div()), backgroundColor: "#F59E0B", borderWidth: 0 },
         ],
       },

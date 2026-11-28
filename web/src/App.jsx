@@ -135,7 +135,7 @@ export default function App() {
 
   return (
     <>
-      <Cover />
+      <Cover ciudades={ciudades} />
       <div className="wrap">
         <ErrorBanner mensaje={errorMsg} />
 

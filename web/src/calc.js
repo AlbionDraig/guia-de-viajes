@@ -31,9 +31,13 @@ export function t7(d, lvl, ppl) {
   return flyTot(d, ppl) + 7 * dayTot(d, lvl, ppl);
 }
 
-// -15% por tarifa mensual de alojamiento.
+// -15% por tarifa mensual de alojamiento. Exportada (no inline) porque
+// Comparador.jsx necesita el mismo factor para desglosar el total en su
+// gráfico — una sola fuente evita que las dos cifras diverjan si cambia.
+export const DESCUENTO_MENSUAL = 0.85;
+
 export function t30(d, lvl, ppl) {
-  return flyTot(d, ppl) + 30 * dayTot(d, lvl, ppl) * 0.85;
+  return flyTot(d, ppl) + 30 * dayTot(d, lvl, ppl) * DESCUENTO_MENSUAL;
 }
 
 export function budUSD(bud, trmVal) {
