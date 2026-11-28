@@ -79,7 +79,7 @@ jobs:
 
       - name: Avisar si cambió algún nivel de alerta
         if: hashFiles('cambios.md') != '' && env.sin_cambios != 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -95,7 +95,7 @@ jobs:
 
       - name: Avisar si hay datos manuales vencidos
         if: hashFiles('vencidos.md') != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -126,7 +126,7 @@ jobs:
 
       - name: Avisar si el pipeline falló
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const cuerpo = `La corrida del ${new Date().toISOString().slice(0,10)} falló. ` +
