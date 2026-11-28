@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    # Apagado hasta que se habilite "Allow GitHub Actions to create and approve
+    # pull requests" (Settings → Actions → General) y se cree la variable de
+    # repositorio RELEASES_HABILITADO=true. Sin eso, release-please no puede
+    # abrir su PR de versión y el job fallaría en cada push.
+    if: vars.RELEASES_HABILITADO == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

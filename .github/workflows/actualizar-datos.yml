@@ -5,9 +5,8 @@ on:
     - cron: "0 11 * * *"      # 06:00 en Colombia, todos los días
   workflow_dispatch:           # también se puede lanzar a mano desde la pestaña Actions
 
-permissions:
-  contents: write
-  issues: write
+# Sin permisos por defecto; cada job declara los suyos.
+permissions: {}
 
 concurrency:
   group: actualizar-datos
@@ -16,10 +15,16 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commitea data/generado y datos.json a main
+      issues: write     # abre los issues de alertas, datos vencidos y fallos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2       # se necesita el commit anterior para detectar cambios
+
+      # uv y Python para los scripts que corren fuera del contenedor (vigilar_*).
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
 
       - name: Construir imagen del pipeline
         run: docker build -t viajes-pipeline .
@@ -49,11 +54,12 @@ jobs:
         run: docker run --rm -v "$PWD/data:/app/data" -v "$PWD/web:/app/web" viajes-pipeline scripts/build.py
 
       # vigilar_cambios.py necesita `git show HEAD:...` sobre el checkout real
-      # de este job (solo usa la librería estándar), así que corre nativo en
-      # el runner, no en el contenedor.
+      # de este job, así que corre en el runner (con uv y uv.lock), no en el
+      # contenedor. Sin `|| true`: si el script falla, el run falla y se abre
+      # el issue pipeline-fallido, en vez de perder el aviso en silencio.
       - name: Detectar cambios de nivel
         if: always()
-        run: python scripts/vigilar_cambios.py > cambios.md || true
+        run: uv run python scripts/vigilar_cambios.py > cambios.md
 
       # No bloqueante (a diferencia de los pasos anteriores, no depende de
       # ningún fetch): avisa cuando un dato manual (costos.yml/entradas.yml)
@@ -61,7 +67,7 @@ jobs:
       # "Avisar si cambió algún nivel de alerta", con su propia etiqueta.
       - name: Detectar datos manuales vencidos
         if: always()
-        run: python scripts/vigilar_datos_vencidos.py > vencidos.md || true
+        run: uv run python scripts/vigilar_datos_vencidos.py > vencidos.md
 
       - name: Guardar cambios
         if: always()
@@ -79,7 +85,7 @@ jobs:
 
       - name: Avisar si cambió algún nivel de alerta
         if: hashFiles('cambios.md') != '' && env.sin_cambios != 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -95,7 +101,7 @@ jobs:
 
       - name: Avisar si hay datos manuales vencidos
         if: hashFiles('vencidos.md') != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -126,7 +132,7 @@ jobs:
 
       - name: Avisar si el pipeline falló
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const cuerpo = `La corrida del ${new Date().toISOString().slice(0,10)} falló. ` +
@@ -158,27 +164,25 @@ jobs:
     needs: actualizar
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main            # toma el commit que acaba de hacer el job anterior
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+          persist-credentials: false
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
       - name: Instalar dependencias
         working-directory: web
         run: npm ci
       - name: Construir el frontend
         working-directory: web
         run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: web/dist
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

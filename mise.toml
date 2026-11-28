@@ -1,0 +1,61 @@
+# Versiones de herramientas y tareas del proyecto. Un solo lugar, igual en
+# Windows, Linux y CI: `mise install` y después `mise run <tarea>`.
+# Python lo instala uv según .python-version (3.12, igual que la imagen de Docker).
+
+[tools]
+uv = "0.13.8"
+node = "24.22.3"
+
+[tasks.instalar]
+description = "Instala las dependencias de Python (uv.lock) y del frontend (package-lock.json)"
+run = ["uv sync", "npm ci --prefix web"]
+
+[tasks."check:py"]
+description = "Pipeline: lint, formato, tipos y tests con cobertura"
+run = [
+  "uv run ruff check scripts tests .claude",
+  "uv run ruff format --check scripts tests .claude",
+  "uv run mypy",
+  "uv run pytest",
+]
+
+[tasks."check:audit"]
+description = "Vulnerabilidades conocidas en las dependencias de producción de Python"
+run = [
+  "uv export --no-dev --no-emit-project --quiet -o .audit-req.txt",
+  "uv run pip-audit --strict --require-hashes --disable-pip -r .audit-req.txt",
+]
+
+[tasks."check:web"]
+description = "Frontend: lint, formato, tests con cobertura y build"
+dir = "web"
+run = ["npm run lint", "npm run format:check", "npm run test:cov", "npm run build"]
+
+[tasks.check]
+description = "La puerta de calidad completa: lo mismo que corre el CI"
+depends = ["check:py", "check:audit", "check:web"]
+
+[tasks.formatear]
+description = "Aplica ruff y Prettier a todo el repo"
+run = [
+  "uv run ruff check --fix scripts tests .claude",
+  "uv run ruff format scripts tests .claude",
+  "npm run format --prefix web",
+]
+
+[tasks.datos]
+description = "Descarga las fuentes y regenera web/public/datos.json (reescribe archivos generados)"
+run = [
+  "uv run python scripts/fetch_alertas.py",
+  "uv run python scripts/fetch_trm.py",
+  "uv run python scripts/build.py",
+]
+
+[tasks.auditar]
+description = "Mide procedencia y frescura de los datos (solo lee)"
+run = "uv run python .claude/skills/auditar-datos/auditar.py"
+
+[tasks.dev]
+description = "Servidor de desarrollo de Vite con recarga en caliente"
+dir = "web"
+run = "npm run dev"
