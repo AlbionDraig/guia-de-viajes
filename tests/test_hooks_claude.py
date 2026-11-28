@@ -82,6 +82,12 @@ def test_deja_editar_archivos_fuente(ruta):
         "rm -rf web/dist",
         "python -c \"open('data/generado/trm.json','w').write('x')\"",
         "ls && echo x >> data/generado/trm.json",
+        # Un `#` entre comillas no es comentario: la redirección sigue ahí.
+        'echo "a # b" > data/generado/trm.json',
+        "echo 'a # b' > data/generado/trm.json",
+        'echo "a; # b" > data/generado/trm.json',
+        "echo x > data/generado/trm.json  # comentario al final",
+        "# solo un comentario\necho x > data/generado/trm.json",
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
@@ -108,6 +114,7 @@ def test_bloquea_powershell_que_escribe_generados():
         "uv run python scripts/build.py   # -> web/public/datos.json",
         "echo 'build.py => web/public/datos.json'",
         "echo 'docs: corre docker compose run --rm pipeline para regenerar web/public/datos.json'",
+        "ls  # echo x > data/generado/trm.json",
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):

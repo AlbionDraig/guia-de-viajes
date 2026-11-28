@@ -37,8 +37,6 @@ RUTA_GENERADA = re.compile(_RUTA, re.IGNORECASE)
 # redirección a otro lado (`2>/dev/null`) no cuenta aunque el comando lea una.
 # (?<![-=]): una flecha en texto ("build.py -> web/public/datos.json") no es redirección.
 REDIRECCION = re.compile(r"(?<![-=])>{1,2}\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
-# Comentario de shell al final de una línea: es texto, no algo que se ejecute.
-COMENTARIO = re.compile(r"(^|\s)#\s.*$")
 ESCRITURA = re.compile(
     # (?<![-\w]): `rm` como comando, no como flag (`docker compose run --rm`).
     r"\bsed\b[^|;&]*\s-i|\btee\b|(?<![-\w])(cp|mv|rm|truncate|touch|dd)\b|"
@@ -57,10 +55,59 @@ def revisar_rutas(evento: dict[str, Any]) -> None:
                 fallar(f"Bloqueado: `{r}` es un archivo generado ({quien}). No se edita a mano. {MENSAJE}")
 
 
+def segmentos(comando: str) -> list[str]:
+    """Parte una cadena (`a && b; c || d`, o varias líneas) en segmentos y les quita
+    los comentarios de shell (`# ...` hasta el fin de línea), que son texto y no se
+    ejecutan. Es heurística, con un escáner simple de comillas: un `#`, `;` o `&&`
+    entre comillas simples o dobles es parte del argumento, así que
+    `echo "a # b" > data/generado/x.json` sigue contando como redirección. Un `#`
+    solo abre comentario al inicio de una palabra y seguido de espacio."""
+    partes: list[str] = []
+    actual: list[str] = []
+    comilla: str | None = None
+    en_comentario = False
+    i, n = 0, len(comando)
+
+    def cortar() -> None:
+        partes.append("".join(actual))
+        actual.clear()
+
+    while i < n:
+        c = comando[i]
+        if en_comentario:
+            if c == "\n":
+                en_comentario = False
+                cortar()
+        elif comilla is not None:
+            actual.append(c)
+            if c == comilla:
+                comilla = None
+            elif c == "\\" and comilla == '"' and i + 1 < n:
+                actual.append(comando[i + 1])  # `\"` no cierra la comilla doble
+                i += 1
+        elif c == "\\" and i + 1 < n:
+            actual.append(comando[i : i + 2])  # `\#`, `\'`... escapados: literales
+            i += 1
+        elif c in "'\"":
+            comilla = c
+            actual.append(c)
+        elif c == "#" and (i == 0 or comando[i - 1].isspace()) and (i + 1 == n or comando[i + 1].isspace()):
+            en_comentario = True
+        elif comando.startswith(("&&", "||"), i):
+            cortar()
+            i += 1
+        elif c in ";\n":
+            cortar()
+        else:
+            actual.append(c)
+        i += 1
+    cortar()
+    return partes
+
+
 def revisar_comando(comando: str) -> None:
     # Cada segmento de una cadena (`a && b; c | d`) se evalúa por separado.
-    for crudo in re.split(r"&&|\|\||;|\n", comando):
-        segmento = COMENTARIO.sub("", crudo)
+    for segmento in segmentos(comando):
         if SOLO_GIT.match(segmento):
             continue
         if REDIRECCION.search(segmento) or (RUTA_GENERADA.search(segmento) and ESCRITURA.search(segmento)):
