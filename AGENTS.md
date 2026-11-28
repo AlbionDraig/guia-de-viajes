@@ -29,6 +29,7 @@ calidad de los datos antes que las funciones nuevas.
 5. **Evidencia antes de afirmar.** Corre la puerta de calidad y reporta la salida real.
 6. **Commits y pushes solo cuando la persona lo pida.** Trabaja en una rama, no en `main`.
 7. Decisión de arquitectura nueva → ADR en `docs/adr/` (plantilla `0000-plantilla.md`).
+8. **Cambios pequeños** ([política](docs/guias/politica-de-commits.md)): un commit = un cambio lógico que deja `mise run check` verde; PRs de hasta ~400 líneas y un propósito, o PRs apilados. Formato automático, lockfiles y `data/*.yml` siempre en commits propios.
 
 ## Comandos
 
