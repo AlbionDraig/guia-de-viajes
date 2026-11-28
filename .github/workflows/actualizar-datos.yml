@@ -181,4 +181,4 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
