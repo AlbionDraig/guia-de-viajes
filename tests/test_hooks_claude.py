@@ -238,9 +238,30 @@ def test_comando_ruff_prefiere_el_de_venv(tmp_path, monkeypatch, rel):
     ruff.parent.mkdir(parents=True)
     ruff.touch()
     monkeypatch.setattr(hook, "RAIZ", tmp_path)
-    # Aunque haya otro ruff en el PATH, gana el del proyecto.
+    # Aunque haya otro ruff en el PATH, gana el del proyecto (si responde a --version).
     monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    monkeypatch.setattr(hook.subprocess, "run", lambda cmd, **_k: subprocess.CompletedProcess(cmd, 0))
     assert hook.comando_ruff() == [str(ruff)]
+
+
+@pytest.mark.parametrize("hay_path", [True, False])
+def test_comando_ruff_de_venv_inejecutable_cae_al_siguiente(tmp_path, monkeypatch, hay_path):
+    """Un .venv de otro sistema operativo: el binario existe pero lanza OSError."""
+    hook = _formatear()
+    ruff = tmp_path / ".venv/bin/ruff"
+    ruff.parent.mkdir(parents=True)
+    ruff.touch()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff" if hay_path else None)
+
+    def run(cmd: list[str], **_k: Any) -> subprocess.CompletedProcess[bytes]:
+        if cmd[0] == str(ruff):
+            raise OSError(8, "Exec format error")
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(hook.subprocess, "run", run)
+    esperado = ["ruff"] if hay_path else [sys.executable, "-m", "ruff"]
+    assert hook.comando_ruff() == esperado
 
 
 def test_comando_ruff_sin_venv_cae_al_path(tmp_path, monkeypatch):
