@@ -28,6 +28,7 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 ### Corregido
 
+- `fetch_alertas.py` toma el ISO3 del código de la URL del aviso (`destination.<iso3>.html`) antes que del nombre, y lo registra en `iso3_origen`: el feed renombró países (Côte d’Ivoire, Denmark, Republic of Congo…) y el mapa dejaba de pintarlos. Los códigos `x..` del Departamento de Estado (Gaza, Cisjordania, Kosovo) no se aceptan como ISO3.
 - En Windows, con la unidad en minúscula (`c:\`), Vitest no recogía ningún test; `web/scripts/vitest.mjs` lo evita.
 - Los scripts `vigilar_*.py` del cron ya no ocultan sus fallos con `|| true`.
 - Hooks: salida en UTF-8 (los acentos llegaban como "�"), `validar-datos` usa el `.venv` del proyecto, y el hook de shell ya no confunde flechas `->` o comentarios con redirecciones.
