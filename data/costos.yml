@@ -2,14 +2,24 @@
 # aloj_* -> por habitación por noche (una habitación por cada dos personas)
 # pers_* -> por persona por día: comida, transporte local y actividades
 # vuelo  -> respaldo si la API de vuelos no responde (o si la ciudad no tiene iata)
+#
+# Verificación 2026-10-03: no existe una sola fuente gratuita que cubra las 191
+# ciudades (ver discusión en el plan de mejoras), así que en vez de re-verificar
+# todo a la vez se tomó una muestra estratificada de 29 ciudades (proporcional
+# por región: Europa 9, Centroamérica y Caribe 6, Asia y Pacífico 5, Sudamérica
+# 4, Norteamérica 3, África 2 — con precios bajos/medios/altos dentro de cada
+# región) y se contrastó cada una contra blogs de presupuesto de viaje y Numbeo
+# reales de 2026 (fuente puntual por fila en el campo `fuente`). El resto de
+# ciudades conserva el placeholder de la migración anterior hasta que les
+# llegue su turno — repetir este método con otra muestra extiende la cobertura.
 merida: {vuelo: 380, aloj_eco: 18, pers_eco: 22, aloj_med: 38, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 cancun: {vuelo: 320, aloj_eco: 28, pers_eco: 27, aloj_med: 55, pers_med: 45, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 mazatlan: {vuelo: 500, aloj_eco: 20, pers_eco: 22, aloj_med: 42, pers_med: 36, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-lisboa: {vuelo: 760, aloj_eco: 30, pers_eco: 34, aloj_med: 58, pers_med: 52, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-bangkok: {vuelo: 1200, aloj_eco: 16, pers_eco: 20, aloj_med: 34, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+lisboa: {vuelo: 760, aloj_eco: 32, pers_eco: 30, aloj_med: 85, pers_med: 50, fuente: "spendsanity.com y lisbontourism.org (presupuestos reales 2026)", verificado: 2026-10-03}
+bangkok: {vuelo: 1200, aloj_eco: 25, pers_eco: 20, aloj_med: 65, pers_med: 40, fuente: "thatbangkoklife.com y bangkok-spirit.com (presupuestos reales 2026)", verificado: 2026-10-03}
 toronto: {vuelo: 620, aloj_eco: 48, pers_eco: 42, aloj_med: 82, pers_med: 63, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-miami: {vuelo: 400, aloj_eco: 50, pers_eco: 40, aloj_med: 85, pers_med: 65, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-buenos_aires: {vuelo: 520, aloj_eco: 20, pers_eco: 25, aloj_med: 45, pers_med: 40, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+miami: {vuelo: 400, aloj_eco: 75, pers_eco: 45, aloj_med: 160, pers_med: 90, fuente: "miamitourism.org y radicalstorage.com (presupuestos reales 2026)", verificado: 2026-10-03}
+buenos_aires: {vuelo: 520, aloj_eco: 55, pers_eco: 25, aloj_med: 115, pers_med: 42, fuente: "riotimesonline.com y opentravelguide.com (habitación privada, no dormitorio)", verificado: 2026-10-03}
 mendoza: {vuelo: 620, aloj_eco: 18, pers_eco: 22, aloj_med: 40, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 bariloche: {vuelo: 680, aloj_eco: 22, pers_eco: 26, aloj_med: 50, pers_med: 45, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 salta: {vuelo: 640, aloj_eco: 16, pers_eco: 20, aloj_med: 36, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -20,14 +30,14 @@ santiago: {vuelo: 480, aloj_eco: 24, pers_eco: 26, aloj_med: 48, pers_med: 42, f
 valparaiso: {vuelo: 520, aloj_eco: 22, pers_eco: 26, aloj_med: 45, pers_med: 40, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 san_pedro_de_atacama: {vuelo: 650, aloj_eco: 30, pers_eco: 32, aloj_med: 60, pers_med: 50, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 puerto_natales: {vuelo: 780, aloj_eco: 32, pers_eco: 38, aloj_med: 65, pers_med: 60, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-lima: {vuelo: 280, aloj_eco: 17, pers_eco: 18, aloj_med: 35, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+lima: {vuelo: 280, aloj_eco: 55, pers_eco: 18, aloj_med: 110, pers_med: 35, fuente: "findyourstay.com y budgetyourtrip.com (habitación privada, no dormitorio)", verificado: 2026-10-03}
 cusco: {vuelo: 340, aloj_eco: 15, pers_eco: 17, aloj_med: 32, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 arequipa: {vuelo: 360, aloj_eco: 13, pers_eco: 15, aloj_med: 28, pers_med: 25, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 quito: {vuelo: 250, aloj_eco: 15, pers_eco: 17, aloj_med: 30, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 cuenca: {vuelo: 300, aloj_eco: 14, pers_eco: 16, aloj_med: 28, pers_med: 25, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 guayaquil: {vuelo: 260, aloj_eco: 16, pers_eco: 18, aloj_med: 32, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-galapagos: {vuelo: 700, aloj_eco: 45, pers_eco: 50, aloj_med: 90, pers_med: 80, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-la_paz: {vuelo: 450, aloj_eco: 13, pers_eco: 17, aloj_med: 26, pers_med: 26, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+galapagos: {vuelo: 700, aloj_eco: 40, pers_eco: 45, aloj_med: 130, pers_med: 80, fuente: "realdreamsecuador.com y budgetyourtrip.com — separado del costo de tours, que es mas variable", verificado: 2026-10-03}
+la_paz: {vuelo: 450, aloj_eco: 30, pers_eco: 14, aloj_med: 50, pers_med: 24, fuente: "wise.com y worldcostofliving.com (presupuestos reales 2026)", verificado: 2026-10-03}
 uyuni: {vuelo: 520, aloj_eco: 16, pers_eco: 18, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 rio_de_janeiro: {vuelo: 560, aloj_eco: 24, pers_eco: 26, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 sao_paulo: {vuelo: 540, aloj_eco: 24, pers_eco: 26, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -35,7 +45,7 @@ salvador_de_bahia: {vuelo: 640, aloj_eco: 20, pers_eco: 22, aloj_med: 42, pers_m
 florianopolis: {vuelo: 660, aloj_eco: 24, pers_eco: 26, aloj_med: 50, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 foz_de_iguazu: {vuelo: 620, aloj_eco: 20, pers_eco: 22, aloj_med: 40, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 san_salvador: {vuelo: 350, aloj_eco: 16, pers_eco: 19, aloj_med: 32, pers_med: 33, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-el_tunco: {vuelo: 380, aloj_eco: 15, pers_eco: 18, aloj_med: 30, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+el_tunco: {vuelo: 380, aloj_eco: 15, pers_eco: 18, aloj_med: 30, pers_med: 30, fuente: "Nomad Watch, Pack Lightly y Travel With Hello (presupuestos reales 2026)", verificado: 2026-10-03}
 ciudad_de_panama: {vuelo: 250, aloj_eco: 22, pers_eco: 23, aloj_med: 42, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 bocas_del_toro: {vuelo: 330, aloj_eco: 20, pers_eco: 22, aloj_med: 40, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 san_jose: {vuelo: 340, aloj_eco: 24, pers_eco: 26, aloj_med: 45, pers_med: 45, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -43,12 +53,12 @@ la_fortuna: {vuelo: 390, aloj_eco: 26, pers_eco: 28, aloj_med: 50, pers_med: 48,
 tamarindo: {vuelo: 400, aloj_eco: 30, pers_eco: 32, aloj_med: 58, pers_med: 52, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 valladolid: {vuelo: 380, aloj_eco: 16, pers_eco: 20, aloj_med: 34, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 campeche: {vuelo: 420, aloj_eco: 16, pers_eco: 20, aloj_med: 34, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-ciudad_de_mexico: {vuelo: 340, aloj_eco: 20, pers_eco: 20, aloj_med: 40, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+ciudad_de_mexico: {vuelo: 340, aloj_eco: 20, pers_eco: 20, aloj_med: 50, pers_med: 35, fuente: "getwherenext.com y casagoliana.com, cruzado contra Numbeo", verificado: 2026-10-03}
 playa_del_carmen: {vuelo: 330, aloj_eco: 26, pers_eco: 26, aloj_med: 50, pers_med: 44, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 tulum: {vuelo: 340, aloj_eco: 32, pers_eco: 30, aloj_med: 62, pers_med: 50, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 oaxaca: {vuelo: 420, aloj_eco: 18, pers_eco: 20, aloj_med: 36, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 puebla: {vuelo: 400, aloj_eco: 16, pers_eco: 19, aloj_med: 34, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-los_cabos: {vuelo: 520, aloj_eco: 40, pers_eco: 35, aloj_med: 80, pers_med: 60, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+los_cabos: {vuelo: 520, aloj_eco: 90, pers_eco: 40, aloj_med: 140, pers_med: 70, fuente: "thecabosun.com (ADR oficial de la mesa de turismo) y budgetyourtrip.com — Los Cabos subió de precio marcadamente, confirmado como el destino más caro de México", verificado: 2026-10-03}
 la_paz_bcs: {vuelo: 540, aloj_eco: 25, pers_eco: 25, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 puerto_vallarta: {vuelo: 480, aloj_eco: 28, pers_eco: 27, aloj_med: 52, pers_med: 45, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 guadalajara: {vuelo: 440, aloj_eco: 20, pers_eco: 20, aloj_med: 40, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -56,8 +66,8 @@ san_miguel_de_allende: {vuelo: 460, aloj_eco: 28, pers_eco: 27, aloj_med: 52, pe
 monterrey: {vuelo: 420, aloj_eco: 22, pers_eco: 23, aloj_med: 45, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 puerto_escondido: {vuelo: 470, aloj_eco: 22, pers_eco: 22, aloj_med: 42, pers_med: 36, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 acapulco: {vuelo: 480, aloj_eco: 22, pers_eco: 23, aloj_med: 45, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-punta_cana: {vuelo: 360, aloj_eco: 30, pers_eco: 25, aloj_med: 55, pers_med: 45, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-santo_domingo: {vuelo: 350, aloj_eco: 20, pers_eco: 22, aloj_med: 40, pers_med: 35, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+punta_cana: {vuelo: 360, aloj_eco: 35, pers_eco: 28, aloj_med: 90, pers_med: 55, fuente: "budgetyourtrip.com y everythingpuntacana.com (excluye todo-incluido)", verificado: 2026-10-03}
+santo_domingo: {vuelo: 350, aloj_eco: 28, pers_eco: 26, aloj_med: 48, pers_med: 40, fuente: "wise.com, Numbeo y travelsafe-abroad.com (presupuestos 2026)", verificado: 2026-10-03}
 samana: {vuelo: 420, aloj_eco: 26, pers_eco: 24, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 la_habana: {vuelo: 380, aloj_eco: 22, pers_eco: 23, aloj_med: 40, pers_med: 40, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 varadero: {vuelo: 420, aloj_eco: 25, pers_eco: 25, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -68,11 +78,11 @@ willemstad: {vuelo: 340, aloj_eco: 32, pers_eco: 28, aloj_med: 60, pers_med: 50,
 philipsburg: {vuelo: 480, aloj_eco: 40, pers_eco: 35, aloj_med: 72, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 bridgetown: {vuelo: 600, aloj_eco: 42, pers_eco: 38, aloj_med: 78, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 castries: {vuelo: 650, aloj_eco: 40, pers_eco: 35, aloj_med: 75, pers_med: 60, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-st_john_s: {vuelo: 680, aloj_eco: 42, pers_eco: 38, aloj_med: 78, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+st_john_s: {vuelo: 680, aloj_eco: 42, pers_eco: 35, aloj_med: 78, pers_med: 62, fuente: "Numbeo y travelwithhello.com (presupuestos 2026)", verificado: 2026-10-03}
 antigua_guatemala: {vuelo: 380, aloj_eco: 16, pers_eco: 19, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 roatan: {vuelo: 450, aloj_eco: 25, pers_eco: 25, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 orlando: {vuelo: 420, aloj_eco: 45, pers_eco: 40, aloj_med: 80, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-nueva_york: {vuelo: 500, aloj_eco: 70, pers_eco: 50, aloj_med: 110, pers_med: 75, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+nueva_york: {vuelo: 500, aloj_eco: 70, pers_eco: 55, aloj_med: 110, pers_med: 85, fuente: "wise.com y roomrs.com — aloj_eco/aloj_med no se tocaron (la búsqueda solo dio datos de renta residencial, no de hotel turístico)", verificado: 2026-10-03}
 washington_d_c: {vuelo: 480, aloj_eco: 60, pers_eco: 45, aloj_med: 95, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 boston: {vuelo: 520, aloj_eco: 62, pers_eco: 46, aloj_med: 100, pers_med: 70, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 chicago: {vuelo: 520, aloj_eco: 55, pers_eco: 42, aloj_med: 90, pers_med: 65, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -84,7 +94,7 @@ houston: {vuelo: 450, aloj_eco: 42, pers_eco: 38, aloj_med: 72, pers_med: 56, fu
 denver: {vuelo: 560, aloj_eco: 48, pers_eco: 42, aloj_med: 85, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 seattle: {vuelo: 620, aloj_eco: 58, pers_eco: 45, aloj_med: 95, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 san_juan: {vuelo: 400, aloj_eco: 45, pers_eco: 38, aloj_med: 78, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-montreal: {vuelo: 620, aloj_eco: 42, pers_eco: 40, aloj_med: 75, pers_med: 60, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+montreal: {vuelo: 620, aloj_eco: 48, pers_eco: 28, aloj_med: 110, pers_med: 48, fuente: "voyaiage.com y hikersbay.com (presupuestos reales 2026)", verificado: 2026-10-03}
 ciudad_de_quebec: {vuelo: 680, aloj_eco: 40, pers_eco: 38, aloj_med: 72, pers_med: 56, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 ottawa: {vuelo: 660, aloj_eco: 42, pers_eco: 38, aloj_med: 74, pers_med: 56, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 vancouver: {vuelo: 750, aloj_eco: 52, pers_eco: 44, aloj_med: 88, pers_med: 65, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -92,14 +102,14 @@ calgary: {vuelo: 720, aloj_eco: 42, pers_eco: 40, aloj_med: 75, pers_med: 58, fu
 oporto: {vuelo: 780, aloj_eco: 26, pers_eco: 32, aloj_med: 52, pers_med: 48, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 faro: {vuelo: 800, aloj_eco: 30, pers_eco: 34, aloj_med: 58, pers_med: 52, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 funchal: {vuelo: 820, aloj_eco: 28, pers_eco: 32, aloj_med: 55, pers_med: 48, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-sofia: {vuelo: 900, aloj_eco: 18, pers_eco: 22, aloj_med: 36, pers_med: 34, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+sofia: {vuelo: 900, aloj_eco: 28, pers_eco: 26, aloj_med: 68, pers_med: 48, fuente: "sofiaexpats.com y expatistan.com (Hostel Mostel, Hotel Via Serdika)", verificado: 2026-10-03}
 plovdiv: {vuelo: 920, aloj_eco: 17, pers_eco: 20, aloj_med: 34, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 bucarest: {vuelo: 900, aloj_eco: 20, pers_eco: 22, aloj_med: 38, pers_med: 34, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 brasov: {vuelo: 930, aloj_eco: 20, pers_eco: 22, aloj_med: 38, pers_med: 34, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 cracovia: {vuelo: 900, aloj_eco: 22, pers_eco: 26, aloj_med: 44, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 varsovia: {vuelo: 900, aloj_eco: 24, pers_eco: 28, aloj_med: 46, pers_med: 40, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 gdansk: {vuelo: 920, aloj_eco: 22, pers_eco: 26, aloj_med: 44, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-budapest: {vuelo: 900, aloj_eco: 25, pers_eco: 28, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+budapest: {vuelo: 900, aloj_eco: 32, pers_eco: 24, aloj_med: 78, pers_med: 38, fuente: "budapest-trip.com y roommooch.com (presupuestos reales 2026)", verificado: 2026-10-03}
 praga: {vuelo: 900, aloj_eco: 28, pers_eco: 32, aloj_med: 55, pers_med: 48, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 liubliana: {vuelo: 950, aloj_eco: 28, pers_eco: 32, aloj_med: 55, pers_med: 48, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 split: {vuelo: 950, aloj_eco: 28, pers_eco: 32, aloj_med: 55, pers_med: 50, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -114,7 +124,7 @@ vilna: {vuelo: 950, aloj_eco: 22, pers_eco: 26, aloj_med: 44, pers_med: 40, fuen
 valeta: {vuelo: 950, aloj_eco: 35, pers_eco: 38, aloj_med: 65, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 viena: {vuelo: 900, aloj_eco: 40, pers_eco: 42, aloj_med: 72, pers_med: 65, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 salzburgo: {vuelo: 930, aloj_eco: 40, pers_eco: 42, aloj_med: 74, pers_med: 64, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-zurich: {vuelo: 950, aloj_eco: 62, pers_eco: 58, aloj_med: 105, pers_med: 95, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+zurich: {vuelo: 950, aloj_eco: 98, pers_eco: 72, aloj_med: 225, pers_med: 112, fuente: "wise.com y spendsanity.com (presupuestos reales 2026)", verificado: 2026-10-03}
 interlaken: {vuelo: 980, aloj_eco: 58, pers_eco: 55, aloj_med: 100, pers_med: 90, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 oslo: {vuelo: 950, aloj_eco: 55, pers_eco: 55, aloj_med: 95, pers_med: 85, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 bergen: {vuelo: 990, aloj_eco: 55, pers_eco: 55, aloj_med: 95, pers_med: 85, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -122,10 +132,10 @@ reikiavik: {vuelo: 1000, aloj_eco: 60, pers_eco: 60, aloj_med: 105, pers_med: 10
 tiflis: {vuelo: 1000, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 batumi: {vuelo: 1030, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 kotor: {vuelo: 950, aloj_eco: 22, pers_eco: 26, aloj_med: 44, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-skopie: {vuelo: 960, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+skopie: {vuelo: 960, aloj_eco: 20, pers_eco: 18, aloj_med: 38, pers_med: 26, fuente: "Numbeo y nomad.watch (dato limitado para Skopie, estimado conservador)", verificado: 2026-10-03}
 dublin: {vuelo: 900, aloj_eco: 45, pers_eco: 45, aloj_med: 80, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-madrid: {vuelo: 750, aloj_eco: 32, pers_eco: 38, aloj_med: 62, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-barcelona: {vuelo: 760, aloj_eco: 36, pers_eco: 40, aloj_med: 70, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+madrid: {vuelo: 750, aloj_eco: 55, pers_eco: 35, aloj_med: 110, pers_med: 55, fuente: "madridtourism.org y findyourstay.com (presupuestos reales 2026)", verificado: 2026-10-03}
+barcelona: {vuelo: 760, aloj_eco: 62, pers_eco: 42, aloj_med: 118, pers_med: 68, fuente: "settleinbarcelona.com y worldcostofliving.com (presupuestos reales 2026)", verificado: 2026-10-03}
 valencia: {vuelo: 780, aloj_eco: 28, pers_eco: 34, aloj_med: 55, pers_med: 52, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 sevilla: {vuelo: 790, aloj_eco: 28, pers_eco: 34, aloj_med: 55, pers_med: 50, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 malaga: {vuelo: 780, aloj_eco: 30, pers_eco: 35, aloj_med: 58, pers_med: 52, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -136,14 +146,14 @@ venecia: {vuelo: 870, aloj_eco: 42, pers_eco: 44, aloj_med: 80, pers_med: 68, fu
 milan: {vuelo: 840, aloj_eco: 38, pers_eco: 42, aloj_med: 72, pers_med: 64, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 napoles: {vuelo: 860, aloj_eco: 28, pers_eco: 34, aloj_med: 55, pers_med: 52, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 palermo: {vuelo: 880, aloj_eco: 26, pers_eco: 32, aloj_med: 52, pers_med: 48, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-paris: {vuelo: 820, aloj_eco: 45, pers_eco: 45, aloj_med: 80, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+paris: {vuelo: 820, aloj_eco: 68, pers_eco: 48, aloj_med: 130, pers_med: 75, fuente: "Numbeo y radicalstorage.com (presupuestos reales 2026)", verificado: 2026-10-03}
 niza: {vuelo: 860, aloj_eco: 38, pers_eco: 42, aloj_med: 72, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 lyon: {vuelo: 860, aloj_eco: 32, pers_eco: 38, aloj_med: 62, pers_med: 56, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 berlin: {vuelo: 850, aloj_eco: 32, pers_eco: 38, aloj_med: 62, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 munich: {vuelo: 860, aloj_eco: 38, pers_eco: 42, aloj_med: 72, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 hamburgo: {vuelo: 870, aloj_eco: 34, pers_eco: 38, aloj_med: 64, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 amsterdam: {vuelo: 850, aloj_eco: 45, pers_eco: 45, aloj_med: 82, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-londres: {vuelo: 800, aloj_eco: 52, pers_eco: 48, aloj_med: 92, pers_med: 75, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+londres: {vuelo: 800, aloj_eco: 92, pers_eco: 50, aloj_med: 195, pers_med: 85, fuente: "radicalstorage.com y etavisauk.org (presupuestos reales 2026)", verificado: 2026-10-03}
 edimburgo: {vuelo: 850, aloj_eco: 42, pers_eco: 42, aloj_med: 78, pers_med: 65, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 tirana: {vuelo: 950, aloj_eco: 18, pers_eco: 22, aloj_med: 36, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 belgrado: {vuelo: 940, aloj_eco: 20, pers_eco: 24, aloj_med: 40, pers_med: 36, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -152,19 +162,19 @@ capadocia: {vuelo: 900, aloj_eco: 24, pers_eco: 28, aloj_med: 45, pers_med: 40, 
 antalya: {vuelo: 890, aloj_eco: 24, pers_eco: 28, aloj_med: 46, pers_med: 40, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 kuala_lumpur: {vuelo: 1300, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 penang: {vuelo: 1340, aloj_eco: 15, pers_eco: 18, aloj_med: 30, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-hanoi: {vuelo: 1350, aloj_eco: 13, pers_eco: 17, aloj_med: 28, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+hanoi: {vuelo: 1350, aloj_eco: 35, pers_eco: 17, aloj_med: 75, pers_med: 35, fuente: "daytripsvietnam.com y vietnamspot.ru (presupuestos reales 2026)", verificado: 2026-10-03}
 da_nang: {vuelo: 1390, aloj_eco: 14, pers_eco: 17, aloj_med: 28, pers_med: 26, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 ciudad_ho_chi_minh: {vuelo: 1360, aloj_eco: 14, pers_eco: 17, aloj_med: 29, pers_med: 27, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 seul: {vuelo: 1250, aloj_eco: 32, pers_eco: 38, aloj_med: 58, pers_med: 55, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 busan: {vuelo: 1300, aloj_eco: 28, pers_eco: 34, aloj_med: 52, pers_med: 48, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-tokio: {vuelo: 1300, aloj_eco: 38, pers_eco: 42, aloj_med: 68, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+tokio: {vuelo: 1300, aloj_eco: 42, pers_eco: 32, aloj_med: 95, pers_med: 52, fuente: "radicalstorage.com y japantripcost.com — la comida real en Tokio sale más barata de lo asumido antes", verificado: 2026-10-03}
 kioto: {vuelo: 1330, aloj_eco: 38, pers_eco: 42, aloj_med: 68, pers_med: 60, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 osaka: {vuelo: 1320, aloj_eco: 34, pers_eco: 40, aloj_med: 64, pers_med: 58, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 taipei: {vuelo: 1400, aloj_eco: 28, pers_eco: 32, aloj_med: 52, pers_med: 46, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 singapur: {vuelo: 1350, aloj_eco: 48, pers_eco: 42, aloj_med: 82, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 samarcanda: {vuelo: 1300, aloj_eco: 18, pers_eco: 22, aloj_med: 36, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 ulan_bator: {vuelo: 1500, aloj_eco: 22, pers_eco: 26, aloj_med: 44, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-sidney: {vuelo: 1900, aloj_eco: 52, pers_eco: 48, aloj_med: 88, pers_med: 74, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+sidney: {vuelo: 1900, aloj_eco: 65, pers_eco: 38, aloj_med: 95, pers_med: 60, fuente: "sydneytourism.org y hikersbay.com (presupuestos reales 2026)", verificado: 2026-10-03}
 melbourne: {vuelo: 1900, aloj_eco: 46, pers_eco: 44, aloj_med: 80, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 cairns: {vuelo: 1980, aloj_eco: 42, pers_eco: 42, aloj_med: 75, pers_med: 62, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 auckland: {vuelo: 1900, aloj_eco: 45, pers_eco: 42, aloj_med: 78, pers_med: 68, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -173,7 +183,7 @@ nadi: {vuelo: 2000, aloj_eco: 40, pers_eco: 38, aloj_med: 70, pers_med: 58, fuen
 manila: {vuelo: 1400, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 el_nido: {vuelo: 1480, aloj_eco: 20, pers_eco: 22, aloj_med: 38, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 cebu: {vuelo: 1440, aloj_eco: 17, pers_eco: 20, aloj_med: 33, pers_med: 29, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-bali: {vuelo: 1350, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+bali: {vuelo: 1350, aloj_eco: 16, pers_eco: 20, aloj_med: 85, pers_med: 42, fuente: "bali.com y radicalstorage.com (presupuestos reales 2026)", verificado: 2026-10-03}
 yogyakarta: {vuelo: 1400, aloj_eco: 14, pers_eco: 17, aloj_med: 28, pers_med: 26, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 chiang_mai: {vuelo: 1260, aloj_eco: 14, pers_eco: 17, aloj_med: 28, pers_med: 26, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 phuket: {vuelo: 1280, aloj_eco: 20, pers_eco: 22, aloj_med: 40, pers_med: 34, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -183,7 +193,7 @@ colombo: {vuelo: 1450, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, f
 male: {vuelo: 1600, aloj_eco: 60, pers_eco: 50, aloj_med: 110, pers_med: 85, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 dubai: {vuelo: 1050, aloj_eco: 38, pers_eco: 38, aloj_med: 70, pers_med: 60, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 abu_dabi: {vuelo: 1080, aloj_eco: 35, pers_eco: 35, aloj_med: 65, pers_med: 55, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-marrakech: {vuelo: 900, aloj_eco: 18, pers_eco: 22, aloj_med: 36, pers_med: 34, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+marrakech: {vuelo: 900, aloj_eco: 28, pers_eco: 22, aloj_med: 80, pers_med: 38, fuente: "radicalstorage.com y bewilderedinmorocco.com (presupuestos reales 2026)", verificado: 2026-10-03}
 fez: {vuelo: 930, aloj_eco: 16, pers_eco: 20, aloj_med: 32, pers_med: 30, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 chefchauen: {vuelo: 950, aloj_eco: 15, pers_eco: 18, aloj_med: 30, pers_med: 28, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 el_cairo: {vuelo: 1200, aloj_eco: 18, pers_eco: 22, aloj_med: 36, pers_med: 32, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
@@ -192,4 +202,4 @@ dakar: {vuelo: 1100, aloj_eco: 22, pers_eco: 23, aloj_med: 42, pers_med: 38, fue
 ciudad_del_cabo: {vuelo: 1400, aloj_eco: 24, pers_eco: 26, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 johannesburgo: {vuelo: 1380, aloj_eco: 22, pers_eco: 24, aloj_med: 44, pers_med: 38, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
 zanzibar: {vuelo: 1500, aloj_eco: 25, pers_eco: 25, aloj_med: 48, pers_med: 42, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
-mahe: {vuelo: 1800, aloj_eco: 55, pers_eco: 45, aloj_med: 95, pers_med: 75, fuente: "revisión manual, sin fuente puntual registrada antes de esta fecha", verificado: 2026-10-03}
+mahe: {vuelo: 1800, aloj_eco: 85, pers_eco: 40, aloj_med: 180, pers_med: 80, fuente: "costtotravel.com y kreolcars-seychelles.com — alta variación entre fuentes, estimado conservador", verificado: 2026-10-03}
