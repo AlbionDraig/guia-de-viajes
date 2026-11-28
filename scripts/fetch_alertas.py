@@ -6,9 +6,11 @@ Fuente de respaldo: https://travel.state.gov/_res/rss/TAsTWs.xml      (RSS ofici
 
 Salida: data/generado/alertas.json
 """
+
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import yaml
 from salida import ahora, guardar_json
@@ -27,14 +29,14 @@ SESION = sesion_con_reintentos()
 PATRON = re.compile(r"^(.*?)\s*[-–]\s*Level\s*(\d)", re.I)
 
 
-def nivel_desde_titulo(titulo: str):
+def nivel_desde_titulo(titulo: str) -> tuple[str | None, int | None]:
     m = PATRON.match(titulo.strip())
     if not m:
         return None, None
     return m.group(1).strip(), int(m.group(2))
 
 
-def desde_api():
+def desde_api() -> list[dict[str, Any]]:
     r = SESION.get(API, headers=UA, timeout=30)
     r.raise_for_status()
     datos = r.json()
@@ -45,17 +47,20 @@ def desde_api():
         pais, nivel = nivel_desde_titulo(titulo)
         if not nivel:
             continue
-        salida.append({
-            "pais": pais,
-            "nivel": nivel,
-            "fecha": it.get("PubDate") or it.get("pubDate") or "",
-            "url": it.get("Link") or it.get("link") or "",
-        })
+        salida.append(
+            {
+                "pais": pais,
+                "nivel": nivel,
+                "fecha": it.get("PubDate") or it.get("pubDate") or "",
+                "url": it.get("Link") or it.get("link") or "",
+            }
+        )
     return salida
 
 
-def desde_rss():
+def desde_rss() -> list[dict[str, Any]]:
     import xml.etree.ElementTree as ET
+
     r = SESION.get(RSS, headers=UA, timeout=30)
     r.raise_for_status()
     raiz = ET.fromstring(r.content)
@@ -65,29 +70,33 @@ def desde_rss():
         pais, nivel = nivel_desde_titulo(titulo)
         if not nivel:
             continue
-        salida.append({
-            "pais": pais,
-            "nivel": nivel,
-            "fecha": (item.findtext("pubDate") or "").strip(),
-            "url": (item.findtext("link") or "").strip(),
-        })
+        salida.append(
+            {
+                "pais": pais,
+                "nivel": nivel,
+                "fecha": (item.findtext("pubDate") or "").strip(),
+                "url": (item.findtext("link") or "").strip(),
+            }
+        )
     return salida
 
 
-def main():
+def main() -> None:
     try:
         filas = desde_api()
         fuente = "cadataapi"
         if len(filas) < 100:
             raise ValueError(f"la API devolvió solo {len(filas)} registros")
-    except Exception as e:                       # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         print(f"[aviso] API no disponible ({e}); usando el RSS", file=sys.stderr)
         filas = desde_rss()
         fuente = "rss"
 
     if len(filas) < 100:
-        sys.exit(f"[error] solo se obtuvieron {len(filas)} alertas; se esperaban 200+. Se aborta "
-                 f"para no sobrescribir datos buenos con datos incompletos.")
+        sys.exit(
+            f"[error] solo se obtuvieron {len(filas)} alertas; se esperaban 200+. Se aborta "
+            f"para no sobrescribir datos buenos con datos incompletos."
+        )
 
     # nombre en inglés -> ISO3, para poder pintar el mapa
     iso = yaml.safe_load(MAPA_ISO.read_text(encoding="utf-8")) if MAPA_ISO.exists() else {}

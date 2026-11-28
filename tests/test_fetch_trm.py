@@ -19,8 +19,11 @@ def _respuesta(payload):
 
 def test_main_guarda_la_fila_mas_reciente(monkeypatch, tmp_path):
     filas = [
-        {"valor": "3123.28", "vigenciadesde": "2026-10-01T00:00:00.000",
-         "vigenciahasta": "2026-10-01T00:00:00.000"},
+        {
+            "valor": "3123.28",
+            "vigenciadesde": "2026-10-01T00:00:00.000",
+            "vigenciahasta": "2026-10-01T00:00:00.000",
+        },
         {"valor": "3140.00", "vigenciadesde": "2026-09-30T00:00:00.000"},
     ]
     monkeypatch.setattr(fetch_trm.SESION, "get", MagicMock(return_value=_respuesta(filas)))
@@ -30,6 +33,7 @@ def test_main_guarda_la_fila_mas_reciente(monkeypatch, tmp_path):
     fetch_trm.main()
 
     import json
+
     doc = json.loads(salida.read_text(encoding="utf-8"))
     assert doc["trm"] == 3123.28
     assert doc["vigencia_desde"] == "2026-10-01"

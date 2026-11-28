@@ -54,7 +54,10 @@ export function usd(n) {
 
 // Quita tildes y pasa a minúsculas, para que "bogota" encuentre "Bogotá".
 export function normalizar(s) {
-  return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  return s
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
 }
 
 function coincideBusqueda(d, busqueda) {

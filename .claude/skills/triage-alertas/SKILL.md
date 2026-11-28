@@ -16,7 +16,7 @@ description: Procesa un cambio de niveles de alerta de viaje (issue con etiqueta
    - País nuevo sin ISO3 → agrégalo a `data/paises_iso.yml`, o a `EXCLUIDOS` en `scripts/completar_paises_iso.py` con la razón si no es mapeable 1:1.
 4. **Regenerar y probar**
    ```bash
-   python scripts/build.py && python -m pytest tests/
+   uv run python scripts/build.py && mise run check:py
    ```
 5. **Cerrar el ciclo**: el reporte del `revisor-alertas` sirve como comentario del issue. Publicar en GitHub solo si la persona lo pide.
 

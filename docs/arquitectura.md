@@ -42,7 +42,7 @@ países sin ciudad en el catálogo.
 ┌──────────────── Contenido (git, auditable) ─────────────────┐   ┌──── Usuario (Fase 5) ─────┐
 │ data/ curado (YAML) + data/observaciones/*.csv (histórico)  │   │ Supabase                   │
 │                                                             │   │  Auth (magic link)         │
-│ pipeline/ (Python 3.13, uv, typer, mypy strict)             │   │  favoritos, suscripciones  │
+│ pipeline/ (Python 3.12+, uv, typer, mypy strict)            │   │  favoritos, suscripciones  │
 │   adaptadores: State Dept · FCDO · Canadá · Cancillería ·   │   │  RLS + migraciones         │
 │   viáticos · OurAirports · Aerocivil · ICP · CDC/OMS · TRM  │   └───────────▲────────────────┘
 │   validar → fetch → QA de datos → build                     │               │
@@ -66,7 +66,7 @@ issues "alertas" / "datos-vencidos" → agentes (Fase 6) → PR en borrador → 
 | Datos | escalar por campo, procedencia opcional | observación con rango, moneda, fecha y fuente obligatoria | [0010](adr/0010-modelo-de-observacion-y-procedencia.md) |
 | Alertas | 1 gobierno | 2–4 gobiernos; se muestra el máximo y la dispersión | [0011](adr/0011-alertas-de-varios-gobiernos.md) |
 | Vuelos | número fijo | rango con fecha de observación | [0007](adr/0007-vuelos-curados-como-rango.md) |
-| Repo y herramientas | carpetas sueltas | monorepo `mise`/`uv`/`pnpm` | [0002](adr/0002-monorepo-y-toolchain.md) |
+| Repo y herramientas | `mise` + `uv` (hecho en la Fase 1) | monorepo con `pnpm` (Fase 3) | [0002](adr/0002-monorepo-y-toolchain.md) |
 | Contrato | implícito | pydantic → JSON Schema → TS | [0003](adr/0003-contrato-de-datos-tipado.md) |
 | Frontend | SPA Vite | Astro + islas React | [0004](adr/0004-astro-con-islas-react.md) |
 | Mapa | SVG propio | MapLibre + PMTiles | [0005](adr/0005-maplibre-y-pmtiles.md) |

@@ -5,6 +5,7 @@ Convención de salida (ver docs de hooks de Claude Code):
   - exit 0  -> continúa normal
   - exit 2  -> bloquea (PreToolUse) o le devuelve el mensaje de stderr al agente (PostToolUse)
 """
+
 from __future__ import annotations
 
 import json
@@ -12,17 +13,18 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[2]
 # Ruta estilo MSYS/Git Bash ("/c/Users/...") que Python en Windows no reconoce como absoluta.
 _MSYS = re.compile(r"^/([a-zA-Z])/(.*)$")
 
-# No se fuerza UTF-8: Claude Code decodifica la salida del hook con la codificación
-# del sistema (cp1252 en Windows), así que forzar UTF-8 produce mojibake. Se usa la
-# codificación por defecto y se reemplaza lo que no quepa en ella (p. ej. "≥").
+# Claude Code lee la salida del hook como UTF-8. En Windows la salida por defecto es
+# cp1252 y los acentos llegaban como "�"; se fuerza UTF-8 (la entrada también se lee
+# como UTF-8, en leer_evento).
 for _flujo in (sys.stdout, sys.stderr):
     if hasattr(_flujo, "reconfigure"):
-        _flujo.reconfigure(errors="replace")
+        _flujo.reconfigure(encoding="utf-8", errors="replace")
 
 
 def _normalizar(cruda: str) -> Path:
@@ -33,7 +35,7 @@ def _normalizar(cruda: str) -> Path:
     return Path(cruda)
 
 
-def leer_evento() -> dict:
+def leer_evento() -> dict[str, Any]:
     # El JSON llega en UTF-8; se leen bytes para no depender de la codificación del sistema.
     try:
         evento = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="replace"))
@@ -42,7 +44,7 @@ def leer_evento() -> dict:
     return evento if isinstance(evento, dict) else {}
 
 
-def rutas_tocadas(evento: dict) -> list[Path]:
+def rutas_tocadas(evento: dict[str, Any]) -> list[Path]:
     """Rutas de archivo que el tool va a tocar (o tocó), relativas a la raíz del repo."""
     entrada = evento.get("tool_input") or {}
     crudas = [entrada.get("file_path"), entrada.get("notebook_path")]
@@ -56,6 +58,15 @@ def rutas_tocadas(evento: dict) -> list[Path]:
         except ValueError:
             continue  # fuera del repo: no es asunto de estos hooks
     return rutas
+
+
+def python_del_proyecto() -> Path | None:
+    """El Python del entorno de uv (.venv), que sí tiene las dependencias del pipeline."""
+    for rel in (".venv/Scripts/python.exe", ".venv/bin/python"):
+        p = RAIZ / rel
+        if p.exists():
+            return p
+    return None
 
 
 def como_posix(p: Path) -> str:

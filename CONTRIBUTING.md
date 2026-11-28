@@ -7,10 +7,11 @@
 
 ## Entorno
 
+Con [mise](https://mise.jdx.dev):
+
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r scripts/requirements-dev.txt
-cd web && npm install
+mise install          # uv y Node en las versiones de mise.toml
+mise run instalar     # dependencias de Python (uv.lock) y del frontend (package-lock.json)
 ```
 
 O sin instalar nada: ver los comandos de Docker en el [README](README.md#puesta-en-marcha).
@@ -28,11 +29,11 @@ O sin instalar nada: ver los comandos de Docker en el [README](README.md#puesta-
 ## Puerta de calidad (la misma que corre el CI)
 
 ```bash
-ruff check scripts/ tests/ .claude/
-pytest tests/
-pip-audit -r scripts/requirements.txt
-cd web && npm test && npm run build
+mise run check        # mise run formatear arregla el formato
 ```
+
+Dependencias de Python: `uv add <paquete>` (o `uv add --group dev`), nunca editando
+`uv.lock` a mano.
 
 ## Commits y PRs
 

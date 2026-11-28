@@ -3,6 +3,7 @@ TRM oficial (pesos por dólar) desde Datos Abiertos Colombia.
 Dataset 32sa-8pi3, publicado por la Superintendencia Financiera.
 Salida: data/generado/trm.json
 """
+
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -14,11 +15,16 @@ URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
 SESION = sesion_con_reintentos()
 
 
-def main():
+def main() -> None:
     desde = (datetime.now(UTC) - timedelta(days=10)).strftime("%Y-%m-%dT00:00:00.000")
+    params: dict[str, str | int] = {
+        "$where": f"vigenciadesde >= '{desde}'",
+        "$order": "vigenciadesde DESC",
+        "$limit": 30,
+    }
     r = SESION.get(
         URL,
-        params={"$where": f"vigenciadesde >= '{desde}'", "$order": "vigenciadesde DESC", "$limit": 30},
+        params=params,
         timeout=30,
     )
     r.raise_for_status()

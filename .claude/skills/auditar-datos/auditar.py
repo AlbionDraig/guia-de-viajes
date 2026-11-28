@@ -9,6 +9,7 @@ Uso:
 
 Salida: Markdown en stdout. Es la fuente de las cifras de docs/datos/diagnostico.md.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -19,6 +20,7 @@ import sys
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -53,6 +55,8 @@ def slug_aviso(url: str) -> str:
     """'.../macau-travel-advisory1.html' -> 'macau'."""
     base = url.rstrip("/").rsplit("/", 1)[-1].lower()
     return re.split(r"-(travel-)?advisory", base)[0].replace("-", "")
+
+
 LIMITE_DIAS_MANUAL = 180
 LIMITE_HORAS_AUTO = 36
 
@@ -61,7 +65,10 @@ def leer(ruta: str, ref: str | None) -> str | None:
     if ref:
         try:
             return subprocess.check_output(
-                ["git", "show", f"{ref}:{ruta}"], cwd=RAIZ, text=True, encoding="utf-8",
+                ["git", "show", f"{ref}:{ruta}"],
+                cwd=RAIZ,
+                text=True,
+                encoding="utf-8",
                 stderr=subprocess.DEVNULL,
             )
         except subprocess.CalledProcessError:
@@ -70,12 +77,12 @@ def leer(ruta: str, ref: str | None) -> str | None:
     return p.read_text(encoding="utf-8") if p.exists() else None
 
 
-def yml(ruta: str, ref: str | None):
+def yml(ruta: str, ref: str | None) -> Any:
     texto = leer(ruta, ref)
     return yaml.safe_load(texto) if texto else None
 
 
-def js(ruta: str, ref: str | None):
+def js(ruta: str, ref: str | None) -> Any:
     texto = leer(ruta, ref)
     return json.loads(texto) if texto else None
 
@@ -94,10 +101,10 @@ def edad_dias(iso: str | None, hoy: date) -> str:
     return f"{(hoy - d).days} días ({d.isoformat()})"
 
 
-def clasificar_fuentes(filas: dict, hoy: date) -> dict:
+def clasificar_fuentes(filas: dict[str, Any], hoy: date) -> dict[str, int]:
     total = len(filas)
     sin_fuente = genericas = oficiales = estampadas = 0
-    fechas = Counter()
+    fechas: Counter[str] = Counter()
     vencidas = 0
     for fila in filas.values():
         fuente = (fila.get("fuente") or "").strip()
@@ -118,9 +125,14 @@ def clasificar_fuentes(filas: dict, hoy: date) -> dict:
             vencidas += 1
     terceros = total - sin_fuente - genericas - oficiales
     return {
-        "total": total, "sin_fuente": sin_fuente, "genericas": genericas,
-        "oficiales": oficiales, "terceros": terceros, "estampadas": estampadas,
-        "vencidas": vencidas, "fechas_distintas": len(fechas),
+        "total": total,
+        "sin_fuente": sin_fuente,
+        "genericas": genericas,
+        "oficiales": oficiales,
+        "terceros": terceros,
+        "estampadas": estampadas,
+        "vencidas": vencidas,
+        "fechas_distintas": len(fechas),
     }
 
 
@@ -180,39 +192,66 @@ def main() -> None:
     print("## Catálogo\n", file=out)
     print(f"- Ciudades: **{n}** en **{len(paises)}** países", file=out)
     print(f"- Con código IATA: {pct(con_iata, n)}", file=out)
-    print(f"- Con `nivel_manual` (override subnacional): {len(manuales)}; "
-          f"con fuente registrada: {pct(manuales_con_fuente, len(manuales))}", file=out)
+    print(
+        f"- Con `nivel_manual` (override subnacional): {len(manuales)}; "
+        f"con fuente registrada: {pct(manuales_con_fuente, len(manuales))}",
+        file=out,
+    )
     print(f"- Mapeo nombre→ISO3 (`paises_iso.yml`): {len(paises_iso)} entradas\n", file=out)
 
     print("## Procedencia de datos manuales\n", file=out)
-    print("| Archivo | Filas | Sin fuente | Fuente genérica | Oficial | Terceros (blogs/prensa) "
-          f"| Fecha `verificado` sin respaldo | Vencidas (> {LIMITE_DIAS_MANUAL} d) |", file=out)
+    print(
+        "| Archivo | Filas | Sin fuente | Fuente genérica | Oficial | Terceros (blogs/prensa) "
+        f"| Fecha `verificado` sin respaldo | Vencidas (> {LIMITE_DIAS_MANUAL} d) |",
+        file=out,
+    )
     print("|---|---|---|---|---|---|---|---|", file=out)
     for nombre, c in (("costos.yml", cc), ("entradas.yml", ce)):
         t = c["total"]
-        print(f"| {nombre} | {t} | {pct(c['sin_fuente'], t)} | {pct(c['genericas'], t)} | "
-              f"{pct(c['oficiales'], t)} | {pct(c['terceros'], t)} | {pct(c['estampadas'], t)} | "
-              f"{pct(c['vencidas'], t)} |", file=out)
-    print("\n> \"Oficial\" es una heurística por texto de la fuente (dominios de gobierno, "
-          "acuerdos). Revisar a mano antes de citar la cifra.", file=out)
-    print(f"> \"Fecha sin respaldo\": fila sin fuente (o con la genérica) cuyo `verificado` es "
-          f"{FECHA_MIGRACION}, la fecha que estampó `scripts/migrar_procedencia.py`.\n", file=out)
+        print(
+            f"| {nombre} | {t} | {pct(c['sin_fuente'], t)} | {pct(c['genericas'], t)} | "
+            f"{pct(c['oficiales'], t)} | {pct(c['terceros'], t)} | {pct(c['estampadas'], t)} | "
+            f"{pct(c['vencidas'], t)} |",
+            file=out,
+        )
+    print(
+        '\n> "Oficial" es una heurística por texto de la fuente (dominios de gobierno, '
+        "acuerdos). Revisar a mano antes de citar la cifra.",
+        file=out,
+    )
+    print(
+        f'> "Fecha sin respaldo": fila sin fuente (o con la genérica) cuyo `verificado` es '
+        f"{FECHA_MIGRACION}, la fecha que estampó `scripts/migrar_procedencia.py`.\n",
+        file=out,
+    )
 
     print("## Frescura de datos automáticos\n", file=out)
-    print(f"- Alertas (`{alertas.get('fuente', '?')}`, {alertas.get('total', 0)} avisos, "
-          f"{nombres_distintos} nombres distintos): "
-          f"{edad_dias(alertas.get('actualizado'), hoy)} — límite {LIMITE_HORAS_AUTO} h", file=out)
+    print(
+        f"- Alertas (`{alertas.get('fuente', '?')}`, {alertas.get('total', 0)} avisos, "
+        f"{nombres_distintos} nombres distintos): "
+        f"{edad_dias(alertas.get('actualizado'), hoy)} — límite {LIMITE_HORAS_AUTO} h",
+        file=out,
+    )
     print(f"- Alertas sin fecha de publicación: {pct(fecha_vacia, alertas.get('total', 0))}", file=out)
-    print(f"- TRM {trm.get('trm', '?')} vigente desde {trm.get('vigencia_desde', '?')}: "
-          f"descargada hace {edad_dias(trm.get('actualizado'), hoy)}", file=out)
+    print(
+        f"- TRM {trm.get('trm', '?')} vigente desde {trm.get('vigencia_desde', '?')}: "
+        f"descargada hace {edad_dias(trm.get('actualizado'), hoy)}",
+        file=out,
+    )
     print(f"- `datos.json` generado hace {edad_dias(datos.get('generado'), hoy)}\n", file=out)
 
     print("## Cobertura del mapa\n", file=out)
     print(f"- Países del feed sin ISO3 (`sin_iso`): **{len(sin_iso)}**", file=out)
-    print(f"  - Ya mapeados en `paises_iso.yml` (se arreglan volviendo a correr "
-          f"`fetch_alertas.py`): {', '.join(sin_iso_ya_mapeados) or 'ninguno'}", file=out)
-    print(f"  - Avisos de nivel ≥ 3 que el mapa base no pinta: **{len(sin_pintar_altos)}** — "
-          f"{', '.join(sin_pintar_altos) or 'ninguno'}", file=out)
+    print(
+        f"  - Ya mapeados en `paises_iso.yml` (se arreglan volviendo a correr "
+        f"`fetch_alertas.py`): {', '.join(sin_iso_ya_mapeados) or 'ninguno'}",
+        file=out,
+    )
+    print(
+        f"  - Avisos de nivel ≥ 3 que el mapa base no pinta: **{len(sin_pintar_altos)}** — "
+        f"{', '.join(sin_pintar_altos) or 'ninguno'}",
+        file=out,
+    )
     print(f"- `niveles_pais` en `datos.json`: {len(datos.get('niveles_pais', {}))} países\n", file=out)
 
     print("## Origen efectivo en `datos.json`\n", file=out)

@@ -5,25 +5,28 @@ abrir un issue solo cuando algo cambió de verdad.
 
 Uso: python scripts/vigilar_cambios.py > cambios.md
 """
+
 import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[1]
 ACTUAL = RAIZ / "data" / "generado" / "alertas.json"
 RUTA = "data/generado/alertas.json"
 
 
-def version_anterior():
+def version_anterior() -> dict[str, Any] | None:
     try:
         crudo = subprocess.check_output(["git", "show", f"HEAD:{RUTA}"], cwd=RAIZ, text=True)
-        return json.loads(crudo)
-    except Exception:                            # noqa: BLE001
+        doc: dict[str, Any] = json.loads(crudo)
+        return doc
+    except Exception:  # noqa: BLE001
         return None
 
 
-def main():
+def main() -> None:
     if not ACTUAL.exists():
         sys.exit(0)
     nuevo = json.loads(ACTUAL.read_text(encoding="utf-8"))
@@ -40,7 +43,7 @@ def main():
     nuevos = [p for p in b if p not in a]
 
     if not (subidas or bajadas or nuevos):
-        return                                   # sin salida = sin issue
+        return  # sin salida = sin issue
 
     print("## Cambios en niveles de alerta\n")
     if subidas:

@@ -29,8 +29,8 @@ Si el país es nuevo: `tipo` (`free`/`form`/`evisa`/`visa`), `texto`, `estadia`,
 
 ## 5. Verificar (pega la salida real)
 ```bash
-python scripts/build.py
-python -m pytest tests/test_esquema.py tests/test_build.py
+uv run python scripts/build.py
+uv run pytest tests/test_esquema.py tests/test_build.py
 ```
 Confirma en `web/public/datos.json` que la ciudad sale con el `nivel_origen` esperado.
 Si es un cambio visual relevante, `cd web && npm run dev` y revisa el mapa y la tabla.

@@ -2,6 +2,7 @@
 sugerencias) y la heurística de la auditoría de datos. Los hooks se ejecutan
 como los ejecuta Claude Code: un proceso con el JSON del evento por stdin.
 """
+
 import importlib.util
 import json
 import re
@@ -9,6 +10,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import ModuleType
+from typing import Any
 
 import pytest
 
@@ -16,20 +19,21 @@ RAIZ = Path(__file__).resolve().parents[1]
 HOOKS = RAIZ / ".claude" / "hooks"
 
 
-def correr(hook: Path, evento: dict | str) -> subprocess.CompletedProcess:
+def correr(hook: Path, evento: dict[str, Any] | str, *flags: str) -> subprocess.CompletedProcess[str]:
     entrada = evento if isinstance(evento, str) else json.dumps(evento)
     # Sin `encoding`: el hook usa la codificación por defecto del sistema, igual que al
     # correr dentro de Claude Code; los mensajes que se comparan son ASCII.
-    return subprocess.run([sys.executable, str(hook)], input=entrada, capture_output=True,
-                          text=True, errors="replace")
+    return subprocess.run(
+        [sys.executable, *flags, str(hook)], input=entrada, capture_output=True, text=True, errors="replace"
+    )
 
 
-def editar(ruta: str, tool: str = "Edit") -> dict:
+def editar(ruta: str, tool: str = "Edit") -> dict[str, Any]:
     clave = "notebook_path" if tool == "NotebookEdit" else "file_path"
     return {"tool_name": tool, "tool_input": {clave: ruta}}
 
 
-def comando(cmd: str, tool: str = "Bash") -> dict:
+def comando(cmd: str, tool: str = "Bash") -> dict[str, Any]:
     return {"tool_name": tool, "tool_input": {"command": cmd}}
 
 
@@ -38,14 +42,17 @@ def comando(cmd: str, tool: str = "Bash") -> dict:
 PROTEGER = HOOKS / "proteger-generados.py"
 
 
-@pytest.mark.parametrize("ruta", [
-    "data/generado/alertas.json",
-    "data/generado/nuevo.json",
-    "web/public/datos.json",
-    "web/dist/index.html",
-    str(RAIZ / "data" / "generado" / "trm.json"),
-    (RAIZ / "web" / "public" / "datos.json").as_posix(),
-])
+@pytest.mark.parametrize(
+    "ruta",
+    [
+        "data/generado/alertas.json",
+        "data/generado/nuevo.json",
+        "web/public/datos.json",
+        "web/dist/index.html",
+        str(RAIZ / "data" / "generado" / "trm.json"),
+        (RAIZ / "web" / "public" / "datos.json").as_posix(),
+    ],
+)
 def test_bloquea_editar_archivos_generados(ruta):
     for tool in ("Edit", "Write", "MultiEdit"):
         r = correr(PROTEGER, editar(ruta, tool))
@@ -53,21 +60,30 @@ def test_bloquea_editar_archivos_generados(ruta):
         assert "generado" in r.stderr
 
 
-@pytest.mark.parametrize("ruta", [
-    "web/src/App.jsx", "data/ciudades.yml", "scripts/build.py", "web/distribucion/x.js",
-])
+@pytest.mark.parametrize(
+    "ruta",
+    [
+        "web/src/App.jsx",
+        "data/ciudades.yml",
+        "scripts/build.py",
+        "web/distribucion/x.js",
+    ],
+)
 def test_deja_editar_archivos_fuente(ruta):
     assert correr(PROTEGER, editar(ruta)).returncode == 0
 
 
-@pytest.mark.parametrize("cmd", [
-    "echo '{}' > data/generado/alertas.json",
-    "sed -i 's/a/b/' web/public/datos.json",
-    "cat x | tee web/public/datos.json",
-    "rm -rf web/dist",
-    "python -c \"open('data/generado/trm.json','w').write('x')\"",
-    "ls && echo x >> data/generado/trm.json",
-])
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "echo '{}' > data/generado/alertas.json",
+        "sed -i 's/a/b/' web/public/datos.json",
+        "cat x | tee web/public/datos.json",
+        "rm -rf web/dist",
+        "python -c \"open('data/generado/trm.json','w').write('x')\"",
+        "ls && echo x >> data/generado/trm.json",
+    ],
+)
 def test_bloquea_comandos_que_escriben_generados(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 2, cmd
 
@@ -77,18 +93,23 @@ def test_bloquea_powershell_que_escribe_generados():
     assert r.returncode == 2
 
 
-@pytest.mark.parametrize("cmd", [
-    "python scripts/build.py",
-    "python scripts/fetch_alertas.py",
-    "git diff -- web/public/datos.json",
-    "git checkout -- data/generado/alertas.json",
-    "grep -c Mali data/generado/alertas.json 2>/dev/null",
-    "md5sum web/public/datos.json",
-    "cd web && npm run build",
-    "python -m pytest tests/ > salida.txt",
-    "docker compose run --rm -v ./web/dist:/srv web",
-    "echo 'docs: corre docker compose run --rm pipeline para regenerar web/public/datos.json'",
-])
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "python scripts/build.py",
+        "python scripts/fetch_alertas.py",
+        "git diff -- web/public/datos.json",
+        "git checkout -- data/generado/alertas.json",
+        "grep -c Mali data/generado/alertas.json 2>/dev/null",
+        "md5sum web/public/datos.json",
+        "cd web && npm run build",
+        "python -m pytest tests/ > salida.txt",
+        "docker compose run --rm -v ./web/dist:/srv web",
+        "uv run python scripts/build.py   # -> web/public/datos.json",
+        "echo 'build.py => web/public/datos.json'",
+        "echo 'docs: corre docker compose run --rm pipeline para regenerar web/public/datos.json'",
+    ],
+)
 def test_deja_pasar_comandos_legitimos(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 0, cmd
 
@@ -99,6 +120,7 @@ def test_entrada_invalida_no_bloquea(entrada):
 
 
 # ---------------------------------------------------------------- validar-datos
+
 
 @pytest.fixture
 def repo_copia(tmp_path):
@@ -118,8 +140,9 @@ def test_validar_datos_acepta_el_catalogo_real(repo_copia, archivo):
 
 def test_validar_datos_rechaza_latitud_fuera_de_rango(repo_copia):
     p = repo_copia / "data" / "ciudades.yml"
-    p.write_text(re.sub(r"lat: *[-0-9.]+", "lat: 200", p.read_text(encoding="utf-8"), count=1),
-                 encoding="utf-8")
+    p.write_text(
+        re.sub(r"lat: *[-0-9.]+", "lat: 200", p.read_text(encoding="utf-8"), count=1), encoding="utf-8"
+    )
     r = correr(repo_copia / ".claude/hooks/validar-datos.py", editar("data/ciudades.yml"))
     assert r.returncode == 2
     assert "less than or equal to 90" in r.stderr
@@ -138,27 +161,51 @@ def test_validar_datos_ignora_otros_archivos(repo_copia):
     assert r.returncode == 0
 
 
+# `python -S` no carga site-packages: simula el `python` del PATH sin pydantic.
+
+
+def test_validar_datos_sin_dependencias_ni_venv_avisa_sin_bloquear(repo_copia):
+    r = correr(repo_copia / ".claude/hooks/validar-datos.py", editar("data/ciudades.yml"), "-S")
+    assert r.returncode == 0
+    assert "NO se valid" in json.loads(r.stdout)["systemMessage"]
+
+
+@pytest.mark.skipif(
+    not ((RAIZ / ".venv/bin/python").exists() or (RAIZ / ".venv/Scripts/python.exe").exists()),
+    reason="requiere el .venv de uv (mise run instalar)",
+)
+def test_validar_datos_sin_dependencias_usa_el_python_de_venv():
+    r = correr(HOOKS / "validar-datos.py", editar("data/ciudades.yml"), "-S")
+    assert r.returncode == 0, r.stderr
+    assert r.stdout == ""  # validó con .venv: ni error ni aviso
+
+
 # ---------------------------------------------------------------- auditoría de datos
 
-def _auditar():
+
+def _auditar() -> ModuleType:
     ruta = RAIZ / ".claude" / "skills" / "auditar-datos" / "auditar.py"
     spec = importlib.util.spec_from_file_location("auditar", ruta)
+    assert spec is not None and spec.loader is not None
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
     return modulo
 
 
-@pytest.mark.parametrize("fuente,esperado", [
-    ("inm.gob.mx/fmme (portal oficial)", True),
-    ("immigration.govt.nz (tarifas oficiales en NZD, convertidas)", True),
-    ("Acuerdo de exención de visa Schengen-Colombia, vigente desde 2015", True),
-    ("Acuerdos CAN/Mercosur (libre movilidad con cédula)", True),
-    ("Cancillería de Colombia, confirmado vía Holafly y AssistCard", True),
-    ("savisas.com, cruzado contra holidaysg.com — estimado, no oficial puntual", False),
-    ("thecabosun.com (ADR oficial de la mesa de turismo)", False),
-    ("elpais.com.co / lafm.com.co (listas de países sin visa, 2026)", False),
-    ("you can check the blog", False),
-])
+@pytest.mark.parametrize(
+    "fuente,esperado",
+    [
+        ("inm.gob.mx/fmme (portal oficial)", True),
+        ("immigration.govt.nz (tarifas oficiales en NZD, convertidas)", True),
+        ("Acuerdo de exención de visa Schengen-Colombia, vigente desde 2015", True),
+        ("Acuerdos CAN/Mercosur (libre movilidad con cédula)", True),
+        ("Cancillería de Colombia, confirmado vía Holafly y AssistCard", True),
+        ("savisas.com, cruzado contra holidaysg.com — estimado, no oficial puntual", False),
+        ("thecabosun.com (ADR oficial de la mesa de turismo)", False),
+        ("elpais.com.co / lafm.com.co (listas de países sin visa, 2026)", False),
+        ("you can check the blog", False),
+    ],
+)
 def test_heuristica_de_fuente_oficial(fuente, esperado):
     assert _auditar().es_oficial(fuente) is esperado
 

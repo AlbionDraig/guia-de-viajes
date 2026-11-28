@@ -7,8 +7,10 @@ Regla de precedencia:
   2. dato descargado automáticamente
   3. valor curado como respaldo
 """
+
 import json
 from pathlib import Path
+from typing import Any
 
 from esquema import cargar_ciudades, cargar_costos, cargar_entradas
 from pydantic import BaseModel, ValidationError
@@ -49,13 +51,15 @@ class _VuelosDoc(BaseModel):
     precios: dict[str, float] = {}
 
 
-def cargar(nombre, defecto=None, modelo=None):
+def cargar(
+    nombre: str, defecto: dict[str, Any] | None = None, modelo: type[BaseModel] | None = None
+) -> dict[str, Any]:
     defecto = {} if defecto is None else defecto
     p = GEN / nombre
     if not p.exists():
         print(f"[aviso] falta {nombre}, se usa el respaldo curado")
         return defecto
-    crudo = json.loads(p.read_text(encoding="utf-8"))
+    crudo: dict[str, Any] = json.loads(p.read_text(encoding="utf-8"))
     if modelo is not None:
         try:
             modelo(**crudo)
@@ -65,7 +69,13 @@ def cargar(nombre, defecto=None, modelo=None):
     return crudo
 
 
-def resolver_ciudad(c, por_iso, precios, costos, entradas):
+def resolver_ciudad(
+    c: dict[str, Any],
+    por_iso: dict[str, int],
+    precios: dict[str, float],
+    costos: dict[str, dict[str, Any]],
+    entradas: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
     """Aplica la precedencia de datos a una ciudad y arma su entrada de salida.
 
     Precedencia del nivel: nivel_manual > dato automático (por iso3) > nivel_respaldo.
@@ -73,7 +83,7 @@ def resolver_ciudad(c, por_iso, precios, costos, entradas):
     cid = c["id"]
 
     if "nivel_manual" in c:
-        nivel, origen = c["nivel_manual"], "manual"     # estados de México, zonas con excepción
+        nivel, origen = c["nivel_manual"], "manual"  # estados de México, zonas con excepción
     elif c.get("iso3") in por_iso:
         nivel, origen = por_iso[c["iso3"]], "state_dept"
     else:
@@ -87,19 +97,32 @@ def resolver_ciudad(c, por_iso, precios, costos, entradas):
 
     ent = entradas.get(c["pais"], {})
     return {
-        "id": cid, "ciudad": c["ciudad"], "zona": c["zona"], "pais": c["pais"],
-        "region": c["region"], "iso3": c.get("iso3"), "iata": c.get("iata"),
-        "lat": c["lat"], "lon": c["lon"], "nota": c.get("nota", ""),
-        "nivel": nivel, "nivel_origen": origen,
-        "vuelo": vuelo, "vuelo_origen": origen_vuelo,
-        "aloj_eco": cst.get("aloj_eco"), "pers_eco": cst.get("pers_eco"),
-        "aloj_med": cst.get("aloj_med"), "pers_med": cst.get("pers_med"),
-        "visa": ent.get("tipo", "verificar"), "visa_texto": ent.get("texto", "Verificar"),
-        "estadia": ent.get("estadia", "—"), "tarifa": ent.get("tarifa", 0),
+        "id": cid,
+        "ciudad": c["ciudad"],
+        "zona": c["zona"],
+        "pais": c["pais"],
+        "region": c["region"],
+        "iso3": c.get("iso3"),
+        "iata": c.get("iata"),
+        "lat": c["lat"],
+        "lon": c["lon"],
+        "nota": c.get("nota", ""),
+        "nivel": nivel,
+        "nivel_origen": origen,
+        "vuelo": vuelo,
+        "vuelo_origen": origen_vuelo,
+        "aloj_eco": cst.get("aloj_eco"),
+        "pers_eco": cst.get("pers_eco"),
+        "aloj_med": cst.get("aloj_med"),
+        "pers_med": cst.get("pers_med"),
+        "visa": ent.get("tipo", "verificar"),
+        "visa_texto": ent.get("texto", "Verificar"),
+        "estadia": ent.get("estadia", "—"),
+        "tarifa": ent.get("tarifa", 0),
     }
 
 
-def main():
+def main() -> None:
     ciudades = cargar_ciudades(RAIZ)
     costos = cargar_costos(RAIZ)
     entradas = cargar_entradas(RAIZ)

@@ -10,8 +10,13 @@ import build  # noqa: E402
 from build import resolver_ciudad  # noqa: E402
 
 CIUDAD_BASE = {
-    "id": "x", "ciudad": "X", "zona": "Z", "pais": "País X",
-    "region": "Región", "lat": 1.0, "lon": 2.0,
+    "id": "x",
+    "ciudad": "X",
+    "zona": "Z",
+    "pais": "País X",
+    "region": "Región",
+    "lat": 1.0,
+    "lon": 2.0,
 }
 
 
@@ -106,8 +111,7 @@ def test_cargar_json_con_forma_invalida_cae_al_respaldo(tmp_path, monkeypatch, c
     # reventar el build.
     monkeypatch.setattr(build, "GEN", tmp_path)
     (tmp_path / "trm.json").write_text('{"trm": "no-es-un-numero"}', encoding="utf-8")
-    resultado = build.cargar("trm.json", {"trm": 3144.0, "vigencia_desde": "respaldo"},
-                              modelo=build._TrmDoc)
+    resultado = build.cargar("trm.json", {"trm": 3144.0, "vigencia_desde": "respaldo"}, modelo=build._TrmDoc)
     assert resultado == {"trm": 3144.0, "vigencia_desde": "respaldo"}
     assert "no tiene la forma esperada" in capsys.readouterr().out
 

@@ -1,6 +1,6 @@
 # 0002 · Monorepo con `mise`, `uv` y `pnpm`
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado en parte (Fase 1: `mise` + `uv`; monorepo y `pnpm` en la Fase 3)
 - **Fecha:** 2026-11-28
 
 ## Contexto
@@ -24,5 +24,6 @@ Opción 3, con esta estructura: `apps/web`, `packages/contracts`, `pipeline/`, `
 ## Consecuencias
 
 - `mise run check` pasa a ser la única puerta de calidad; `ci.yml`, `AGENTS.md` y la skill `verificar` la invocan en lugar de repetir comandos.
-- Dependabot deja paso a Renovate (soporta `uv.lock` y agrupa actualizaciones).
+- Se planeó cambiar Dependabot por Renovate. Al implementarlo (Fase 1) se mantuvo Dependabot: ya soporta `uv`, grupos y `cooldown`, y Renovate exige instalar una GitHub App.
+- Python quedó en 3.12 (la versión de la imagen de Docker fijada por digest), no en 3.13.
 - Migración en un PR propio, sin cambios de comportamiento.

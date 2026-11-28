@@ -27,7 +27,7 @@ reestampa fechas de filas que no revisó.
 
 ## 4. Cerrar
 ```bash
-python scripts/build.py && python -m pytest tests/
+uv run python scripts/build.py && mise run check:py
 python .claude/skills/auditar-datos/auditar.py   # para reportar el avance
 ```
 Reporta el antes y el después de las columnas "Sin fuente" y "Oficial".

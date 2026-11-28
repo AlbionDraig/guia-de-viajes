@@ -28,7 +28,7 @@ a mano en `data/*.yml`. Esta guía es para personas. Los agentes siguen las mism
 2. `nivel_manual` solo con un aviso gubernamental que distinga esa región; explícalo en `nota`.
 3. País nuevo: el nombre en inglés del feed del Departamento de Estado en `data/paises_iso.yml`, y su fila en `data/entradas.yml`.
 4. Fila en `data/costos.yml` con fuente y fecha.
-5. `python scripts/build.py && python -m pytest tests/`.
+5. `uv run python scripts/build.py && mise run check:py`.
 
 ## Revisión periódica
 

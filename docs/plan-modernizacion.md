@@ -31,7 +31,7 @@ que sostenga la calidad sin quitarle el control a las personas.
 
 ## Arquitectura objetivo
 
-Ver [arquitectura.md](arquitectura.md). En resumen: monorepo con `mise`/`uv`/`pnpm`, pipeline
+Ver [arquitectura.md](arquitectura.md). En resumen: `mise` + `uv` (y monorepo con `pnpm` en la Fase 3), pipeline
 Python tipado con adaptadores por fuente y QA de datos, contrato pydantic → JSON Schema → TS,
 Astro con islas React, MapLibre + PMTiles, Cloudflare Pages y Supabase solo para estado de
 usuario.
@@ -40,8 +40,8 @@ usuario.
 
 | Fase | Nombre | Estado | Depende de |
 |---|---|---|---|
-| 0 | Documentación, diagnóstico y capa de IA | ✅ implementada en la rama `modernizacion/fase-0`; pendiente de commit y merge | — |
-| 1 | Tooling y calidad base | pendiente | 0 |
+| 0 | Documentación, diagnóstico y capa de IA | ✅ hecha (PR #1) | — |
+| 1 | Tooling y calidad base | ✅ hecha, salvo lo marcado abajo | 0 |
 | 2 | Base de datos y pipeline | pendiente, **prioritaria** | 1 |
 | 3 | Frontend de producto | bloqueada por el criterio de paso de la Fase 2 | 2 |
 | 4 | Hosting y operación | pendiente | 3 |
@@ -60,22 +60,44 @@ las cifras del diagnóstico; la puerta de calidad existente sigue verde.
 
 ### Fase 1 · Tooling y calidad base
 
-- Publicar el repositorio (remote) y activar el cron: sin esto, nada de lo demás llega a producción.
-- `mise.toml` con versiones fijas (Python 3.13, Node 24) y tareas `check`, `test`, `build`, `dev`.
-- Python: `uv` + `pyproject.toml` con grupos y `uv.lock`; `ruff format` de todo el repo en un commit aparte (y activarlo en el hook `formatear-python`); `mypy --strict` gradual.
-- JS: ESLint flat config (typescript-eslint, react-hooks, jsx-a11y) + Prettier.
-- Cobertura con umbral en CI (pytest-cov, vitest coverage).
-- Seguridad de la cadena de suministro: Actions pineadas por SHA con `permissions` mínimas por job, CodeQL, gitleaks, OpenSSF Scorecard, Renovate en lugar de Dependabot.
-- Proceso: Conventional Commits, release-please (versiones y `CHANGELOG.md`), CODEOWNERS, protección de `main`.
+Hecho:
 
-**Criterio de salida:** `mise run check` verde en local (Windows) y CI; el cron corre a diario.
+- Repositorio publicado (`github.com/AlbionDraig/guia-de-viajes`), GitHub Pages activo y primera corrida del cron (2026-11-28): alertas y TRM al día.
+- `mise.toml`: uv 0.13.8 y Node 24.22.3 fijados; tareas `instalar`, `check` (`check:py`, `check:audit`, `check:web`), `formatear`, `datos`, `auditar`, `dev`.
+- Python con `uv`: `pyproject.toml` (rangos) + `uv.lock` (hashes); Dockerfile instala desde el lock; se eliminan `requirements*.txt`.
+- `ruff format` de todo el repo (commit aparte) y exigido en CI; `mypy --strict` en `scripts/` y `.claude/`, gradual en `tests/`.
+- ESLint 9 flat config (react, react-hooks, jsx-a11y; 0 avisos) + Prettier (commit aparte); `.gitattributes` fija LF.
+- Cobertura con piso: Python 54 % (línea base medida), lógica pura del frontend 95 % (hoy 100 %).
+- Cadena de suministro: todas las Actions por SHA, permisos mínimos por job, CodeQL, gitleaks, OpenSSF Scorecard; Dependabot con grupos y 14 días de espera.
+- Proceso: títulos de PR con Conventional Commits, release-please (apagado hasta habilitarlo), CODEOWNERS.
+
+Desviaciones respecto de lo planeado, con su razón:
+
+| Planeado | Hecho | Por qué |
+|---|---|---|
+| Python 3.13 | Python 3.12 | es la versión de la imagen de Docker fijada por digest; subirla es un PR aparte de Dependabot |
+| `pnpm` workspaces | sigue npm | `pnpm` solo aporta cuando haya monorepo (`apps/web` + `packages/contracts`, Fase 3) |
+| typescript-eslint | ESLint para JS | el código aún es JS; typescript-eslint llega con la migración a TS (Fase 3) |
+| ESLint 10 | ESLint 9 | `eslint-plugin-jsx-a11y` todavía no soporta ESLint 10 |
+| Renovate | Dependabot con grupos | Renovate exige instalar una GitHub App; Dependabot ya agrupa y soporta `uv` y cooldown |
+| `ruff format` en el hook | lint sin `--fix` en el hook; formato en CI | reescribir el archivo tras cada edición rompe el siguiente `old_string` del agente |
+| protección de `main` | pendiente (acción tuya) | la cambia la configuración del repositorio; ver abajo |
+
+Pendiente, requiere acción en la configuración de GitHub:
+
+- **Protección de `main`**: un ruleset que bloquee force-push y borrado. No exigir PR ni checks en `main` todavía: el cron hace push directo y quedaría bloqueado (la Fase 2 lo cambia a PR cuando el QA de datos detecte anomalías).
+- **release-please**: activar "Allow GitHub Actions to create and approve pull requests" y crear la variable `RELEASES_HABILITADO=true`.
+
+Hallazgo para la Fase 2: el feed del Departamento de Estado renombró países ("Côte d'Ivoire", "Denmark", "Republic of Congo", "São Tomé and Príncipe", "Naoero") y separó a China, así que dejaron de pintarse aunque estaban mapeados. Las URLs de cada aviso ya traen el ISO3 (`destination.civ.html`): derivarlo de ahí hace al pipeline inmune a los renombres.
+
+**Criterio de salida:** `mise run check` verde en CI y sus comandos verdes en local (Windows); el cron corre a diario.
 
 ### Fase 2 · Base de datos y pipeline (prioritaria)
 
-1. **Honestidad inmediata** (después de commitear los cambios pendientes en `data/costos.yml` y `data/entradas.yml`):
+1. **Honestidad inmediata:**
    - `verificado: null` en las 162 filas de costos sin fuente, para que el vigilante las marque.
    - `fuente_nivel`/`verificado_nivel` obligatorios con `nivel_manual` (34 ciudades).
-   - Volver a descargar alertas (pinta Israel y Malí, que ya están mapeados). Diseñar la cobertura de Gaza/Cisjordania, Kosovo y China continental.
+   - Derivar el ISO3 de la URL de cada aviso (`destination.<iso3>.html`) en vez del nombre: inmune a renombres del feed. Diseñar la cobertura de Gaza (`xgz`), Cisjordania (`xwb`) y Kosovo (`xks`), que usan códigos propios.
    - Poblar `fecha` de cada alerta (hoy vacía en el 100 %).
    - Fallar el build si un país de nivel ≥ 3 queda sin pintar.
 2. **Modelo de observación** ([ADR 0010](adr/0010-modelo-de-observacion-y-procedencia.md)) con histórico en `data/observaciones/` y DuckDB para el QA.
@@ -91,12 +113,12 @@ las cifras del diagnóstico; la puerta de calidad existente sigue verde.
 | Filas curadas con fuente | costos 15 %, entradas 100 % | 100 % |
 | Costos anclados a fuente oficial o verificación real | 15 % | ≥ 80 % |
 | `nivel_manual` con fuente | 0 % | 100 % |
-| Antigüedad de alertas | 55 días | < 36 h |
+| Antigüedad de alertas | 0 días (el cron corre desde el 2026-11-28) | < 36 h |
 | Gobiernos en alertas | 1 | ≥ 2 |
-| Países de nivel ≥ 3 sin pintar | 4 | 0 |
+| Países de nivel ≥ 3 sin pintar | 2 (Gaza, Cisjordania) | 0 |
 | Entradas con fuente oficial | 66 % | ≥ 90 %, con la Cancillería como primaria |
-| Cron estable | nunca corrió | 14 días seguidos |
-| Cobertura de tests Python | sin medir | ≥ 90 % |
+| Cron estable | 1 corrida (2026-11-28) | 14 días seguidos |
+| Cobertura de tests Python | 54 % | ≥ 90 % |
 
 Medición: `python .claude/skills/auditar-datos/auditar.py`.
 

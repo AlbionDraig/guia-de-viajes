@@ -160,7 +160,8 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
       vbRef.current = [
         vb[0] - (e.clientX - x) * (vb[2] / r.width),
         vb[1] - (e.clientY - y) * (vb[3] / r.height),
-        vb[2], vb[3],
+        vb[2],
+        vb[3],
       ];
       envolverLongitud(vbRef.current);
       clamparVertical(vbRef.current);
@@ -226,47 +227,78 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
     <section className="mapa-seccion">
       <h2>Mapa</h2>
       <p className="sub">
-        Los países están coloreados por su nivel nacional; los puntos, por el nivel de su propio
-        estado o región. Por eso Mérida aparece verde y Mazatlán rojo oscuro aunque los dos estén
-        en México. El anillo blanco es Bogotá.
+        Los países están coloreados por su nivel nacional; los puntos, por el nivel de su propio estado o
+        región. Por eso Mérida aparece verde y Mazatlán rojo oscuro aunque los dos estén en México. El anillo
+        blanco es Bogotá.
       </p>
       <div className="mapshell" ref={shellRef}>
         <div className="zones">
           {ZONAS.map(z => (
-            <button key={z.id} type="button" onClick={() => irA(z.id)}>{z.label}</button>
+            <button key={z.id} type="button" onClick={() => irA(z.id)}>
+              {z.label}
+            </button>
           ))}
         </div>
         <div className="maptools">
-          <button type="button" title="Acercar"
-            onClick={() => zoom(0.75, vbRef.current[0] + vbRef.current[2] / 2, vbRef.current[1] + vbRef.current[3] / 2)}>
+          <button
+            type="button"
+            title="Acercar"
+            onClick={() =>
+              zoom(0.75, vbRef.current[0] + vbRef.current[2] / 2, vbRef.current[1] + vbRef.current[3] / 2)
+            }
+          >
             +
           </button>
-          <button type="button" title="Alejar"
-            onClick={() => zoom(1.33, vbRef.current[0] + vbRef.current[2] / 2, vbRef.current[1] + vbRef.current[3] / 2)}>
+          <button
+            type="button"
+            title="Alejar"
+            onClick={() =>
+              zoom(1.33, vbRef.current[0] + vbRef.current[2] / 2, vbRef.current[1] + vbRef.current[3] / 2)
+            }
+          >
             −
           </button>
-          <button type="button" title="Ver todo" onClick={() => irA("world")}>⤢</button>
+          <button type="button" title="Ver todo" onClick={() => irA("world")}>
+            ⤢
+          </button>
         </div>
         <svg ref={svgRef} id="map" viewBox={VIEWS.world.join(" ")} preserveAspectRatio="xMidYMid meet">
           {COPIAS_MUNDO.map(dx => (
             <g key={"tierra" + dx} transform={`translate(${dx},0)`}>
               {Object.entries(PATHS).map(([iso, d]) => (
-                <path key={iso} d={d} className="land"
-                  style={nivelesPais[iso] ? { fill: NCOL[nivelesPais[iso]] } : undefined} />
+                <path
+                  key={iso}
+                  d={d}
+                  className="land"
+                  style={nivelesPais[iso] ? { fill: NCOL[nivelesPais[iso]] } : undefined}
+                />
               ))}
             </g>
           ))}
           <g ref={gmRef}>
             {COPIAS_MUNDO.map(dx => (
               <g key={"marcas" + dx} transform={`translate(${dx},0)`}>
-                <circle cx={-74.1} cy={-4.7} data-base={2.9} fill="none" stroke="#FFFFFF"
-                  strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+                <circle
+                  cx={-74.1}
+                  cy={-4.7}
+                  data-base={2.9}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.2"
+                  vectorEffect="non-scaling-stroke"
+                />
                 {shown.map(d => (
-                  <g key={d.ciudad} className={"mk" + (seleccion.includes(d.ciudad) ? " sel" : "")}
+                  <g
+                    key={d.ciudad}
+                    className={"mk" + (seleccion.includes(d.ciudad) ? " sel" : "")}
                     onPointerEnter={e => mostrarTip(e, d)}
                     onPointerMove={e => mostrarTip(e, d)}
                     onPointerLeave={() => setTooltip(null)}
-                    onClick={e => { e.stopPropagation(); onToggle(d.ciudad); }}>
+                    onClick={e => {
+                      e.stopPropagation();
+                      onToggle(d.ciudad);
+                    }}
+                  >
                     <circle cx={d.lon} cy={-d.lat} data-base={1.7} fill={NCOL[d.nivel]} />
                   </g>
                 ))}
@@ -277,28 +309,57 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
         {tooltip && (
           <div id="tip" style={{ display: "block", left: tooltip.x + "px", top: tooltip.y + "px" }}>
             <b>{tooltip.d.ciudad}</b>
-            <div className="tip-sub">{tooltip.d.zona} · {tooltip.d.pais}</div>
+            <div className="tip-sub">
+              {tooltip.d.zona} · {tooltip.d.pais}
+            </div>
             <div className="tip-tags">
               <TagNivel d={tooltip.d} />
               <TagVisa d={tooltip.d} />
             </div>
-            <div className="tip-row"><span>Vuelo (ida y vuelta)</span><b>{motor.usd(motor.flyTot(tooltip.d))}</b></div>
-            <div className="tip-row"><span>Gasto diario</span><b>{motor.usd(motor.dayTot(tooltip.d))}</b></div>
-            <div className="tip-row"><span>7 días</span><b>{motor.usd(motor.t7(tooltip.d))}</b></div>
-            <div className="tip-row"><span>30 días</span><b>{motor.usd(motor.t30(tooltip.d))}</b></div>
-            <div className="tip-row tip-highlight"><span>Alcanza para</span><b>{motor.nday(tooltip.d)} días</b></div>
+            <div className="tip-row">
+              <span>Vuelo (ida y vuelta)</span>
+              <b>{motor.usd(motor.flyTot(tooltip.d))}</b>
+            </div>
+            <div className="tip-row">
+              <span>Gasto diario</span>
+              <b>{motor.usd(motor.dayTot(tooltip.d))}</b>
+            </div>
+            <div className="tip-row">
+              <span>7 días</span>
+              <b>{motor.usd(motor.t7(tooltip.d))}</b>
+            </div>
+            <div className="tip-row">
+              <span>30 días</span>
+              <b>{motor.usd(motor.t30(tooltip.d))}</b>
+            </div>
+            <div className="tip-row tip-highlight">
+              <span>Alcanza para</span>
+              <b>{motor.nday(tooltip.d)} días</b>
+            </div>
             {tooltip.d.nota && <div className="warn">{tooltip.d.nota}</div>}
           </div>
         )}
       </div>
       <div className="maplegend">
-        <span><i className="dot" style={{ background: "var(--n1)" }} /> Nivel 1 · precauciones normales</span>
-        <span><i className="dot" style={{ background: "var(--n2)" }} /> Nivel 2 · precaución aumentada</span>
-        <span><i className="dot" style={{ background: "var(--n3)" }} /> Nivel 3 · reconsiderar</span>
-        <span><i className="dot" style={{ background: "var(--n4)" }} /> Nivel 4 · no viajar</span>
-        <span><i className="dot" style={{ background: "#233A5C" }} /> Sin nivel nacional único</span>
+        <span>
+          <i className="dot" style={{ background: "var(--n1)" }} /> Nivel 1 · precauciones normales
+        </span>
+        <span>
+          <i className="dot" style={{ background: "var(--n2)" }} /> Nivel 2 · precaución aumentada
+        </span>
+        <span>
+          <i className="dot" style={{ background: "var(--n3)" }} /> Nivel 3 · reconsiderar
+        </span>
+        <span>
+          <i className="dot" style={{ background: "var(--n4)" }} /> Nivel 4 · no viajar
+        </span>
+        <span>
+          <i className="dot" style={{ background: "#233A5C" }} /> Sin nivel nacional único
+        </span>
       </div>
-      <p className="hint">Arrastra para mover · Ctrl + rueda (o pellizco) para acercar · toca un punto para compararlo</p>
+      <p className="hint">
+        Arrastra para mover · Ctrl + rueda (o pellizco) para acercar · toca un punto para compararlo
+      </p>
     </section>
   );
 }

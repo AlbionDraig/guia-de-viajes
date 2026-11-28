@@ -3,8 +3,10 @@ Validación de esquema para los YAML curados a mano en data/.
 Falla rápido y con mensaje claro si algo quedó mal escrito, en vez de dejar
 que el error aparezca silenciosamente en datos.json o en el sitio.
 """
+
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import yaml
 from pydantic import BaseModel, Field
@@ -47,7 +49,7 @@ class EntradaPais(BaseModel):
     verificado: date | None = None
 
 
-def cargar_ciudades(raiz: Path) -> list[dict]:
+def cargar_ciudades(raiz: Path) -> list[dict[str, Any]]:
     crudo = yaml.safe_load((raiz / "data" / "ciudades.yml").read_text(encoding="utf-8"))
     ciudades = [Ciudad(**c) for c in crudo]
     ids = [c.id for c in ciudades]
@@ -57,14 +59,14 @@ def cargar_ciudades(raiz: Path) -> list[dict]:
     return [c.model_dump(exclude_none=True) for c in ciudades]
 
 
-def _cargar_dict(raiz: Path, archivo: str, modelo: type[BaseModel]) -> dict[str, dict]:
+def _cargar_dict(raiz: Path, archivo: str, modelo: type[BaseModel]) -> dict[str, dict[str, Any]]:
     crudo = yaml.safe_load((raiz / "data" / archivo).read_text(encoding="utf-8")) or {}
     return {clave: modelo(**v).model_dump() for clave, v in crudo.items()}
 
 
-def cargar_costos(raiz: Path) -> dict[str, dict]:
+def cargar_costos(raiz: Path) -> dict[str, dict[str, Any]]:
     return _cargar_dict(raiz, "costos.yml", CostoCiudad)
 
 
-def cargar_entradas(raiz: Path) -> dict[str, dict]:
+def cargar_entradas(raiz: Path) -> dict[str, dict[str, Any]]:
     return _cargar_dict(raiz, "entradas.yml", EntradaPais)

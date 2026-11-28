@@ -10,6 +10,7 @@ de cómo se hizo la migración).
 
 Uso: python scripts/migrar_catalogo.py
 """
+
 import json
 import re
 import unicodedata
@@ -109,9 +110,18 @@ PAIS_INGLES_ISO3 = {
 # País -> nivel automático verificado en la misma descarga (2026-08-09), para
 # detectar divergencias contra el nivel hardcodeado en RAW.
 NIVEL_FEED_VERIFICADO = {
-    "Ecuador": 2, "Thailand": 1, "Turkey": 2, "United Arab Emirates": 3,
-    "Tanzania": 3, "Honduras": 3, "Guatemala": 3, "Indonesia": 2,
-    "Philippines": 2, "India": 2, "Egypt": 2, "Peru": 2,
+    "Ecuador": 2,
+    "Thailand": 1,
+    "Turkey": 2,
+    "United Arab Emirates": 3,
+    "Tanzania": 3,
+    "Honduras": 3,
+    "Guatemala": 3,
+    "Indonesia": 2,
+    "Philippines": 2,
+    "India": 2,
+    "Egypt": 2,
+    "Peru": 2,
 }
 
 # id -> nivel manual, solo para las divergencias reales encontradas al
@@ -168,8 +178,13 @@ def main():
             avisos.append(f"{cid}: país '{pais}' sin mapeo ISO3, revisar a mano")
 
         entrada = {
-            "id": cid, "ciudad": ciudad, "zona": zona, "pais": pais,
-            "region": region, "lat": lat, "lon": lon,
+            "id": cid,
+            "ciudad": ciudad,
+            "zona": zona,
+            "pais": pais,
+            "region": region,
+            "lat": lat,
+            "lon": lon,
         }
         if iso3:
             entrada["iso3"] = iso3
@@ -196,8 +211,11 @@ def main():
 
         ciudades_nuevas.append(entrada)
         costos_nuevos[cid] = {
-            "vuelo": vuelo, "aloj_eco": le, "pers_eco": pe,
-            "aloj_med": lm, "pers_med": pm,
+            "vuelo": vuelo,
+            "aloj_eco": le,
+            "pers_eco": pe,
+            "aloj_med": lm,
+            "pers_med": pm,
         }
 
     # --- entradas.yml: mapeo directo del diccionario P (visados) ---
@@ -206,8 +224,7 @@ def main():
         entradas_nuevas[pais] = {"tipo": tipo, "texto": texto, "estadia": estadia, "tarifa": tarifa}
 
     print(
-        f"Ciudades nuevas a agregar: {len(ciudades_nuevas)} "
-        f"(ya curadas, sin tocar: {len(claves_existentes)})"
+        f"Ciudades nuevas a agregar: {len(ciudades_nuevas)} (ya curadas, sin tocar: {len(claves_existentes)})"
     )
     print(f"Países en entradas.yml: {len(entradas_nuevas)}")
     if avisos:
@@ -217,14 +234,18 @@ def main():
 
     (RAIZ / "data" / "_migracion").mkdir(exist_ok=True)
     (RAIZ / "data" / "_migracion" / "ciudades_nuevas.yml").write_text(
-        yaml.dump(ciudades_nuevas, allow_unicode=True, sort_keys=False, width=100), encoding="utf-8")
+        yaml.dump(ciudades_nuevas, allow_unicode=True, sort_keys=False, width=100), encoding="utf-8"
+    )
     (RAIZ / "data" / "_migracion" / "costos_nuevos.yml").write_text(
-        yaml.dump(costos_nuevos, allow_unicode=True, sort_keys=True, width=100), encoding="utf-8")
+        yaml.dump(costos_nuevos, allow_unicode=True, sort_keys=True, width=100), encoding="utf-8"
+    )
     (RAIZ / "data" / "_migracion" / "entradas_nuevas.yml").write_text(
-        yaml.dump(entradas_nuevas, allow_unicode=True, sort_keys=True, width=100), encoding="utf-8")
+        yaml.dump(entradas_nuevas, allow_unicode=True, sort_keys=True, width=100), encoding="utf-8"
+    )
     solo_iso = {ing: iso for ing, iso in PAIS_INGLES_ISO3.values() if ing}
     (RAIZ / "data" / "_migracion" / "paises_iso_nuevos.yml").write_text(
-        yaml.dump(solo_iso, allow_unicode=True, sort_keys=True), encoding="utf-8")
+        yaml.dump(solo_iso, allow_unicode=True, sort_keys=True), encoding="utf-8"
+    )
     print("\nEscrito en data/_migracion/ para revisión. No se tocó ningún archivo final todavía.")
 
 

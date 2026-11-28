@@ -1,21 +1,45 @@
 version: 2
+
+# Política común: esperar 14 días antes de proponer una versión nueva (las
+# actualizaciones de seguridad no esperan) y agrupar para no recibir un PR
+# por paquete. Las versiones mayores llegan en PRs aparte: suelen romper algo.
 updates:
-  - package-ecosystem: "pip"
-    directory: "/scripts"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "github-actions"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+    cooldown:
+      default-days: 14
+    groups:
+      python-menores:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/web"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 14
+    groups:
+      web-menores:
+        update-types: ["minor", "patch"]
+      react:
+        # react y react-dom deben ir siempre en la misma versión.
+        patterns: ["react", "react-dom"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 14
