@@ -91,6 +91,13 @@ def test_deja_editar_archivos_fuente(ruta):
         # Una comilla que el escáner ve abierta no puede colar una escritura detrás de un `git`.
         "cat <<'EOF' | wc -l\ngit isn't\nEOF\necho x > data/generado/a.json",
         'git commit -m "wip"\ngit log --format=\'%h" && echo x > data/generado/a.json',
+        # `|` y `&` sueltos separan comandos: lo que va detrás de un `git` no queda exento.
+        "git status | tee web/public/datos.json",
+        "git status & echo x > data/generado/a.json",
+        # Redirecciones con `&` y `|` que no son separadores.
+        "python scripts/build.py &> data/generado/a.json",
+        "echo x >| data/generado/a.json",
+        "echo x 2>&1 > data/generado/a.json",
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
@@ -129,10 +136,21 @@ def test_bloquea_powershell_que_escribe_generados(cmd):
         "grep -r trm data/generado/",
         "cat web/public/datos.json | jq .",
         'git commit -m "regenera web/public/datos.json; rm viejo"',
+        "python scripts/build.py > salida.txt 2>&1",
+        "git log -- data/generado/ | head -5",
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 0, cmd
+
+
+def test_segmentos_corta_en_separadores_y_no_en_redirecciones():
+    spec = importlib.util.spec_from_file_location("proteger_generados", PROTEGER)
+    assert spec is not None and spec.loader is not None
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    textos = [s.texto.strip() for s in hook.segmentos("a 2>&1 | b &> f & c >| g && d || e; 'x | y'")]
+    assert textos == ["a 2>&1", "b &> f", "c >| g", "d", "e", "'x | y'"]
 
 
 @pytest.mark.parametrize("entrada", ["", "no es json", "{}"])

@@ -36,7 +36,7 @@ RUTA_GENERADA = re.compile(_RUTA, re.IGNORECASE)
 # Redirección cuyo destino es una ruta generada (`> data/generado/x.json`). Una
 # redirección a otro lado (`2>/dev/null`) no cuenta aunque el comando lea una.
 # (?<![-=]): una flecha en texto ("build.py -> web/public/datos.json") no es redirección.
-REDIRECCION = re.compile(r"(?<![-=])>{1,2}\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
+REDIRECCION = re.compile(r"(?<![-=])>{1,2}\|?\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
 ESCRITURA = re.compile(
     # (?<![-\w]): `rm` como comando, no como flag (`docker compose run --rm`).
     r"\bsed\b[^|;&]*\s-i|\btee\b|(?<![-\w])(cp|mv|rm|truncate|touch|dd)\b|"
@@ -53,6 +53,14 @@ def revisar_rutas(evento: dict[str, Any]) -> None:
         for prefijo, quien in GENERADOS.items():
             if r.lower() == prefijo.rstrip("/") or r.lower().startswith(prefijo):
                 fallar(f"Bloqueado: `{r}` es un archivo generado ({quien}). No se edita a mano. {MENSAJE}")
+
+
+def _es_separador(comando: str, i: int) -> bool:
+    """`|` o `&` suelto (fuera de comillas) que separa comandos. No lo es si forma parte
+    de una redirección: `2>&1`, `>&2`, `<&3`, `&>archivo` o `>|archivo`."""
+    if i > 0 and comando[i - 1] in "<>":
+        return False
+    return not (comando[i] == "&" and comando[i + 1 : i + 2] == ">")
 
 
 class Segmento(NamedTuple):
@@ -112,6 +120,8 @@ def segmentos(comando: str, powershell: bool = False) -> list[Segmento]:
             i += 1
         elif c in ";\n":
             cortar()
+        elif c in "|&" and _es_separador(comando, i):
+            cortar()  # tubería o segundo plano: `git status | tee x`, `git status & echo x > y`
         else:
             actual.append(c)
         i += 1
@@ -120,7 +130,8 @@ def segmentos(comando: str, powershell: bool = False) -> list[Segmento]:
 
 
 def revisar_comando(comando: str, powershell: bool = False) -> None:
-    # Cada segmento de una cadena (`a && b; c | d`) se evalúa por separado.
+    # Cada segmento de una cadena (`a && b || c; d | e & f`, o varias líneas) se evalúa
+    # por separado; `segmentos()` no corta en las redirecciones `2>&1`, `&>` ni `>|`.
     for segmento, limpio in segmentos(comando, powershell):
         # La exención de git solo vale si el segmento es de verdad un comando git:
         # uno multilínea o con una comilla sin cerrar puede arrastrar comandos que
