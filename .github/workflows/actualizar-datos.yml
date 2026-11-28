@@ -146,10 +146,33 @@ jobs:
           steps.vigilar_cambios.outcome == 'failure' ||
           steps.vigilar_vencidos.outcome == 'failure'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        # Por env, no interpolando ${{ }} dentro del script.
+        env:
+          ESTADO_JOB: ${{ job.status }}
+          VIGILAR_CAMBIOS: ${{ steps.vigilar_cambios.outcome }}
+          VIGILAR_VENCIDOS: ${{ steps.vigilar_vencidos.outcome }}
         with:
           script: |
-            const cuerpo = `La corrida del ${new Date().toISOString().slice(0,10)} falló. ` +
-              `Revisa el log: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const fecha = new Date().toISOString().slice(0,10);
+            const log = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            // Un vigilar_* fallido no tumba el job (continue-on-error): la
+            // corrida queda en verde y el sitio se publica, así que el issue
+            // tiene que decir qué paso falló o nadie lo encuentra en el log.
+            const vigilar = [
+              ['Detectar cambios de nivel', process.env.VIGILAR_CAMBIOS],
+              ['Detectar datos manuales vencidos', process.env.VIGILAR_VENCIDOS],
+            ].filter(([, outcome]) => outcome === 'failure').map(([nombre]) => `"${nombre}"`);
+            const partes = [];
+            if (process.env.ESTADO_JOB === 'failure') {
+              partes.push(`La corrida del ${fecha} falló.`);
+            }
+            if (vigilar.length) {
+              const sujeto = vigilar.length > 1 ? `Los pasos ${vigilar.join(' y ')} fallaron` : `El paso ${vigilar[0]} falló`;
+              partes.push(process.env.ESTADO_JOB === 'failure'
+                ? `${sujeto}.`
+                : `${sujeto} el ${fecha} (la corrida sigue en verde y el sitio se publica igual).`);
+            }
+            const cuerpo = `${partes.join(' ')} Revisa el log: ${log}`;
             const { data: abiertos } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
