@@ -9,6 +9,7 @@ Salida: data/generado/alertas.json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import yaml
 from salida import ahora, guardar_json
@@ -27,14 +28,14 @@ SESION = sesion_con_reintentos()
 PATRON = re.compile(r"^(.*?)\s*[-–]\s*Level\s*(\d)", re.I)
 
 
-def nivel_desde_titulo(titulo: str):
+def nivel_desde_titulo(titulo: str) -> tuple[str | None, int | None]:
     m = PATRON.match(titulo.strip())
     if not m:
         return None, None
     return m.group(1).strip(), int(m.group(2))
 
 
-def desde_api():
+def desde_api() -> list[dict[str, Any]]:
     r = SESION.get(API, headers=UA, timeout=30)
     r.raise_for_status()
     datos = r.json()
@@ -54,7 +55,7 @@ def desde_api():
     return salida
 
 
-def desde_rss():
+def desde_rss() -> list[dict[str, Any]]:
     import xml.etree.ElementTree as ET
     r = SESION.get(RSS, headers=UA, timeout=30)
     r.raise_for_status()
@@ -74,7 +75,7 @@ def desde_rss():
     return salida
 
 
-def main():
+def main() -> None:
     try:
         filas = desde_api()
         fuente = "cadataapi"

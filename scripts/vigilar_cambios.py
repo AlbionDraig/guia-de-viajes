@@ -9,21 +9,23 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[1]
 ACTUAL = RAIZ / "data" / "generado" / "alertas.json"
 RUTA = "data/generado/alertas.json"
 
 
-def version_anterior():
+def version_anterior() -> dict[str, Any] | None:
     try:
         crudo = subprocess.check_output(["git", "show", f"HEAD:{RUTA}"], cwd=RAIZ, text=True)
-        return json.loads(crudo)
+        doc: dict[str, Any] = json.loads(crudo)
+        return doc
     except Exception:                            # noqa: BLE001
         return None
 
 
-def main():
+def main() -> None:
     if not ACTUAL.exists():
         sys.exit(0)
     nuevo = json.loads(ACTUAL.read_text(encoding="utf-8"))

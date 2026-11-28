@@ -12,6 +12,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[2]
 # Ruta estilo MSYS/Git Bash ("/c/Users/...") que Python en Windows no reconoce como absoluta.
@@ -33,7 +34,7 @@ def _normalizar(cruda: str) -> Path:
     return Path(cruda)
 
 
-def leer_evento() -> dict:
+def leer_evento() -> dict[str, Any]:
     # El JSON llega en UTF-8; se leen bytes para no depender de la codificación del sistema.
     try:
         evento = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="replace"))
@@ -42,7 +43,7 @@ def leer_evento() -> dict:
     return evento if isinstance(evento, dict) else {}
 
 
-def rutas_tocadas(evento: dict) -> list[Path]:
+def rutas_tocadas(evento: dict[str, Any]) -> list[Path]:
     """Rutas de archivo que el tool va a tocar (o tocó), relativas a la raíz del repo."""
     entrada = evento.get("tool_input") or {}
     crudas = [entrada.get("file_path"), entrada.get("notebook_path")]

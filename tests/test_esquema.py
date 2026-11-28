@@ -23,7 +23,7 @@ def test_ciudad_valida():
 
 def test_ciudad_sin_lat_falla():
     with pytest.raises(ValidationError):
-        Ciudad(ciudad="X", zona="Z", pais="P", region="R", lon=2.0)
+        Ciudad(ciudad="X", zona="Z", pais="P", region="R", lon=2.0)  # type: ignore[call-arg]  # inválido a propósito
 
 
 def test_ciudad_lat_fuera_de_rango_falla():
@@ -52,7 +52,7 @@ def test_costo_sin_fuente_ni_verificado_sigue_siendo_valido():
 
 def test_costo_con_fuente_y_verificado():
     c = CostoCiudad(vuelo=1, aloj_eco=1, pers_eco=1, aloj_med=1, pers_med=1,
-                     fuente="Numbeo", verificado="2026-10-03")
+                     fuente="Numbeo", verificado="2026-10-03")  # type: ignore[arg-type]  # pydantic convierte el texto a date
     assert c.fuente == "Numbeo"
     assert str(c.verificado) == "2026-10-03"
 

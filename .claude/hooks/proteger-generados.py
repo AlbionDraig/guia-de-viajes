@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comun import como_posix, fallar, leer_evento, rutas_tocadas  # noqa: E402
@@ -42,7 +43,7 @@ ESCRITURA = re.compile(
 SOLO_GIT = re.compile(r"^\s*git\s", re.IGNORECASE)
 
 
-def revisar_rutas(evento: dict) -> None:
+def revisar_rutas(evento: dict[str, Any]) -> None:
     for ruta in rutas_tocadas(evento):
         r = como_posix(ruta)
         for prefijo, quien in GENERADOS.items():

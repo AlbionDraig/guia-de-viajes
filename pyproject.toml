@@ -1,9 +1,64 @@
+[project]
+name = "viajes-desde-bogota-pipeline"
+version = "0.1.0"
+description = "Pipeline de datos de Viajes desde Bogotá: descarga, valida y une los datos del sitio."
+requires-python = ">=3.12,<3.13"
+# Rangos compatibles; las versiones exactas viven en uv.lock.
+dependencies = [
+    "requests>=2.34.2,<3",
+    "PyYAML>=6.0.4,<7",
+    "pydantic>=2.14.4,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.5",
+    "mypy==2.4.1",
+    "pip-audit==2.10.1",
+    "types-PyYAML==6.0.12.20261113",
+    "types-requests==2.33.0.20261030",
+]
+
+[tool.uv]
+# El pipeline son scripts, no un paquete instalable (eso llega en la Fase 2).
+package = false
+
 [tool.ruff]
 line-length = 110
 target-version = "py312"
+extend-exclude = ["web"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--cov=scripts --cov-report=term-missing:skip-covered"
+
+[tool.coverage.run]
+# Migraciones de un solo uso ya ejecutadas: referencia histórica, no se prueban.
+omit = ["scripts/migrar_*.py", "scripts/completar_paises_iso.py"]
+
+[tool.coverage.report]
+# Línea base medida al activar la cobertura; la meta de la Fase 2 es 90 %.
+fail_under = 54
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "scripts"
+files = ["scripts", "tests", ".claude"]
+explicit_package_bases = true
+strict = true
+pretty = true
+# Migraciones de un solo uso ya ejecutadas: no se mantienen.
+exclude = ['scripts/migrar_.*\.py$', 'scripts/completar_paises_iso\.py$']
+
+[[tool.mypy.overrides]]
+# Tipado gradual: el código de producción es estricto; en los tests no se exige
+# anotar cada función de prueba, pero sí se revisa lo que se anota.
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false

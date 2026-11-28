@@ -9,6 +9,7 @@ Regla de precedencia:
 """
 import json
 from pathlib import Path
+from typing import Any
 
 from esquema import cargar_ciudades, cargar_costos, cargar_entradas
 from pydantic import BaseModel, ValidationError
@@ -49,13 +50,15 @@ class _VuelosDoc(BaseModel):
     precios: dict[str, float] = {}
 
 
-def cargar(nombre, defecto=None, modelo=None):
+def cargar(
+    nombre: str, defecto: dict[str, Any] | None = None, modelo: type[BaseModel] | None = None
+) -> dict[str, Any]:
     defecto = {} if defecto is None else defecto
     p = GEN / nombre
     if not p.exists():
         print(f"[aviso] falta {nombre}, se usa el respaldo curado")
         return defecto
-    crudo = json.loads(p.read_text(encoding="utf-8"))
+    crudo: dict[str, Any] = json.loads(p.read_text(encoding="utf-8"))
     if modelo is not None:
         try:
             modelo(**crudo)
@@ -65,7 +68,13 @@ def cargar(nombre, defecto=None, modelo=None):
     return crudo
 
 
-def resolver_ciudad(c, por_iso, precios, costos, entradas):
+def resolver_ciudad(
+    c: dict[str, Any],
+    por_iso: dict[str, int],
+    precios: dict[str, float],
+    costos: dict[str, dict[str, Any]],
+    entradas: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
     """Aplica la precedencia de datos a una ciudad y arma su entrada de salida.
 
     Precedencia del nivel: nivel_manual > dato automático (por iso3) > nivel_respaldo.
@@ -99,7 +108,7 @@ def resolver_ciudad(c, por_iso, precios, costos, entradas):
     }
 
 
-def main():
+def main() -> None:
     ciudades = cargar_ciudades(RAIZ)
     costos = cargar_costos(RAIZ)
     entradas = cargar_entradas(RAIZ)

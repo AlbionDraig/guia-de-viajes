@@ -31,7 +31,7 @@ BASE = "https://test.api.amadeus.com"   # produccion: https://api.amadeus.com
 SESION = sesion_con_reintentos()
 
 
-def token():
+def token() -> str | None:
     cid, secret = os.getenv("AMADEUS_CLIENT_ID"), os.getenv("AMADEUS_CLIENT_SECRET")
     if not (cid and secret):
         print("[aviso] sin credenciales de Amadeus; se omite la actualización de vuelos", file=sys.stderr)
@@ -43,27 +43,29 @@ def token():
             timeout=30,
         )
         r.raise_for_status()
-        return r.json()["access_token"]
+        tk: str = r.json()["access_token"]
+        return tk
     except Exception as e:                        # noqa: BLE001
         print(f"[aviso] token de Amadeus no disponible ({e}); se omite la actualización de vuelos",
               file=sys.stderr)
         return None
 
 
-def buscar(tk, iata, salida, regreso):
+def buscar(tk: str, iata: str, salida: str, regreso: str) -> float | None:
+    params: dict[str, str | int] = {
+        "originLocationCode": "BOG",
+        "destinationLocationCode": iata,
+        "departureDate": salida,
+        "returnDate": regreso,
+        "adults": 1,
+        "currencyCode": "USD",
+        "max": 5,
+        "nonStop": "false",
+    }
     r = SESION.get(
         f"{BASE}/v2/shopping/flight-offers",
         headers={"Authorization": f"Bearer {tk}"},
-        params={
-            "originLocationCode": "BOG",
-            "destinationLocationCode": iata,
-            "departureDate": salida,
-            "returnDate": regreso,
-            "adults": 1,
-            "currencyCode": "USD",
-            "max": 5,
-            "nonStop": "false",
-        },
+        params=params,
         timeout=40,
     )
     if r.status_code != 200:
@@ -74,7 +76,7 @@ def buscar(tk, iata, salida, regreso):
     return min(float(o["price"]["grandTotal"]) for o in ofertas)
 
 
-def main():
+def main() -> None:
     tk = token()
     if not tk:
         return
@@ -83,7 +85,8 @@ def main():
     salida = (datetime.now(UTC) + timedelta(days=60)).strftime("%Y-%m-%d")
     regreso = (datetime.now(UTC) + timedelta(days=74)).strftime("%Y-%m-%d")
 
-    precios, fallidos = {}, []
+    precios: dict[str, int] = {}
+    fallidos: list[str] = []
     for c in ciudades:
         iata = c.get("iata")
         if not iata:

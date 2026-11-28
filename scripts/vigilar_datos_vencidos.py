@@ -29,7 +29,7 @@ def filas_vencidas(ruta: Path, hoy: date) -> list[tuple[str, date | None]]:
     return sorted(vencidas, key=lambda x: (x[1] is not None, x[1] or hoy))
 
 
-def main():
+def main() -> None:
     hoy = date.today()
     reportes = {
         "data/costos.yml": filas_vencidas(RAIZ / "data" / "costos.yml", hoy),

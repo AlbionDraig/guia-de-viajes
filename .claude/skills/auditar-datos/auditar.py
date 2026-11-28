@@ -19,6 +19,7 @@ import sys
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -70,12 +71,12 @@ def leer(ruta: str, ref: str | None) -> str | None:
     return p.read_text(encoding="utf-8") if p.exists() else None
 
 
-def yml(ruta: str, ref: str | None):
+def yml(ruta: str, ref: str | None) -> Any:
     texto = leer(ruta, ref)
     return yaml.safe_load(texto) if texto else None
 
 
-def js(ruta: str, ref: str | None):
+def js(ruta: str, ref: str | None) -> Any:
     texto = leer(ruta, ref)
     return json.loads(texto) if texto else None
 
@@ -94,10 +95,10 @@ def edad_dias(iso: str | None, hoy: date) -> str:
     return f"{(hoy - d).days} días ({d.isoformat()})"
 
 
-def clasificar_fuentes(filas: dict, hoy: date) -> dict:
+def clasificar_fuentes(filas: dict[str, Any], hoy: date) -> dict[str, int]:
     total = len(filas)
     sin_fuente = genericas = oficiales = estampadas = 0
-    fechas = Counter()
+    fechas: Counter[str] = Counter()
     vencidas = 0
     for fila in filas.values():
         fuente = (fila.get("fuente") or "").strip()

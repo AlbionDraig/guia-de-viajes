@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import ModuleType
+from typing import Any
 
 import pytest
 
@@ -16,7 +18,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 HOOKS = RAIZ / ".claude" / "hooks"
 
 
-def correr(hook: Path, evento: dict | str) -> subprocess.CompletedProcess:
+def correr(hook: Path, evento: dict[str, Any] | str) -> subprocess.CompletedProcess[str]:
     entrada = evento if isinstance(evento, str) else json.dumps(evento)
     # Sin `encoding`: el hook usa la codificación por defecto del sistema, igual que al
     # correr dentro de Claude Code; los mensajes que se comparan son ASCII.
@@ -24,12 +26,12 @@ def correr(hook: Path, evento: dict | str) -> subprocess.CompletedProcess:
                           text=True, errors="replace")
 
 
-def editar(ruta: str, tool: str = "Edit") -> dict:
+def editar(ruta: str, tool: str = "Edit") -> dict[str, Any]:
     clave = "notebook_path" if tool == "NotebookEdit" else "file_path"
     return {"tool_name": tool, "tool_input": {clave: ruta}}
 
 
-def comando(cmd: str, tool: str = "Bash") -> dict:
+def comando(cmd: str, tool: str = "Bash") -> dict[str, Any]:
     return {"tool_name": tool, "tool_input": {"command": cmd}}
 
 
@@ -140,9 +142,10 @@ def test_validar_datos_ignora_otros_archivos(repo_copia):
 
 # ---------------------------------------------------------------- auditoría de datos
 
-def _auditar():
+def _auditar() -> ModuleType:
     ruta = RAIZ / ".claude" / "skills" / "auditar-datos" / "auditar.py"
     spec = importlib.util.spec_from_file_location("auditar", ruta)
+    assert spec is not None and spec.loader is not None
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
     return modulo
