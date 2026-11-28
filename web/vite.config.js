@@ -11,5 +11,13 @@ export default defineConfig({
   },
   test: {
     setupFiles: ["./src/test-setup.js"],
+    coverage: {
+      provider: "v8",
+      // Lógica de negocio pura (sin React ni DOM): es lo que se prueba en el
+      // entorno node. Los componentes entran cuando haya tests con jsdom.
+      include: ["src/calc.js", "src/filtros.js"],
+      reporter: ["text", "json-summary"],
+      thresholds: { lines: 95, functions: 95, branches: 95, statements: 95 },
+    },
   },
 });
