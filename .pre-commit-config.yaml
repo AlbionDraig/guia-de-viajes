@@ -1,4 +1,5 @@
-# Opcional: `uv run pre-commit install` (o con pipx) para correrlo en cada commit.
+# Opcional: `uvx pre-commit install` para correrlo en cada commit (uvx lo ejecuta sin
+# agregarlo a las dependencias).
 # Lo mismo, completo, corre en el CI con `mise run check`.
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -11,7 +12,9 @@ repos:
     hooks:
       - id: prettier
         name: prettier (web)
-        entry: npm --prefix web exec prettier -- --check --ignore-unknown
+        # Revisa todo web/ (respetando .prettierignore). Antes recibía cero archivos
+        # y prettier terminaba con éxito sin revisar nada.
+        entry: npm --prefix web run format:check
         language: system
         files: ^web/
         pass_filenames: false

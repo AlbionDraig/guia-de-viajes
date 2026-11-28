@@ -79,7 +79,7 @@ jobs:
             echo "sin_cambios=true" >> $GITHUB_ENV
             echo "Nada cambió hoy."
           else
-            git commit -m "datos: actualización automática $(date -u +%Y-%m-%d)"
+            git commit -m "chore(datos): actualización automática $(date -u +%Y-%m-%d)"
             git push
           fi
 
