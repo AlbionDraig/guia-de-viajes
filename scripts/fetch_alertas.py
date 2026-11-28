@@ -28,12 +28,42 @@ SESION = sesion_con_reintentos()
 # "Mexico - Level 2: Exercise Increased Caution"
 PATRON = re.compile(r"^(.*?)\s*[-–]\s*Level\s*(\d)", re.I)
 
+# ".../travel-advisories/destination.civ.html" -> "civ"
+PATRON_URL = re.compile(r"/destination\.([a-z]{3})\.html$", re.I)
+
 
 def nivel_desde_titulo(titulo: str) -> tuple[str | None, int | None]:
     m = PATRON.match(titulo.strip())
     if not m:
         return None, None
     return m.group(1).strip(), int(m.group(2))
+
+
+def iso3_desde_url(url: str) -> str | None:
+    """ISO3 del código en la URL nueva del aviso (``destination.<xxx>.html``).
+
+    Los códigos que empiezan por X (``xgz`` Gaza, ``xwb`` Cisjordania, ``xks`` Kosovo,
+    ``xqx`` Saba y San Eustaquio) son propios del Departamento de Estado y no ISO 3166-1:
+    se descartan para que no lleguen al mapa como si lo fueran.
+    """
+    m = PATRON_URL.search(url.strip())
+    if not m:
+        return None
+    codigo = m.group(1).upper()
+    if codigo.startswith("X"):
+        return None
+    return codigo
+
+
+def resolver_iso3(fila: dict[str, Any], por_nombre: dict[str, str]) -> tuple[str | None, str | None]:
+    """ISO3 de un aviso y el método que lo resolvió: primero la URL, luego el nombre."""
+    desde_url = iso3_desde_url(fila.get("url") or "")
+    if desde_url:
+        return desde_url, "url"
+    desde_nombre = por_nombre.get(fila.get("pais") or "")
+    if desde_nombre:
+        return desde_nombre, "nombre"
+    return None, None
 
 
 def desde_api() -> list[dict[str, Any]]:
@@ -98,11 +128,11 @@ def main() -> None:
             f"para no sobrescribir datos buenos con datos incompletos."
         )
 
-    # nombre en inglés -> ISO3, para poder pintar el mapa
+    # ISO3 para poder pintar el mapa: código de la URL o, si no, nombre en inglés -> ISO3
     iso = yaml.safe_load(MAPA_ISO.read_text(encoding="utf-8")) if MAPA_ISO.exists() else {}
     sin_iso = []
     for f in filas:
-        f["iso3"] = iso.get(f["pais"])
+        f["iso3"], f["iso3_origen"] = resolver_iso3(f, iso)
         if not f["iso3"]:
             sin_iso.append(f["pais"])
 
