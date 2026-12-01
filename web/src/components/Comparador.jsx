@@ -66,7 +66,7 @@ export default function Comparador({
       low: true,
     },
     { k: "Nota de la zona", g: d => d.nota || "—", cls: "txt" },
-    { k: "Entrada", g: d => <TagVisa d={d} /> },
+    { k: "Entrada", g: d => <TagVisa d={d} />, cls: "txt" },
     { k: "Estadía máxima", g: d => d.estadia, cls: "txt" },
     {
       k: "Trámites del grupo",
