@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import * as calc from "./calc.js";
-import { defaultState } from "./filtros.js";
+import { defaultState, resumenControles } from "./filtros.js";
 import Cover from "./components/Cover.jsx";
 import ErrorBanner from "./components/ErrorBanner.jsx";
 import Controles from "./components/Controles.jsx";
@@ -159,8 +159,8 @@ export default function App() {
       <div className="wrap">
         <ErrorBanner mensaje={errorMsg} />
 
-        {/* Los filtros quedan pegados arriba solo mientras se recorre esta
-            zona (filtros + pestañas + paneles) — .controls es sticky
+        {/* La barra de filtros queda pegada arriba solo mientras se recorre
+            esta zona (filtros + pestañas + paneles) — .controls es sticky
             relativo a ESTE contenedor, no a toda la página. Si estuviera
             pegado a .wrap directamente, seguiría flotando encima de "Cómo
             funciona"/"Por qué importa" más abajo, tapando ese contenido. */}
@@ -176,6 +176,7 @@ export default function App() {
             onFiltroChange={(k, v) => setEstado(e => ({ ...e, [k]: v }))}
             onReset={restablecerFiltros}
             conteo={conteo}
+            resumen={resumenControles({ personas: n, trm: trmNum(), presupuesto: budNum(), estado })}
           />
 
           <div className="partyline">{partyLineTexto}</div>
