@@ -21,7 +21,10 @@ Skill: `/triage-alertas` (usa el agente `revisor-alertas`).
 
 El issue `alertas` se abre aunque otro paso del cron haya fallado: `alertas.json` se commitea
 igual, y al día siguiente `vigilar_cambios.py` ya compararía contra ese commit. Si llegan a la
-vez un issue `alertas` y uno `pipeline-fallido`, atender los dos.
+vez un issue `alertas` y uno `pipeline-fallido`, atender los dos. Si lo que falló fue el
+`git push` de "Guardar cambios", el cambio no quedó commiteado y el mismo issue `alertas` se
+repetirá al día siguiente: es a propósito (mejor un issue duplicado que un cambio perdido);
+cerrar el repetido. Una corrida cancelada no abre el issue `alertas` ni el de `datos-vencidos`.
 
 ## Depurar un cron caído
 
