@@ -20,6 +20,7 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 ### Cambiado
 
+- Datos: las 162 filas de `data/costos.yml` sin fuente pierden la fecha `verificado: 2026-10-03` que estampó la migración (no era una verificación) y pasan a `verificado: null` con una fuente honesta; el aviso `datos-vencidos` las lista como pendientes de curaduría. Las cifras no cambian.
 - Dependencias de Python en `pyproject.toml` + `uv.lock` (se eliminan `scripts/requirements*.txt`); la imagen de Docker instala desde el lock.
 - Todas las GitHub Actions fijadas por SHA, con permisos mínimos por job; Dependabot agrupa y espera 14 días.
 - Código formateado con ruff format y Prettier; saltos de línea LF fijados con `.gitattributes`.
