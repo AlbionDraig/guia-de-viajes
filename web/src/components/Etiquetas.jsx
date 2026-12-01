@@ -1,5 +1,5 @@
 import { NCLS, NTXT, VCLS } from "../constantes.js";
-import { explicacionNivel, visaCorta, visaTieneDetalle } from "../textos.js";
+import { explicacionNivel, visaCorta, visaTieneDetalle, visaTieneSalvedad } from "../textos.js";
 
 // Badges de nivel de alerta / trámite de visa — un solo lugar, usado por la
 // tarjeta del mapa, la tabla grande y el comparador.
@@ -21,13 +21,29 @@ export function DetalleNivel({ d }) {
   return texto ? <span className="tag-detalle">{texto}</span> : null;
 }
 
+// Compacta: versión corta. Si el texto omitido trae una salvedad (requisito
+// sin confirmar, exención con fecha de vencimiento…), la etiqueta lo dice a
+// la vista ("⚠ … · con salvedad") y el detalle de abajo va resaltado: el
+// color de la etiqueta (verde para "sin visa") no debe dar una certeza que
+// el dato no tiene.
 export function TagVisa({ d, compacta = false }) {
-  const texto = compacta ? visaCorta(d.visa_texto) : d.visa_texto;
-  return <span className={"tag " + (VCLS[d.visa] ?? "t3b")}>{texto}</span>;
+  const cls = "tag " + (VCLS[d.visa] ?? "t3b");
+  if (!compacta) return <span className={cls}>{d.visa_texto}</span>;
+  const detalle = visaTieneDetalle(d.visa_texto);
+  const salvedad = detalle && visaTieneSalvedad(d.visa_texto);
+  return (
+    <span className={cls}>
+      {salvedad && "⚠ "}
+      {visaCorta(d.visa_texto)}
+      {salvedad && " · con salvedad"}
+    </span>
+  );
 }
 
 // Texto completo del trámite, para acompañar a <TagVisa compacta />. No pinta
 // nada si la versión corta ya es el texto completo.
 export function DetalleVisa({ d }) {
-  return visaTieneDetalle(d.visa_texto) ? <span className="tag-detalle">{d.visa_texto}</span> : null;
+  if (!visaTieneDetalle(d.visa_texto)) return null;
+  const cls = "tag-detalle" + (visaTieneSalvedad(d.visa_texto) ? " tag-salvedad" : "");
+  return <span className={cls}>{d.visa_texto}</span>;
 }

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { VISA_CORTA_MAX, explicacionNivel, visaCorta, visaTieneDetalle } from "./textos.js";
+import {
+  VISA_CORTA_MAX,
+  explicacionNivel,
+  visaCorta,
+  visaTieneDetalle,
+  visaTieneSalvedad,
+} from "./textos.js";
 
 const USA =
   "Visa B1/B2 (MRV); un cargo adicional de USD 250 'Visa Integrity Fee' está aprobado por ley pero aún no se cobra en la mayoría de consulados";
@@ -48,6 +54,44 @@ describe("visaTieneDetalle", () => {
     expect(visaTieneDetalle(USA)).toBe(true);
     expect(visaTieneDetalle("Sin visa")).toBe(false);
     expect(visaTieneDetalle(undefined)).toBe(false);
+  });
+});
+
+describe("visaTieneSalvedad", () => {
+  // Textos reales de data/entradas.yml.
+  const CASTRIES =
+    "Sin visa (sin confirmar del todo: una fuente secundaria sugiere que sí podría exigir visa; el PDF oficial del consulado no se pudo leer)";
+  const SEUL =
+    "Sin visa; Colombia está exenta de K-ETA hasta el 2026-12-31 (después, podría volver a costar ~USD 8)";
+  const TAILANDIA = "e-Visa obligatoria (la exención de 60 días sin visa venció el 2026-09-15)";
+  const SUDAFRICA =
+    "Visa de visitante (ZAR 425 + tarifa VFS; el monto exacto por reciprocidad para Colombia necesita confirmarse en el consulado)";
+
+  it("detecta salvedades reales en la parte que la versión corta omite", () => {
+    for (const t of [CASTRIES, SEUL, TAILANDIA, SUDAFRICA, USA]) expect(visaTieneSalvedad(t)).toBe(true);
+  });
+
+  it("no cambia la versión corta: los casos con salvedad siguen acortando igual", () => {
+    expect(visaCorta(CASTRIES)).toBe("Sin visa");
+    expect(visaCorta(SEUL)).toBe("Sin visa");
+  });
+
+  it("los matices normales (tarifas, formularios) no son salvedad", () => {
+    expect(
+      visaTieneSalvedad("Visa TRV (CAD 100) + biométricos (CAD 85) = CAD 185; sin eTA para colombianos"),
+    ).toBe(false);
+    expect(visaTieneSalvedad("Sin visa + FMM (incluida en el tiquete si llegas por avión)")).toBe(false);
+    expect(visaTieneSalvedad("e-visa de entrada única (subió de USD 25 a 30 en abr. 2026)")).toBe(false);
+    expect(visaTieneSalvedad("Schengen")).toBe(false);
+    expect(visaTieneSalvedad(undefined)).toBe(false);
+  });
+
+  it("solo mira lo omitido: una salvedad dentro de la versión corta ya está a la vista", () => {
+    expect(visaTieneSalvedad("Exención temporal")).toBe(false);
+  });
+
+  it("con la elipsis, mira lo que viene después del corte", () => {
+    expect(visaTieneSalvedad("Visa consular de turismo con entrevista temporal obligatoria")).toBe(true);
   });
 });
 

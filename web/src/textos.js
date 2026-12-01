@@ -25,6 +25,20 @@ export function visaTieneDetalle(texto) {
   return visaCorta(texto) !== (texto ?? "").trim();
 }
 
+// Palabras que marcan una salvedad: el requisito es incierto, temporal o
+// tiene fecha. Si aparecen en la parte que la versión corta omite, acortar
+// escondería justo la advertencia (p. ej. "Sin visa (sin confirmar del
+// todo…)" en verde, o la exención de K-ETA "hasta el 2026-12-31").
+const SALVEDAD =
+  /confirmar|a[uú]n no|podr[ií]a|pendiente|venc[eií]|hasta el|temporal|provisional|\d{4}-\d{2}-\d{2}/i;
+
+// ¿La parte omitida por `visaCorta` contiene una salvedad?
+export function visaTieneSalvedad(texto) {
+  const limpio = (texto ?? "").trim();
+  const corta = visaCorta(limpio).replace(/…$/, "");
+  return SALVEDAD.test(limpio.slice(corta.length));
+}
+
 // Explicación del nivel 0 ("sin nivel oficial"). El nivel 0 no significa
 // "seguro": significa que no hay un nivel publicado, y la razón importa.
 // Devuelve null para los niveles 1–4, que se explican solos.

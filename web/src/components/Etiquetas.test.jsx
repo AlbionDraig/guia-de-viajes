@@ -37,15 +37,46 @@ describe("TagVisa", () => {
   });
 
   it("compacta: etiqueta corta y el texto completo visible debajo, sin perder nada", () => {
-    const { container } = render(<Compacta d={orlando} />);
-    const corta = screen.getByText("Visa B1/B2");
-    expect(corta).toHaveClass("tag");
-    const completo = screen.getByText(TEXTO_USA);
+    const TEXTO_CAN = "Visa TRV (CAD 100) + biométricos (CAD 85) = CAD 185; sin eTA para colombianos";
+    const d = { ...orlando, nivel: 1, iso3: "CAN", visa_texto: TEXTO_CAN };
+    const { container } = render(<Compacta d={d} />);
+    expect(screen.getByText("Visa TRV")).toHaveClass("tag", "t3");
+    expect(container).not.toHaveTextContent("con salvedad");
+    const completo = screen.getByText(TEXTO_CAN);
     expect(completo).toHaveClass("tag-detalle");
+    expect(completo).not.toHaveClass("tag-salvedad");
     expect(completo).toBeVisible();
     expect(completo).not.toHaveAttribute("aria-hidden");
     // El texto accesible de la tarjeta contiene el trámite completo.
-    expect(container).toHaveTextContent(TEXTO_USA);
+    expect(container).toHaveTextContent(TEXTO_CAN);
+  });
+
+  it("Castries: 'Sin visa' sin confirmar no queda como una certeza en verde", () => {
+    const castries = {
+      ...orlando,
+      nivel: 2,
+      iso3: "LCA",
+      visa: "free",
+      visa_texto:
+        "Sin visa (sin confirmar del todo: una fuente secundaria sugiere que sí podría exigir visa; el PDF oficial del consulado no se pudo leer)",
+    };
+    render(<Compacta d={castries} />);
+    expect(screen.getByText("⚠ Sin visa · con salvedad")).toHaveClass("tag", "t1");
+    expect(screen.getByText(/sin confirmar del todo/)).toHaveClass("tag-detalle", "tag-salvedad");
+  });
+
+  it("Seúl: la exención con fecha de vencimiento se marca como salvedad", () => {
+    const seul = {
+      ...orlando,
+      nivel: 1,
+      iso3: "KOR",
+      visa: "free",
+      visa_texto:
+        "Sin visa; Colombia está exenta de K-ETA hasta el 2026-12-31 (después, podría volver a costar ~USD 8)",
+    };
+    render(<Compacta d={seul} />);
+    expect(screen.getByText("⚠ Sin visa · con salvedad")).toBeInTheDocument();
+    expect(screen.getByText(/hasta el 2026-12-31/)).toBeVisible();
   });
 
   it("compacta sin matices: no repite el texto", () => {

@@ -842,6 +842,12 @@ table.big {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* Detalle con salvedad: mismo texto, más visible (tinta plena y borde). */
+.tag-detalle.tag-salvedad {
+  color: var(--ink);
+  border-left: 3px solid var(--n2);
+  padding-left: 6px;
+}
 .big tbody td.celda-etiqueta {
   white-space: normal;
   min-width: 140px;
