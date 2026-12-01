@@ -118,7 +118,7 @@ Hallazgo para la Fase 2: el feed del Departamento de Estado renombró países ("
 | Países de nivel ≥ 3 sin pintar | 2 (Gaza, Cisjordania) | 0 |
 | Entradas con fuente oficial | 66 % | ≥ 90 %, con la Cancillería como primaria |
 | Cron estable | 1 corrida (2026-11-28) | 14 días seguidos |
-| Cobertura de tests Python | 54 % | ≥ 90 % |
+| Cobertura de tests Python | 76 % | ≥ 90 % |
 
 Medición: `mise run auditar`.
 
