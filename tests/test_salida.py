@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -69,3 +70,37 @@ def test_guardar_json_no_serializable_no_toca_el_disco(tmp_path):
 
 def test_ahora_es_iso_con_zona_utc():
     assert salida.ahora().endswith("+00:00")
+
+
+solo_posix = pytest.mark.skipif(os.name == "nt", reason="los modos POSIX no aplican en Windows")
+
+
+@pytest.fixture
+def umask_022():
+    previo = os.umask(0o022)
+    yield
+    os.umask(previo)
+
+
+@solo_posix
+@pytest.mark.usefixtures("umask_022")
+def test_guardar_json_archivo_nuevo_respeta_el_umask(tmp_path):
+    # mkstemp crea 0600; en el cron el fetch corre como root en Docker y el
+    # paso siguiente como runner, que no podría leerlo ni hacer git add.
+    destino = tmp_path / "alertas.json"
+    salida.guardar_json(destino, {"alertas": []})
+    assert destino.stat().st_mode & 0o777 == 0o644
+
+
+@solo_posix
+@pytest.mark.usefixtures("umask_022")
+def test_guardar_json_conserva_el_modo_del_destino(tmp_path):
+    destino = tmp_path / "datos.json"
+    destino.write_text("{}", encoding="utf-8")
+    destino.chmod(0o644)
+    salida.guardar_json(destino, {"ciudades": []})
+    assert destino.stat().st_mode & 0o777 == 0o644
+
+    destino.chmod(0o664)
+    salida.guardar_json(destino, {"ciudades": [1]})
+    assert destino.stat().st_mode & 0o777 == 0o664
