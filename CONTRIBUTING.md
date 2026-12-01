@@ -39,7 +39,8 @@ Dependencias de Python: `uv add <paquete>` (o `uv add --group dev`), nunca edita
 
 - Ramas: `tipo/descripcion-corta` (`datos/costos-europa`, `feat/filtro-region`, `fix/trm-vacia`).
 - Mensajes en español, en imperativo, con [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat:`, `fix:`, `datos:`, `docs:`, `refactor:`, `test:`, `ci:`).
-- Un PR = un cambio coherente. Describe qué cambia, por qué y cómo lo verificaste.
+- **Cambios pequeños:** un commit = un cambio lógico que deja el repo verde; PRs de hasta ~400 líneas y un solo propósito, o PRs apilados. Formato, lockfiles y datos van en commits propios. Detalle en la [política de commits](docs/guias/politica-de-commits.md).
+- Describe en el PR qué cambia, por qué y cómo lo verificaste.
 - Agrega una entrada en `CHANGELOG.md` bajo `[Sin publicar]` si el cambio se nota en el sitio o en los datos.
 
 ## Con agentes de IA

@@ -16,7 +16,7 @@ recomendación concreta y con fuentes. No publicas nada: propones.
 - Los avisos sin ISO3 quedan en `sin_iso` y **no se pintan en el mapa base**. Algunos se dejan grises a propósito: `NO_PINTAR` en `scripts/fetch_alertas.py` (Antártida) y `EXCLUIDOS` en `scripts/completar_paises_iso.py` (por nombre, con la razón).
 
 ## Qué haces
-1. `python scripts/vigilar_cambios.py` (o lee el cuerpo del issue) y `git log -p -3 -- data/generado/alertas.json`.
+1. `uv run python scripts/vigilar_cambios.py` (o lee el cuerpo del issue) y `git log -p -3 -- data/generado/alertas.json`.
 2. Para cada país que subió o bajó:
    - Abre el aviso oficial (campo `url` del país en alertas.json) y resume el motivo en una línea.
    - Lista las ciudades del catálogo en ese país (`grep` por `iso3` en `data/ciudades.yml`).
