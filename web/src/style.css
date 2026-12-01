@@ -203,15 +203,14 @@ h1 em {
   gap: 20px;
   align-items: flex-end;
 }
+/* Sin borde propio: .controls-cuerpo ya separa el panel de la barra con
+     su borde superior, y dos líneas en un panel tan corto sobraban. */
 .controls-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 10px 16px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin-top: 20px;
 }
 .controls-footer .btn-clear {
   margin: 0;
