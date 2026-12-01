@@ -5,7 +5,7 @@ description: Diagnostica y reproduce un fallo del cron diario de datos (workflow
 
 # Depurar el pipeline
 
-1. **Ubicar el paso que falló.** En GitHub: `gh run list --workflow "Actualizar datos" -L 5` y `gh run view <id> --log-failed`. Cada fuente es un paso separado con `if: always()`, así que un fallo de una fuente no bloquea las demás.
+1. **Ubicar el paso que falló.** Lo más rápido es el issue `pipeline-fallido`, que lista los pasos que fallaron. En GitHub: `gh run list --workflow "Actualizar datos" -L 5`. Cada fuente es un paso separado con `if: always()` y `continue-on-error`, así que un fallo de una fuente no bloquea las demás ni la publicación. Por eso `gh run view <id> --log-failed` no muestra un fetch caído (su conclusión es *success*): usa `gh run view <id> --log` y busca el paso por nombre ("Alertas de viaje", "TRM", "Precios de vuelo"). `--log-failed` sí sirve para `build.py` o la imagen, que tumban el job.
 2. **Reproducir con la misma imagen que el cron** (desde la raíz del repo; en Git Bash de Windows antepón `MSYS_NO_PATHCONV=1`):
    ```bash
    docker compose run --rm pipeline scripts/fetch_alertas.py
