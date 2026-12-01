@@ -51,6 +51,19 @@ describe("TagVisa", () => {
     expect(container).toHaveTextContent(TEXTO_CAN);
   });
 
+  it("compacta con detalle: el lector de pantalla no lee dos veces el inicio", () => {
+    render(<Compacta d={orlando} />);
+    const etiqueta = screen.getByText(/Visa B1\/B2 · con salvedad/);
+    expect(etiqueta).toHaveAttribute("aria-hidden", "true");
+    // Lo que sí queda en el árbol accesible es el texto completo.
+    expect(screen.getByText(TEXTO_USA)).not.toHaveAttribute("aria-hidden");
+  });
+
+  it("compacta sin detalle: la etiqueta sí queda para el lector de pantalla", () => {
+    render(<TagVisa d={{ visa: "free", visa_texto: "Schengen" }} compacta />);
+    expect(screen.getByText("Schengen")).not.toHaveAttribute("aria-hidden");
+  });
+
   it("Castries: 'Sin visa' sin confirmar no queda como una certeza en verde", () => {
     const castries = {
       ...orlando,

@@ -25,14 +25,16 @@ export function DetalleNivel({ d }) {
 // sin confirmar, exención con fecha de vencimiento…), la etiqueta lo dice a
 // la vista ("⚠ … · con salvedad") y el detalle de abajo va resaltado: el
 // color de la etiqueta (verde para "sin visa") no debe dar una certeza que
-// el dato no tiene.
+// el dato no tiene. Cuando hay detalle visible, la etiqueta compacta se
+// oculta al lector de pantalla (aria-hidden) para que no lea dos veces el
+// inicio del trámite: el detalle ya lo contiene completo.
 export function TagVisa({ d, compacta = false }) {
   const cls = "tag " + (VCLS[d.visa] ?? "t3b");
   if (!compacta) return <span className={cls}>{d.visa_texto}</span>;
   const detalle = visaTieneDetalle(d.visa_texto);
   const salvedad = detalle && visaTieneSalvedad(d.visa_texto);
   return (
-    <span className={cls}>
+    <span className={cls} aria-hidden={detalle ? "true" : undefined}>
       {salvedad && "⚠ "}
       {visaCorta(d.visa_texto)}
       {salvedad && " · con salvedad"}
