@@ -157,6 +157,7 @@ def main() -> None:
     con_iata = sum(1 for c in ciudades if c.get("iata"))
     manuales = [c for c in ciudades if c.get("nivel_manual") is not None]
     manuales_con_fuente = sum(1 for c in manuales if c.get("fuente_nivel") or c.get("fuente"))
+    manuales_con_fecha = sum(1 for c in manuales if c.get("verificado_nivel"))
 
     cc = clasificar_fuentes(costos, hoy)
     ce = clasificar_fuentes(entradas, hoy)
@@ -194,7 +195,8 @@ def main() -> None:
     print(f"- Con código IATA: {pct(con_iata, n)}", file=out)
     print(
         f"- Con `nivel_manual` (override subnacional): {len(manuales)}; "
-        f"con fuente registrada: {pct(manuales_con_fuente, len(manuales))}",
+        f"con fuente registrada: {pct(manuales_con_fuente, len(manuales))}; "
+        f"con fecha (`verificado_nivel`): {pct(manuales_con_fecha, len(manuales))}",
         file=out,
     )
     print(f"- Mapeo nombre→ISO3 (`paises_iso.yml`): {len(paises_iso)} entradas\n", file=out)
