@@ -9,10 +9,14 @@ from pathlib import Path
 from typing import Any, Self
 
 import yaml
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Ciudad(BaseModel):
+    # Una clave desconocida (un typo como `fuente_nivl`, o `fuente` en vez de
+    # `fuente_nivel`) falla aquí en vez de perderse en silencio.
+    model_config = ConfigDict(extra="forbid")
+
     id: str
     ciudad: str
     zona: str

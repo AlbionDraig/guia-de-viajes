@@ -146,3 +146,9 @@ def test_cargar_ciudades_conserva_la_procedencia_del_nivel(tmp_path: Path):
     (c,) = cargar_ciudades(tmp_path)
     assert c["fuente_nivel"] == "travel.state.gov"
     assert c["verificado_nivel"] == date(2026, 12, 1)
+
+
+@pytest.mark.parametrize("clave", ["fuente", "fuente_nivl"])
+def test_ciudad_con_clave_desconocida_falla(clave: str):
+    with pytest.raises(ValidationError, match="Extra inputs are not permitted"):
+        _ciudad(nivel_manual=1, **{clave: "travel.state.gov"})
