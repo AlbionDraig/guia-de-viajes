@@ -10,8 +10,9 @@ description: Revisión periódica de los datos curados a mano (costos.yml y entr
 uv run python scripts/vigilar_datos_vencidos.py  # filas con verificado > 6 meses o sin fecha
 mise run auditar                                 # incluye filas con fecha sin respaldo
 ```
-Ojo: las filas con `fuente: "revisión manual, sin fuente puntual..."` tienen `verificado: 2026-10-03`
-estampado por una migración. El vigilante las cree frescas, pero **no lo están**. Inclúyelas.
+Las filas sin fuente llevan `fuente: "sin fuente puntual: estimado heredado del catálogo original,
+pendiente de verificar"` y `verificado: null`, así que el vigilante las lista como "sin fecha de
+verificación". Son la lista de trabajo principal: al verificarlas, cambia `fuente` y pon la fecha real.
 
 ## 2. Priorizar
 1. Requisitos de entrada con fuente de prensa o "sin confirmar" (impactan si alguien puede viajar).

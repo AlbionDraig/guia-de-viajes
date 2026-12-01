@@ -41,6 +41,7 @@ Revisa por muestras de 10–20 filas, estratificadas por región (el método est
 encabezado de `data/costos.yml`). Prioridad: requisitos de entrada con fuente de prensa, luego
 costos sin fuente de los destinos más consultados, luego lo vencido.
 
-> Atención: 162 filas de `costos.yml` tienen `verificado: 2026-10-03` sin fuente. Esa fecha la
-> puso una migración, no una verificación. Trátalas como no verificadas
+> Atención: 162 filas de `costos.yml` están marcadas `fuente: "sin fuente puntual: …pendiente de
+> verificar"` y `verificado: null` (hasta el 2026-12-01 llevaban una fecha estampada por una
+> migración, no por una verificación). Son estimados sin respaldo
 > ([diagnóstico](../datos/diagnostico.md)).
