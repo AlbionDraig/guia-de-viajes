@@ -110,7 +110,7 @@ App.jsx: fetch("./datos.json") al montar → mapa, tabla, comparador
 - `scripts/esquema.py` valida cada YAML curado al cargarlo: un error de tipeo falla ahí, no en el sitio.
 - `scripts/fetch_*.py` son independientes. Cada uno escribe su archivo en `data/generado/`, y el workflow los corre con `if: always()` y `continue-on-error` para que la caída de una fuente no bloquee las demás ni la publicación del sitio. `fetch_alertas.py` aborta sin escribir si recibe menos de 100 países.
 - `scripts/sesion.py`: sesión de `requests` con reintentos y backoff. `scripts/salida.py`: marca de tiempo y escritura de JSON.
-- `scripts/vigilar_cambios.py` (cambios de nivel frente al commit anterior) y `scripts/vigilar_datos_vencidos.py` (filas manuales con `verificado` de más de 6 meses) producen el Markdown de los issues `alertas` y `datos-vencidos`.
+- `scripts/vigilar_cambios.py` (cambios de nivel frente al commit anterior) y `scripts/vigilar_datos_vencidos.py` (filas manuales con `verificado` de más de 6 meses, y ciudades con `nivel_manual` sin `verificado_nivel` o con más de 6 meses) producen el Markdown de los issues `alertas` y `datos-vencidos`.
 - `scripts/fetch_vuelos.py` (Amadeus) está inactivo: Amadeus cerró su portal Self-Service el 2026-07-17. Todos los vuelos salen de `data/costos.yml`. Restaurar la automatización exige otro proveedor, no rotar credenciales; la decisión propuesta es no hacerlo ([ADR 0007](docs/adr/0007-vuelos-curados-como-rango.md)).
 - `scripts/migrar_catalogo.py` y `scripts/migrar_procedencia.py` son migraciones de un solo uso que ya se corrieron. Se conservan como referencia histórica. `migrar_procedencia.py` estampó `verificado: 2026-10-03` en filas sin fuente: esa fecha no es una verificación.
 

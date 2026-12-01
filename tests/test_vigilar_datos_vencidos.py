@@ -68,10 +68,11 @@ def test_como_fecha_tipos() -> None:
     assert vdv.como_fecha(None) is None
 
 
-def _catalogo(tmp_path: Path, costos: str, entradas: str) -> None:
+def _catalogo(tmp_path: Path, costos: str, entradas: str, ciudades: str = "[]\n") -> None:
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "costos.yml").write_text(costos, encoding="utf-8")
     (tmp_path / "data" / "entradas.yml").write_text(entradas, encoding="utf-8")
+    (tmp_path / "data" / "ciudades.yml").write_text(ciudades, encoding="utf-8")
 
 
 def test_main_no_imprime_nada_sin_vencidas(
@@ -95,3 +96,58 @@ def test_main_reporta_por_archivo(
     assert "data/costos.yml" not in salida
     assert "### data/entradas.yml" in salida
     assert "- **b**: fecha de verificación ilegible ('nope')" in salida
+
+
+CIUDADES = """- id: sin_override
+  nivel_respaldo: 2
+- id: sin_fecha
+  nivel_manual: 1
+- id: con_fuente_sin_fecha
+  nivel_manual: 2
+  fuente_nivel: travel.state.gov
+- id: vigente
+  nivel_manual: 1
+  fuente_nivel: travel.state.gov
+  verificado_nivel: 2026-10-01
+- id: vencida
+  nivel_manual: 4
+  fuente_nivel: travel.state.gov
+  verificado_nivel: 2025-01-15
+"""
+
+
+def test_niveles_manuales_sin_fecha_o_vencidos_se_reportan(tmp_path: Path) -> None:
+    ruta = _yaml(tmp_path, CIUDADES, "ciudades.yml")
+    assert vdv.niveles_manuales_vencidos(ruta, HOY) == [
+        vdv.Vencida("sin_fecha", None),
+        vdv.Vencida("con_fuente_sin_fecha", None),
+        vdv.Vencida("vencida", date(2025, 1, 15)),
+    ]
+
+
+def test_main_reporta_los_niveles_manuales_en_su_seccion(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    reciente = date.today().isoformat()
+    fila = f"a:\n  verificado: {reciente}\n"
+    _catalogo(tmp_path, fila, fila, CIUDADES)
+    monkeypatch.setattr(vdv, "RAIZ", tmp_path)
+    vdv.main()
+    salida = capsys.readouterr().out
+    assert "### data/ciudades.yml (nivel_manual)" in salida
+    assert "- **sin_fecha**: sin fecha de verificación" in salida
+    assert "sin_override" not in salida
+    assert "data/costos.yml" not in salida
+
+
+def test_catalogo_real_reporta_los_nivel_manual_sin_fecha() -> None:
+    # Todo nivel_manual del catálogo real sin verificado_nivel debe aparecer (hoy, los 34).
+    import yaml
+
+    ruta = RAIZ / "data" / "ciudades.yml"
+    ciudades = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    sin_fecha = {
+        c["id"] for c in ciudades if c.get("nivel_manual") is not None and not c.get("verificado_nivel")
+    }
+    reportados = {v.clave for v in vdv.niveles_manuales_vencidos(ruta, HOY)}
+    assert sin_fecha <= reportados

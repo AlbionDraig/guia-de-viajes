@@ -137,3 +137,13 @@ def test_paises_iso_real_cubre_la_mayoria_del_feed():
         f"paises_iso.yml solo tiene {len(paises_iso)} países; "
         "corre scripts/completar_paises_iso.py tras el próximo fetch_alertas.py"
     )
+
+
+def test_procedencia_del_nivel_no_cambia_la_forma_de_la_salida():
+    # fuente_nivel/verificado_nivel llegan en el dict de la ciudad, pero no son parte
+    # del contrato de datos.json todavía: la salida debe ser idéntica con y sin ellos.
+    base = {**CIUDAD_BASE, "nivel_manual": 1}
+    con = {**base, "fuente_nivel": "travel.state.gov", "verificado_nivel": "2026-12-01"}
+    r_con = resolver_ciudad(con, por_iso={}, precios={}, costos={}, entradas={})
+    r_sin = resolver_ciudad(base, por_iso={}, precios={}, costos={}, entradas={})
+    assert r_con == r_sin
