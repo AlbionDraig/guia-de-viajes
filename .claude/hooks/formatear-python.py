@@ -37,10 +37,11 @@ def ruff_del_proyecto() -> Path | None:
 
 def _funciona(cmd: list[str]) -> bool:
     # OSError cubre el binario ausente y el que no se puede ejecutar (p. ej. un .venv
-    # creado en otro sistema operativo).
+    # creado en otro sistema operativo). El timeout evita que un ruff colgado (un
+    # shim roto, un antivirus que retiene el .exe) bloquee el hook: se pasa al siguiente.
     try:
-        subprocess.run([*cmd, "--version"], capture_output=True, check=True)
-    except (subprocess.CalledProcessError, OSError):
+        subprocess.run([*cmd, "--version"], capture_output=True, check=True, timeout=5)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError):
         return False
     return True
 
@@ -51,7 +52,8 @@ def comando_ruff() -> list[str] | None:
     propio = ruff_del_proyecto()
     if propio is not None and _funciona([str(propio)]):
         return [str(propio)]
-    if shutil.which("ruff"):
+    # El del PATH también tiene que responder: puede ser un shim roto o de otra plataforma.
+    if shutil.which("ruff") and _funciona(["ruff"]):
         return ["ruff"]
     modulo = [sys.executable, "-m", "ruff"]
     return modulo if _funciona(modulo) else None

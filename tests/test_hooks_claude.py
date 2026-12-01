@@ -98,10 +98,36 @@ def test_deja_editar_archivos_fuente(ruta):
         "python scripts/build.py &> data/generado/a.json",
         "echo x >| data/generado/a.json",
         "echo x 2>&1 > data/generado/a.json",
+        # `>&archivo`: bash escribe stdout y stderr en el archivo.
+        "echo x >& data/generado/a.json",
+        "echo x >&data/generado/a.json",
+        # La exención de git no cubre las redirecciones del shell.
+        "git log > data/generado/a.json",
+        "git log &> data/generado/a.json",
+        "git log >| data/generado/a.json",
+        "git log >& web/public/datos.json",
+        'git log > "data/generado/a.json"',
+        "git status && git log >> data/generado/a.json",
+        # Restaurar con redirección también se bloquea: para eso está `git checkout -- <ruta>`.
+        "git show HEAD:web/public/datos.json > web/public/datos.json",
+        # `\'` es literal en bash, no abre comillas: la redirección del medio es real.
+        "git log \\' > web/public/datos.json \\'",
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 2, cmd
+
+
+def test_git_que_redirige_a_generado_sugiere_git_checkout():
+    r = correr(PROTEGER, comando("git show HEAD:web/public/datos.json > web/public/datos.json"))
+    assert r.returncode == 2
+    assert "git checkout -- <ruta>" in r.stderr
+
+
+def test_bloqueo_que_no_es_git_no_sugiere_git_checkout():
+    r = correr(PROTEGER, comando("echo x > web/public/datos.json"))
+    assert r.returncode == 2
+    assert "git checkout" not in r.stderr
 
 
 @pytest.mark.parametrize(
@@ -110,6 +136,12 @@ def test_bloquea_comandos_que_escriben_generados(cmd):
         "Set-Content web/public/datos.json '{}'",
         # En PowerShell `\` es separador de ruta, no escape: `"C:\repo\"` cierra la comilla.
         "git -C \"C:\\repo\\\" status; Set-Content web/public/datos.json 'x'",
+        # `*>` de PowerShell (todos los flujos al archivo), también detrás de un git.
+        "git log *> data/generado/a.json",
+        "git log *>> data/generado/a.json",
+        "python scripts/build.py *> web/public/datos.json",
+        # `"C:\repo\"` cierra la comilla en PowerShell: el `>` que sigue es una redirección.
+        'git log "C:\\repo\\" > web/public/datos.json "x"',
     ],
 )
 def test_bloquea_powershell_que_escribe_generados(cmd):
@@ -138,10 +170,36 @@ def test_bloquea_powershell_que_escribe_generados(cmd):
         'git commit -m "regenera web/public/datos.json; rm viejo"',
         "python scripts/build.py > salida.txt 2>&1",
         "git log -- data/generado/ | head -5",
+        "git checkout -- web/public/datos.json",
+        "cmd 2>&1",
+        "echo x >&2",
+        "echo x >& salida.txt",
+        "git log -- data/generado/ > salida.txt 2>&1",
+        "git log -- web/public/datos.json >&2",
+        # Un `>` dentro del mensaje de un commit es texto, no redirección.
+        'git commit -m "build.py > web/public/datos.json"',
+        "git commit -m 'fetch_trm.py >> data/generado/trm.json'",
+        'git commit -m "it\'s > web/public/datos.json"',
+        'git log --grep=">web/public/datos.json"',
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 0, cmd
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "git log *> salida.txt",
+        "git checkout -- web/public/datos.json",
+        "python scripts/build.py *> salida.txt",
+        'git commit -m "build.py > web/public/datos.json"',
+        'git commit -m "it\'s > web/public/datos.json"',
+        'git log --grep=">web/public/datos.json"',
+    ],
+)
+def test_deja_pasar_powershell_legitimo(cmd):
+    assert correr(PROTEGER, comando(cmd, tool="PowerShell")).returncode == 0, cmd
 
 
 def test_segmentos_corta_en_separadores_y_no_en_redirecciones():
@@ -268,7 +326,48 @@ def test_comando_ruff_sin_venv_cae_al_path(tmp_path, monkeypatch):
     hook = _formatear()
     monkeypatch.setattr(hook, "RAIZ", tmp_path)
     monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    monkeypatch.setattr(hook.subprocess, "run", lambda cmd, **_k: subprocess.CompletedProcess(cmd, 0))
     assert hook.comando_ruff() == ["ruff"]
+
+
+@pytest.mark.parametrize(
+    "error",
+    [OSError(8, "Exec format error"), subprocess.CalledProcessError(1, "ruff")],
+)
+def test_comando_ruff_del_path_roto_cae_al_modulo(tmp_path, monkeypatch, error):
+    """El ruff del PATH también pasa por `_funciona`: si no responde, se usa `python -m ruff`."""
+    hook = _formatear()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+
+    def run(cmd: list[str], **_k: Any) -> subprocess.CompletedProcess[bytes]:
+        if cmd[0] == "ruff":
+            raise error
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(hook.subprocess, "run", run)
+    assert hook.comando_ruff() == [sys.executable, "-m", "ruff"]
+
+
+def test_comando_ruff_colgado_cae_al_siguiente(tmp_path, monkeypatch):
+    """Un ruff que no responde a `--version` en 5 s se descarta, sin colgar el hook."""
+    hook = _formatear()
+    ruff = tmp_path / ".venv/bin/ruff"
+    ruff.parent.mkdir(parents=True)
+    ruff.touch()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: None)
+    timeouts: list[object] = []
+
+    def run(cmd: list[str], **k: Any) -> subprocess.CompletedProcess[bytes]:
+        timeouts.append(k.get("timeout"))
+        if cmd[0] == str(ruff):
+            raise subprocess.TimeoutExpired(cmd, k["timeout"])
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(hook.subprocess, "run", run)
+    assert hook.comando_ruff() == [sys.executable, "-m", "ruff"]
+    assert timeouts == [5, 5]
 
 
 def test_comando_ruff_sin_ninguno_devuelve_none(tmp_path, monkeypatch):
