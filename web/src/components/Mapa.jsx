@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PATHS } from "../mundo-geo.js";
+import { posicionTarjeta } from "../posicion.js";
 import { NCOL } from "../constantes.js";
 import { DetalleNivel, DetalleVisa, TagNivel, TagVisa } from "./Etiquetas.jsx";
 
@@ -66,6 +67,7 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
   const shellRef = useRef(null);
   const vbRef = useRef([...VIEWS.world]);
   const dragRef = useRef(null);
+  const tipRef = useRef(null);
   const [tooltip, setTooltip] = useState(null);
 
   function sizeMarkers() {
@@ -216,12 +218,29 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
 
   function mostrarTip(ev, d) {
     const r = shellRef.current.getBoundingClientRect();
-    let x = ev.clientX - r.left + 14;
-    let y = ev.clientY - r.top + 14;
-    if (x + 300 > r.width) x = ev.clientX - r.left - 296;
-    if (y + 230 > r.height) y = Math.max(4, ev.clientY - r.top - 230);
-    setTooltip({ d, x, y });
+    setTooltip({ d, px: ev.clientX - r.left, py: ev.clientY - r.top });
   }
+
+  // La tarjeta se posiciona después de medirla: su alto depende del
+  // contenido (un trámite de visa largo ocupa varias líneas) y el marco tiene
+  // overflow: hidden, así que suponer un alto fijo la cortaba por abajo.
+  // useLayoutEffect para que el ajuste ocurra antes de pintar. left/top no
+  // van en el style de JSX para que un re-render no los pise.
+  useLayoutEffect(() => {
+    const el = tipRef.current;
+    if (!el || !tooltip) return;
+    const marco = shellRef.current.getBoundingClientRect();
+    const { x, y } = posicionTarjeta({
+      px: tooltip.px,
+      py: tooltip.py,
+      ancho: el.offsetWidth,
+      alto: el.offsetHeight,
+      anchoMarco: marco.width,
+      altoMarco: marco.height,
+    });
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+  }, [tooltip]);
 
   return (
     <section className="mapa-seccion">
@@ -307,7 +326,7 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
           </g>
         </svg>
         {tooltip && (
-          <div id="tip" style={{ display: "block", left: tooltip.x + "px", top: tooltip.y + "px" }}>
+          <div id="tip" ref={tipRef} style={{ display: "block" }}>
             <b>{tooltip.d.ciudad}</b>
             <div className="tip-sub">
               {tooltip.d.zona} · {tooltip.d.pais}
