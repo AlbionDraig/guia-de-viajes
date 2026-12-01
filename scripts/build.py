@@ -59,7 +59,13 @@ def cargar(
     if not p.exists():
         print(f"[aviso] falta {nombre}, se usa el respaldo curado")
         return defecto
-    crudo: dict[str, Any] = json.loads(p.read_text(encoding="utf-8"))
+    try:
+        crudo: dict[str, Any] = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        # Un JSON truncado (p. ej. una escritura interrumpida) degrada igual
+        # que un archivo ausente o con forma inválida.
+        print(f"[aviso] {nombre} no es JSON válido ({e}); se usa el respaldo curado")
+        return defecto
     if modelo is not None:
         try:
             modelo(**crudo)
