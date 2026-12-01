@@ -7,8 +7,8 @@ description: Revisión periódica de los datos curados a mano (costos.yml y entr
 
 ## 1. Qué revisar
 ```bash
-python scripts/vigilar_datos_vencidos.py      # filas con verificado > 6 meses o sin fecha
-python .claude/skills/auditar-datos/auditar.py  # incluye filas con fecha sin respaldo
+uv run python scripts/vigilar_datos_vencidos.py  # filas con verificado > 6 meses o sin fecha
+mise run auditar                                 # incluye filas con fecha sin respaldo
 ```
 Ojo: las filas con `fuente: "revisión manual, sin fuente puntual..."` tienen `verificado: 2026-10-03`
 estampado por una migración. El vigilante las cree frescas, pero **no lo están**. Inclúyelas.
@@ -28,6 +28,6 @@ reestampa fechas de filas que no revisó.
 ## 4. Cerrar
 ```bash
 uv run python scripts/build.py && mise run check:py
-python .claude/skills/auditar-datos/auditar.py   # para reportar el avance
+mise run auditar   # para reportar el avance
 ```
 Reporta el antes y el después de las columnas "Sin fuente" y "Oficial".

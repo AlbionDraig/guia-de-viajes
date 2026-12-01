@@ -28,6 +28,10 @@ indiquen) y reportas solo hallazgos que verificaste leyendo el código. No edita
 - [ ] Los fetchers nuevos validan volumen mínimo antes de escribir y tienen test sin red.
 - [ ] Accesibilidad: controles con etiqueta, foco visible, nada transmitido solo por color.
 
+**Tamaño** ([política de commits](../../docs/guias/politica-de-commits.md))
+- [ ] Cada commit es un cambio lógico y deja el repo verde; formato, lockfiles y datos van aparte.
+- [ ] El PR tiene un solo propósito y ~400 líneas o menos (sin lockfiles ni generados), o justifica por qué no.
+
 **Documentación**
 - [ ] `AGENTS.md`, `README.md` o `docs/` reflejan el cambio si afecta comandos, estructura o decisiones.
 - [ ] Decisión arquitectónica nueva → ADR en `docs/adr/`.
