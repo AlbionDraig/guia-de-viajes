@@ -108,20 +108,88 @@ h1 em {
 }
 
 /* ===== CONTROLES ===== */
-/* Pegados arriba al hacer scroll, para no tener que volver hasta el tope
-     de la página cada vez que se quiere cambiar un filtro. Dos filas fijas
-     en vez de un solo flex-wrap: antes "Restablecer filtros" caía en la fila
-     que le tocara según el ancho disponible, dejando huecos irregulares. */
+/* Panel plegable: la barra (botón "Filtros", conteo y resumen) es sticky
+     para no tener que volver al tope de la página a cambiar un filtro, pero
+     es delgada para no tapar el mapa. Antes el panel entero era sticky y a
+     375 px medía ~770 px: tapaba todo el mapa y no se podía tocar ningún
+     marcador. Abierto, hace scroll por dentro con una altura máxima de 70 %
+     de la pantalla (no 100 %): el sticky está limitado a .area-pestanas y,
+     cerca del final de esa zona, un panel más alto que el espacio que queda
+     se empuja hacia arriba y se corta la barra con el botón para cerrarlo.
+     Se cierra con el mismo botón o con Escape. */
 .controls {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 10px 14px;
   margin: 0 0 24px;
   box-shadow: var(--shadow);
   position: sticky;
-  top: 12px;
+  top: 8px;
   z-index: 20;
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@supports (height: 100dvh) {
+  .controls {
+    max-height: 70dvh;
+  }
+}
+.controls-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.controls-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: var(--brand);
+  color: #fff;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.controls-toggle:hover {
+  background: var(--brand-dark);
+}
+.controls-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+/* Flecha que gira al abrir; el estado lo anuncia aria-expanded y el texto
+     del botón cambia ("Filtros" / "Ocultar filtros"), no solo el ícono. */
+.controls-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s;
+}
+.controls.abierto .controls-chevron {
+  transform: translateY(2px) rotate(-135deg);
+}
+/* Al lado del conteo si cabe (escritorio), en su propia línea si no. */
+.controls-resumen {
+  flex: 1 1 320px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.controls-cuerpo {
+  margin-top: 14px;
+  padding: 16px 6px 4px;
+  border-top: 1px solid var(--line);
 }
 .controls-filtros {
   display: flex;
