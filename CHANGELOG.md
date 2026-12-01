@@ -28,6 +28,7 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 ### Corregido
 
+- `fetch_alertas.py` toma el ISO3 del código de la URL del aviso (`destination.<iso3>.html`) antes que del nombre, y lo registra en `iso3_origen`: el feed renombró países (Côte d’Ivoire, Denmark, Republic of Congo…) y el mapa dejaba de pintarlos. Los códigos `x..` del Departamento de Estado (Gaza, Cisjordania, Kosovo) no se aceptan como ISO3.
 - En Windows, con la unidad en minúscula (`c:\`), Vitest no recogía ningún test; `web/scripts/vitest.mjs` lo evita.
 - Los scripts `vigilar_*.py` del cron ya no ocultan sus fallos con `|| true`.
 - Un fallo de `vigilar_*.py` ya no impide publicar el sitio (sigue abriendo el issue `pipeline-fallido`, que indica qué paso falló), y `verificado` como texto (`"2026-05-01"`) ya no rompe el aviso de datos vencidos.

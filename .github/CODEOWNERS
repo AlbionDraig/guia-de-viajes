@@ -1,2 +1,15 @@
-# Revisión obligatoria del dueño en todo el repo.
-* @AlbionDraig
+# Revisión del dueño donde un error llega directo al sitio, a la puerta de calidad
+# o a la confianza en los datos. Quedan fuera los archivos que solo toca
+# Dependabot (lockfiles, package.json, pyproject.toml, workflows, Dockerfile),
+# para que sus PRs no pidan revisión. Ojo: eso quita la solicitud de revisión,
+# no todos los correos; el resto depende de la suscripción al repo (Watch).
+/.github/CODEOWNERS      @AlbionDraig
+/data/                  @AlbionDraig
+/scripts/               @AlbionDraig
+/web/src/               @AlbionDraig
+/web/index.html         @AlbionDraig
+/web/vite.config.js     @AlbionDraig
+/web/eslint.config.js   @AlbionDraig
+/mise.toml              @AlbionDraig
+/.claude/               @AlbionDraig
+/docs/adr/              @AlbionDraig

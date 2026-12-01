@@ -166,11 +166,20 @@ RESOLUCION = {
 }
 
 # Deliberadamente sin ISO3 — no son un país mapeable 1:1, no al revés.
+# Estas exclusiones aplican a la resolución POR NOMBRE (paises_iso.yml). Desde 2026-11,
+# fetch_alertas.py toma primero el ISO3 de la URL del aviso (destination.<iso3>.html), así
+# que algunas entradas ya no deciden nada:
+#   - Bonaire llega por URL como BES y ya no colisiona: el feed usa el código propio 'xqx'
+#     para Saba y Sint Eustatius, que no pasa como ISO3.
+#   - Antártida llega por URL como ATA; se excluye en fetch_alertas.NO_PINTAR, que aplica
+#     venga el código de la URL o del nombre.
 EXCLUIDOS = {
-    "Antarctica": "no es un país con viajeros/ciudades reales; se deja gris en el mapa",
+    "Antarctica": "no es un país con viajeros/ciudades reales; se deja gris en el mapa "
+    "(la exclusión efectiva está en fetch_alertas.NO_PINTAR)",
     "Bonaire": "comparte el ISO3 'BES' con Saba y Sint Eustatius en el estándar, pero el "
     "feed les da niveles independientes — mapear cualquiera de los tres a BES "
-    "pisaría el nivel de los otros dos en el diccionario de build.py",
+    "pisaría el nivel de los otros dos en el diccionario de build.py (hoy Bonaire "
+    "resuelve por URL a BES sin colisión: Saba y Sint Eustatius usa 'xqx')",
     "Saba": "ver Bonaire",
     "Sint Eustatius": "ver Bonaire",
     "French West Indies": "agregado de varios territorios franceses (Guadalupe, Martinica, "

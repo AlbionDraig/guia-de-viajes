@@ -15,5 +15,6 @@ consultar, explicación para entender las decisiones.
 | Responder a un cambio de alertas o a un cron caído | [guias/operacion-del-pipeline.md](guias/operacion-del-pipeline.md) |
 | Trabajar con los agentes, skills y hooks de IA | [guias/trabajar-con-agentes.md](guias/trabajar-con-agentes.md) |
 | Contribuir | [../CONTRIBUTING.md](../CONTRIBUTING.md) |
+| Saber cómo partir commits y PRs | [guias/politica-de-commits.md](guias/politica-de-commits.md) |
 
 Instrucciones para agentes de IA: [../AGENTS.md](../AGENTS.md).
