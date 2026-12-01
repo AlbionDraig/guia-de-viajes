@@ -116,7 +116,9 @@ h1 em {
      de la pantalla (no 100 %): el sticky está limitado a .area-pestanas y,
      cerca del final de esa zona, un panel más alto que el espacio que queda
      se empuja hacia arriba y se corta la barra con el botón para cerrarlo.
-     Se cierra con el mismo botón o con Escape. */
+     Se cierra con el mismo botón o con Escape. El scroll es solo del cuerpo
+     (columna flex con min-height: 0): la barra, con "Ocultar filtros",
+     queda siempre a la vista aunque se baje hasta "Restablecer filtros". */
 .controls {
   background: var(--card);
   border: 1px solid var(--line);
@@ -128,8 +130,8 @@ h1 em {
   top: 8px;
   z-index: 20;
   max-height: 70vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
 }
 @supports (height: 100dvh) {
   .controls {
@@ -137,6 +139,7 @@ h1 em {
   }
 }
 .controls-barra {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -187,6 +190,9 @@ h1 em {
   color: var(--ink-soft);
 }
 .controls-cuerpo {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin-top: 14px;
   padding: 16px 6px 4px;
   border-top: 1px solid var(--line);
