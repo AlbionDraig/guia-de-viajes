@@ -110,6 +110,8 @@ def test_deja_editar_archivos_fuente(ruta):
         "git status && git log >> data/generado/a.json",
         # Restaurar con redirección también se bloquea: para eso está `git checkout -- <ruta>`.
         "git show HEAD:web/public/datos.json > web/public/datos.json",
+        # `\'` es literal en bash, no abre comillas: la redirección del medio es real.
+        "git log \\' > web/public/datos.json \\'",
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
@@ -138,6 +140,8 @@ def test_bloqueo_que_no_es_git_no_sugiere_git_checkout():
         "git log *> data/generado/a.json",
         "git log *>> data/generado/a.json",
         "python scripts/build.py *> web/public/datos.json",
+        # `"C:\repo\"` cierra la comilla en PowerShell: el `>` que sigue es una redirección.
+        'git log "C:\\repo\\" > web/public/datos.json "x"',
     ],
 )
 def test_bloquea_powershell_que_escribe_generados(cmd):
@@ -175,6 +179,8 @@ def test_bloquea_powershell_que_escribe_generados(cmd):
         # Un `>` dentro del mensaje de un commit es texto, no redirección.
         'git commit -m "build.py > web/public/datos.json"',
         "git commit -m 'fetch_trm.py >> data/generado/trm.json'",
+        'git commit -m "it\'s > web/public/datos.json"',
+        'git log --grep=">web/public/datos.json"',
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):
@@ -187,6 +193,9 @@ def test_deja_pasar_comandos_legitimos(cmd):
         "git log *> salida.txt",
         "git checkout -- web/public/datos.json",
         "python scripts/build.py *> salida.txt",
+        'git commit -m "build.py > web/public/datos.json"',
+        'git commit -m "it\'s > web/public/datos.json"',
+        'git log --grep=">web/public/datos.json"',
     ],
 )
 def test_deja_pasar_powershell_legitimo(cmd):

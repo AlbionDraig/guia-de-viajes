@@ -42,8 +42,6 @@ RUTA_GENERADA = re.compile(_RUTA, re.IGNORECASE)
 # `*>`/`2>` de PowerShell; `2>&1` y `>&2` no nombran una ruta y no cuentan.
 # (?<![-=]): una flecha en texto ("build.py -> web/public/datos.json") no es redirección.
 REDIRECCION = re.compile(r"(?<![-=])>{1,2}\|?&?\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
-# Argumento entre comillas (bash). En un segmento limpio las comillas están cerradas.
-_COMILLAS = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"")
 ESCRITURA = re.compile(
     # (?<![-\w]): `rm` como comando, no como flag (`docker compose run --rm`).
     r"\bsed\b[^|;&]*\s-i|\btee\b|(?<![-\w])(cp|mv|rm|truncate|touch|dd)\b|"
@@ -89,63 +87,102 @@ def segmentos(comando: str, powershell: bool = False) -> list[Segmento]:
     `\\` es separador de ruta: `"C:\\repo\\"` cierra la comilla). No modela `$'...'`
     de bash, heredocs ni subshells: una comilla que el escáner cree abierta se traga
     el resto del comando, y por eso ese segmento sale con `limpio=False`."""
-    escape = "`" if powershell else "\\"
+    trozos, comilla_abierta = _escanear(comando, powershell)
     partes: list[Segmento] = []
     actual: list[str] = []
-    comilla: str | None = None
-    en_comentario = False
-    i, n = 0, len(comando)
 
-    def cortar() -> None:
+    def cortar(abierta: bool = False) -> None:
         texto = "".join(actual)
-        partes.append(Segmento(texto, comilla is None and "\n" not in texto))
+        partes.append(Segmento(texto, not abierta and "\n" not in texto))
         actual.clear()
 
-    while i < n:
-        c = comando[i]
-        if en_comentario:
-            if c == "\n":
-                en_comentario = False
-                cortar()
-        elif comilla is not None:
-            actual.append(c)
-            if c == comilla:
-                comilla = None
-            elif c == escape and comilla == '"' and i + 1 < n:
-                actual.append(comando[i + 1])  # `\"` no cierra la comilla doble
-                i += 1
-        elif c == escape and i + 1 < n:
-            actual.append(comando[i : i + 2])  # `\#`, `\'`... escapados: literales
-            i += 1
-        elif c in "'\"":
-            comilla = c
-            actual.append(c)
-        elif c == "#" and (i == 0 or comando[i - 1].isspace()) and (i + 1 == n or comando[i + 1].isspace()):
-            en_comentario = True
+    saltar = -1
+    for trozo in trozos:
+        i, texto, tipo = trozo
+        if i <= saltar or tipo == "comentario":
+            continue
+        if tipo != "codigo":
+            actual.append(texto)  # entre comillas o escapado: literal
         elif comando.startswith(("&&", "||"), i):
             cortar()
-            i += 1
-        elif c in ";\n":
+            saltar = i + 1
+        elif texto in ";\n":
             cortar()
-        elif c in "|&" and _es_separador(comando, i):
+        elif texto in "|&" and _es_separador(comando, i):
             cortar()  # tubería o segundo plano: `git status | tee x`, `git status & echo x > y`
         else:
-            actual.append(c)
-        i += 1
-    cortar()
+            actual.append(texto)
+    cortar(comilla_abierta)
     return partes
 
 
-def _redirige_a_generado(segmento: str) -> bool:
+class _Trozo(NamedTuple):
+    inicio: int
+    texto: str
+    # "codigo", "comilla" (dentro de comillas, delimitadores incluidos), "escapado"
+    # (`\#`, `\'`... literales fuera de comillas) o "comentario" (`# ...`, se descarta).
+    tipo: str
+
+
+def _escanear(comando: str, powershell: bool) -> tuple[list[_Trozo], bool]:
+    """El escáner de comillas, escapes y comentarios que comparten `segmentos()` y
+    `_redirige_a_generado()`: así los dos ven las mismas comillas. Devuelve los trozos y
+    si quedó una comilla abierta al final."""
+    escape = "`" if powershell else "\\"
+    trozos: list[_Trozo] = []
+    comilla: str | None = None
+    en_comentario = False
+    i, n = 0, len(comando)
+    while i < n:
+        c = comando[i]
+        if en_comentario:
+            en_comentario = c != "\n"
+            trozos.append(_Trozo(i, c, "comentario" if en_comentario else "codigo"))
+        elif comilla is not None:
+            if c == comilla:
+                comilla = None
+            elif c == escape and comilla == '"' and i + 1 < n:
+                c = comando[i : i + 2]  # `\"` no cierra la comilla doble
+            trozos.append(_Trozo(i, c, "comilla"))
+            i += len(c) - 1
+        elif c == escape and i + 1 < n:
+            trozos.append(_Trozo(i, comando[i : i + 2], "escapado"))
+            i += 1
+        elif c in "'\"":
+            comilla = c
+            trozos.append(_Trozo(i, c, "comilla"))
+        elif c == "#" and (i == 0 or comando[i - 1].isspace()) and (i + 1 == n or comando[i + 1].isspace()):
+            en_comentario = True
+            trozos.append(_Trozo(i, c, "comentario"))
+        else:
+            trozos.append(_Trozo(i, c, "codigo"))
+        i += 1
+    return trozos, comilla is not None
+
+
+def _redirige_a_generado(segmento: str, powershell: bool = False) -> bool:
     """Si el segmento redirige a una ruta generada, sin contar el texto entre comillas
     de los argumentos: en `git commit -m "build.py > web/public/datos.json"` el `>` es
     texto del mensaje. Un destino entre comillas (`> "web/public/datos.json"`) sí cuenta:
-    lo que va justo después de un operador de redirección se conserva."""
+    lo que va justo después de un operador de redirección se conserva. Las comillas las
+    decide el mismo escáner que `segmentos()`, con los escapes de cada shell."""
+    salida: list[str] = []
+    citado: list[str] = []
 
-    def quitar(m: re.Match[str]) -> str:
-        return m.group(0) if segmento[: m.start()].rstrip().endswith((">", "|", "&")) else "''"
+    def volcar() -> None:
+        if citado:
+            destino = "".join(salida).rstrip().endswith((">", "|", "&"))
+            salida.append("".join(citado) if destino else "''")
+            citado.clear()
 
-    return REDIRECCION.search(_COMILLAS.sub(quitar, segmento)) is not None
+    for _i, texto, tipo in _escanear(segmento, powershell)[0]:
+        if tipo == "comilla":
+            citado.append(texto)
+        else:
+            volcar()
+            salida.append(texto)
+    volcar()
+    return REDIRECCION.search("".join(salida)) is not None
 
 
 def revisar_comando(comando: str, powershell: bool = False) -> None:
@@ -160,7 +197,7 @@ def revisar_comando(comando: str, powershell: bool = False) -> None:
         # Tampoco vale si el segmento redirige a una ruta generada (`git log > x`,
         # `git show HEAD:<ruta> > <ruta>`): quien escribe es el shell, no git.
         es_git = limpio and SOLO_GIT.match(segmento) is not None
-        if es_git and not _redirige_a_generado(segmento):
+        if es_git and not _redirige_a_generado(segmento, powershell):
             continue
         if REDIRECCION.search(segmento) or (RUTA_GENERADA.search(segmento) and ESCRITURA.search(segmento)):
             restaurar = " Para restaurarlo a lo commiteado: `git checkout -- <ruta>`." if es_git else ""
