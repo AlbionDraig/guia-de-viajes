@@ -1,13 +1,16 @@
 version: 2
 
-# Política común: esperar 14 días antes de proponer una versión nueva (las
-# actualizaciones de seguridad no esperan) y agrupar para no recibir un PR
-# por paquete. Las versiones mayores llegan en PRs aparte: suelen romper algo.
+# Política común:
+# - Revisión mensual: un proyecto pequeño no necesita PRs de dependencias cada
+#   semana. Las actualizaciones de SEGURIDAD no esperan al calendario.
+# - 14 días de espera antes de proponer una versión nueva (las de seguridad no esperan).
+# - Agrupar para no recibir un PR por paquete. Un grupo solo toma lo que no tomó
+#   un grupo anterior, así que los grupos "deben ir juntos" van primero.
 updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 14
     groups:
@@ -17,20 +20,34 @@ updates:
   - package-ecosystem: "npm"
     directory: "/web"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 14
     groups:
+      # vitest y sus @vitest/* comparten versión: por separado, npm ci falla (ERESOLVE).
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
+      # Lo mismo cuando la actualización es de seguridad (los grupos de arriba solo
+      # aplican a las de versión).
+      vitest-seguridad:
+        applies-to: security-updates
+        patterns: ["vitest", "@vitest/*"]
+      # react y react-dom deben ir siempre en la misma versión.
+      react:
+        patterns: ["react", "react-dom"]
       web-menores:
         update-types: ["minor", "patch"]
-      react:
-        # react y react-dom deben ir siempre en la misma versión.
-        patterns: ["react", "react-dom"]
+    ignore:
+      # eslint-plugin-jsx-a11y 6.x solo acepta ESLint <= 9. Quitar cuando lo soporte.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 14
     groups:
@@ -40,6 +57,6 @@ updates:
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 14
