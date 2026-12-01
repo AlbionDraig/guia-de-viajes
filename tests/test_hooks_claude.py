@@ -98,10 +98,34 @@ def test_deja_editar_archivos_fuente(ruta):
         "python scripts/build.py &> data/generado/a.json",
         "echo x >| data/generado/a.json",
         "echo x 2>&1 > data/generado/a.json",
+        # `>&archivo`: bash escribe stdout y stderr en el archivo.
+        "echo x >& data/generado/a.json",
+        "echo x >&data/generado/a.json",
+        # La exención de git no cubre las redirecciones del shell.
+        "git log > data/generado/a.json",
+        "git log &> data/generado/a.json",
+        "git log >| data/generado/a.json",
+        "git log >& web/public/datos.json",
+        'git log > "data/generado/a.json"',
+        "git status && git log >> data/generado/a.json",
+        # Restaurar con redirección también se bloquea: para eso está `git checkout -- <ruta>`.
+        "git show HEAD:web/public/datos.json > web/public/datos.json",
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 2, cmd
+
+
+def test_git_que_redirige_a_generado_sugiere_git_checkout():
+    r = correr(PROTEGER, comando("git show HEAD:web/public/datos.json > web/public/datos.json"))
+    assert r.returncode == 2
+    assert "git checkout -- <ruta>" in r.stderr
+
+
+def test_bloqueo_que_no_es_git_no_sugiere_git_checkout():
+    r = correr(PROTEGER, comando("echo x > web/public/datos.json"))
+    assert r.returncode == 2
+    assert "git checkout" not in r.stderr
 
 
 @pytest.mark.parametrize(
@@ -110,6 +134,10 @@ def test_bloquea_comandos_que_escriben_generados(cmd):
         "Set-Content web/public/datos.json '{}'",
         # En PowerShell `\` es separador de ruta, no escape: `"C:\repo\"` cierra la comilla.
         "git -C \"C:\\repo\\\" status; Set-Content web/public/datos.json 'x'",
+        # `*>` de PowerShell (todos los flujos al archivo), también detrás de un git.
+        "git log *> data/generado/a.json",
+        "git log *>> data/generado/a.json",
+        "python scripts/build.py *> web/public/datos.json",
     ],
 )
 def test_bloquea_powershell_que_escribe_generados(cmd):
@@ -138,10 +166,31 @@ def test_bloquea_powershell_que_escribe_generados(cmd):
         'git commit -m "regenera web/public/datos.json; rm viejo"',
         "python scripts/build.py > salida.txt 2>&1",
         "git log -- data/generado/ | head -5",
+        "git checkout -- web/public/datos.json",
+        "cmd 2>&1",
+        "echo x >&2",
+        "echo x >& salida.txt",
+        "git log -- data/generado/ > salida.txt 2>&1",
+        "git log -- web/public/datos.json >&2",
+        # Un `>` dentro del mensaje de un commit es texto, no redirección.
+        'git commit -m "build.py > web/public/datos.json"',
+        "git commit -m 'fetch_trm.py >> data/generado/trm.json'",
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 0, cmd
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "git log *> salida.txt",
+        "git checkout -- web/public/datos.json",
+        "python scripts/build.py *> salida.txt",
+    ],
+)
+def test_deja_pasar_powershell_legitimo(cmd):
+    assert correr(PROTEGER, comando(cmd, tool="PowerShell")).returncode == 0, cmd
 
 
 def test_segmentos_corta_en_separadores_y_no_en_redirecciones():

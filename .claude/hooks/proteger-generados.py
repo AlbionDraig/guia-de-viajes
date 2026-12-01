@@ -8,7 +8,10 @@ fuente) y se pisa en la siguiente corrida.
   tee, cp/mv/rm, Set-Content, write_text, open(..., "w")...). No ve escrituras
   indirectas: un script que escribe la ruta por dentro pasa. Por eso los scripts
   legítimos (`python scripts/build.py`, los fetch_*.py) siguen funcionando, y los
-  comandos de git (restaurar, ver diffs) también.
+  comandos de git (restaurar, ver diffs) también, salvo que el segmento redirija a una
+  ruta generada: la redirección es del shell, no de git. Eso incluye
+  `git show HEAD:<ruta> > <ruta>`; para restaurar un generado a la versión commiteada
+  está `git checkout -- <ruta>`, que no redirige y sí pasa.
 """
 
 from __future__ import annotations
@@ -35,8 +38,12 @@ _RUTA = r"data[\\/]+generado|web[\\/]+public[\\/]+datos\.json|web[\\/]+dist\b"
 RUTA_GENERADA = re.compile(_RUTA, re.IGNORECASE)
 # Redirección cuyo destino es una ruta generada (`> data/generado/x.json`). Una
 # redirección a otro lado (`2>/dev/null`) no cuenta aunque el comando lea una.
+# Cubre `>`, `>>`, `>|`, `&>`, `>&archivo` (bash: stdout y stderr al archivo) y los
+# `*>`/`2>` de PowerShell; `2>&1` y `>&2` no nombran una ruta y no cuentan.
 # (?<![-=]): una flecha en texto ("build.py -> web/public/datos.json") no es redirección.
-REDIRECCION = re.compile(r"(?<![-=])>{1,2}\|?\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
+REDIRECCION = re.compile(r"(?<![-=])>{1,2}\|?&?\s*['\"]?[^\s'\"|;&]*(" + _RUTA + ")", re.IGNORECASE)
+# Argumento entre comillas (bash). En un segmento limpio las comillas están cerradas.
+_COMILLAS = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"")
 ESCRITURA = re.compile(
     # (?<![-\w]): `rm` como comando, no como flag (`docker compose run --rm`).
     r"\bsed\b[^|;&]*\s-i|\btee\b|(?<![-\w])(cp|mv|rm|truncate|touch|dd)\b|"
@@ -129,6 +136,18 @@ def segmentos(comando: str, powershell: bool = False) -> list[Segmento]:
     return partes
 
 
+def _redirige_a_generado(segmento: str) -> bool:
+    """Si el segmento redirige a una ruta generada, sin contar el texto entre comillas
+    de los argumentos: en `git commit -m "build.py > web/public/datos.json"` el `>` es
+    texto del mensaje. Un destino entre comillas (`> "web/public/datos.json"`) sí cuenta:
+    lo que va justo después de un operador de redirección se conserva."""
+
+    def quitar(m: re.Match[str]) -> str:
+        return m.group(0) if segmento[: m.start()].rstrip().endswith((">", "|", "&")) else "''"
+
+    return REDIRECCION.search(_COMILLAS.sub(quitar, segmento)) is not None
+
+
 def revisar_comando(comando: str, powershell: bool = False) -> None:
     # Cada segmento de una cadena (`a && b || c; d | e & f`, o varias líneas) se evalúa
     # por separado; `segmentos()` no corta en las redirecciones `2>&1`, `&>` ni `>|`.
@@ -138,12 +157,16 @@ def revisar_comando(comando: str, powershell: bool = False) -> None:
         # vinieron después (`git log --format='%h" && echo x > data/generado/a.json`).
         # Coste aceptado: un `git commit -m` multilínea que nombra una ruta generada y
         # una palabra como `rm` se bloquea (falso positivo que ya existía).
-        if limpio and SOLO_GIT.match(segmento):
+        # Tampoco vale si el segmento redirige a una ruta generada (`git log > x`,
+        # `git show HEAD:<ruta> > <ruta>`): quien escribe es el shell, no git.
+        es_git = limpio and SOLO_GIT.match(segmento) is not None
+        if es_git and not _redirige_a_generado(segmento):
             continue
         if REDIRECCION.search(segmento) or (RUTA_GENERADA.search(segmento) and ESCRITURA.search(segmento)):
+            restaurar = " Para restaurarlo a lo commiteado: `git checkout -- <ruta>`." if es_git else ""
             fallar(
                 "Bloqueado: el comando parece escribir en un archivo generado "
-                f"(`{segmento.strip()[:120]}`). Esos archivos no se editan a mano. {MENSAJE}"
+                f"(`{segmento.strip()[:120]}`). Esos archivos no se editan a mano. {MENSAJE}{restaurar}"
             )
 
 
