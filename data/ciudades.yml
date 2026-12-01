@@ -238,6 +238,8 @@
   lat: -2.2
   lon: -79.9
   nivel_manual: 3
+  fuente_nivel: "travel.state.gov, aviso de Ecuador (destination.ecu.html, actualizado 2026-08-17; texto leído en cadataapi.state.gov/api/TravelAdvisories): Guayaquil al norte de la Av. Portete de Tarqui en Reconsider Travel (nivel 3); Nueva Prosperina, Pascuales y el sur de Portete de Tarqui en Do Not Travel (nivel 4)"
+  verificado_nivel: 2026-12-01
   nota: Guayas y las provincias costeras están en nivel 3 por crimen organizado
 - id: galapagos
   ciudad: Galápagos
