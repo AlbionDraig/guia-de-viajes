@@ -53,8 +53,11 @@ export default function Controles({
           <span className="controls-chevron" aria-hidden="true" />
         </button>
         <span className="count">{conteo}</span>
+        {/* aria-hidden: el lector ya lo anuncia como descripción del botón
+            (aria-describedby sigue funcionando con nodos ocultos); sin esto
+            se leería dos veces al recorrer el panel. */}
         {resumen && (
-          <p id={idResumen} className="controls-resumen">
+          <p id={idResumen} className="controls-resumen" aria-hidden="true">
             {resumen}
           </p>
         )}

@@ -39,6 +39,13 @@ describe("<Controles> plegable", () => {
     expect(boton).toHaveAccessibleDescription("1 persona · 12 M COP");
   });
 
+  it("el resumen se anuncia una sola vez: como descripción del botón", () => {
+    const { boton } = montar();
+    const resumen = document.getElementById(boton.getAttribute("aria-describedby"));
+    expect(resumen).toHaveAttribute("aria-hidden", "true");
+    expect(boton).toHaveAccessibleDescription("1 persona · 12 M COP");
+  });
+
   it("el botón controla el cuerpo por aria-controls", () => {
     const { boton } = montar();
     const cuerpo = document.getElementById(boton.getAttribute("aria-controls"));
