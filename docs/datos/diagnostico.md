@@ -47,6 +47,12 @@ ciudades verificadas y fuentes específicas por país. El método es bueno; falt
 
 Aparte: el feed ahora fusiona "Saba and Sint Eustatius" en un solo título; `EXCLUIDOS` los tiene por separado (`Saba`, `Sint Eustatius`), así que `completar_paises_iso.py` lo reporta como "sin resolver" en vez de excluido.
 
+> **Nota posterior (rama `fase-2/iso3-desde-url`):** `fetch_alertas.py` toma ahora el ISO3 de la
+> URL del aviso antes que del nombre. Sobre este mismo `alertas.json`, los avisos con ISO3 pasan de
+> 203 a 212 (se recuperan BES, CHN, CIV, DNK, MAF, MTQ, NRU, COG y STP). Quedan sin ISO3: Antártida
+> (a propósito, `NO_PINTAR`), French West Indies, Gaza, Cisjordania, Kosovo y Saba y San Eustaquio.
+> De nivel ≥ 3 siguen sin pintar Gaza (4) y Cisjordania (3).
+
 **Impacto:** hoy el mapa base deja sin color 4 territorios de nivel ≥ 3 (Gaza 4, Malí 4, Israel 3, Cisjordania 3); dos de ellos se arreglan solo con volver a descargar. Es un problema de
 seguridad para un sitio cuyo propósito es mostrar riesgo.
 
