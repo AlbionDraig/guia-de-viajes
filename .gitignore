@@ -15,3 +15,7 @@ web/dist/
 web/coverage/
 .audit-req.txt
 .coverage
+# Temporales de la escritura atómica de scripts/salida.py: si el proceso muere
+# con SIGKILL quedan sueltos, y no deben commitearse ni copiarse a web/dist/.
+data/generado/.*.tmp
+web/public/.*.tmp
