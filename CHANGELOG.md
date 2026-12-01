@@ -32,6 +32,7 @@ adoptará versiones semánticas con release-please en la Fase 1.
 - En Windows, con la unidad en minúscula (`c:\`), Vitest no recogía ningún test; `web/scripts/vitest.mjs` lo evita.
 - Los scripts `vigilar_*.py` del cron ya no ocultan sus fallos con `|| true`.
 - Un fallo de `vigilar_*.py` ya no impide publicar el sitio (sigue abriendo el issue `pipeline-fallido`, que indica qué paso falló), y `verificado` como texto (`"2026-05-01"`) ya no rompe el aviso de datos vencidos.
+- Una descarga caída (`fetch_*.py`) en el cron ya no impide publicar el sitio: antes el job quedaba en failure, los datos nuevos se commiteaban a `main` y el sitio no se republicaba hasta el día siguiente. Ahora se publica con el último dato bueno de esa fuente y el issue `pipeline-fallido` lista qué pasos fallaron. Si falla `build.py`, el job sigue fallando y no se publica.
 - Hooks: salida en UTF-8 (los acentos llegaban como "�"), `validar-datos` usa el `.venv` del proyecto, y el hook de shell ya no confunde flechas `->` o comentarios con redirecciones.
 - Documentación: el servicio de Docker Compose que sirve `web/dist/` se llama `prd`, no `sitio`; el de recarga en caliente es `dev`.
 

@@ -31,7 +31,7 @@ países sin ciudad en el catálogo.
 
 ### Garantías actuales
 
-- Cada fetcher es independiente (`if: always()` en el workflow): si una fuente cae, las demás siguen.
+- Cada fetcher es independiente (`if: always()` y `continue-on-error` en el workflow): si una fuente cae, las demás siguen y el sitio se publica con el último dato bueno de esa fuente.
 - `fetch_alertas.py` aborta sin escribir si recibe menos de 100 países.
 - `build.py` cae al respaldo si un JSON generado falta o no tiene la forma esperada.
 - Los tests corren contra el catálogo real de `data/`, así que un YAML mal editado rompe el CI.
