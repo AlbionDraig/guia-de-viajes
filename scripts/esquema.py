@@ -6,10 +6,10 @@ que el error aparezca silenciosamente en datos.json o en el sitio.
 
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Ciudad(BaseModel):
@@ -25,6 +25,20 @@ class Ciudad(BaseModel):
     nivel_manual: int | None = Field(default=None, ge=0, le=4)
     nivel_respaldo: int | None = Field(default=None, ge=0, le=4)
     nota: str | None = None
+    # Procedencia del override subnacional. Opcionales por ahora para no romper los
+    # nivel_manual existentes; pasarán a obligatorios cuando hay `nivel_manual` una vez
+    # curadas sus fuentes (ADR 0010). scripts/vigilar_datos_vencidos.py ya los reporta.
+    fuente_nivel: str | None = None
+    verificado_nivel: date | None = None
+
+    @model_validator(mode="after")
+    def _procedencia_del_nivel(self) -> Self:
+        tiene_procedencia = self.fuente_nivel is not None or self.verificado_nivel is not None
+        if tiene_procedencia and self.nivel_manual is None:
+            raise ValueError(f"{self.id}: fuente_nivel/verificado_nivel solo aplican con nivel_manual")
+        if self.verificado_nivel is not None and self.fuente_nivel is None:
+            raise ValueError(f"{self.id}: verificado_nivel requiere fuente_nivel")
+        return self
 
 
 class CostoCiudad(BaseModel):

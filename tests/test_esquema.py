@@ -1,4 +1,5 @@
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -97,3 +98,51 @@ def test_catalogo_real_carga_y_valida_sin_errores():
     assert len(ciudades) > 0
     assert len(costos) > 0
     assert len(entradas) > 0
+
+
+def _ciudad(**extra: object) -> Ciudad:
+    base: dict[str, object] = dict(id="x", ciudad="X", zona="Z", pais="P", region="R", lat=1.0, lon=2.0)
+    return Ciudad.model_validate({**base, **extra})
+
+
+def test_nivel_manual_con_fuente_y_fecha_es_valido():
+    c = _ciudad(
+        nivel_manual=1, fuente_nivel="travel.state.gov (Mexico, Yucatán)", verificado_nivel="2026-12-01"
+    )
+    assert c.verificado_nivel == date(2026, 12, 1)
+
+
+def test_nivel_manual_con_fuente_sin_fecha_es_valido():
+    assert _ciudad(nivel_manual=2, fuente_nivel="travel.state.gov").verificado_nivel is None
+
+
+def test_nivel_manual_sin_procedencia_sigue_siendo_valido():
+    # Transitorio hasta curar los nivel_manual existentes (ADR 0010).
+    assert _ciudad(nivel_manual=4).fuente_nivel is None
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [{"fuente_nivel": "travel.state.gov"}, {"verificado_nivel": "2026-12-01"}],
+)
+def test_procedencia_del_nivel_sin_nivel_manual_falla(extra: dict[str, object]):
+    with pytest.raises(ValidationError, match="solo aplican con nivel_manual"):
+        _ciudad(**extra)
+
+
+def test_verificado_nivel_sin_fuente_nivel_falla():
+    with pytest.raises(ValidationError, match="requiere fuente_nivel"):
+        _ciudad(nivel_manual=1, verificado_nivel="2026-12-01")
+
+
+def test_cargar_ciudades_conserva_la_procedencia_del_nivel(tmp_path: Path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "ciudades.yml").write_text(
+        "- id: merida\n  ciudad: Mérida\n  zona: Yucatán\n  pais: México\n  region: R\n"
+        "  lat: 20.9\n  lon: -89.6\n  nivel_manual: 1\n"
+        "  fuente_nivel: travel.state.gov\n  verificado_nivel: 2026-12-01\n",
+        encoding="utf-8",
+    )
+    (c,) = cargar_ciudades(tmp_path)
+    assert c["fuente_nivel"] == "travel.state.gov"
+    assert c["verificado_nivel"] == date(2026, 12, 1)
