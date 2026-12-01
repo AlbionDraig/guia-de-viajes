@@ -7,6 +7,7 @@
 export const FILTROS = [
   {
     key: "modoCifras",
+    corta: "Cifras",
     label: "Mostrar cifras",
     default: "tot",
     options: [
@@ -16,6 +17,7 @@ export const FILTROS = [
   },
   {
     key: "filtroAlerta",
+    corta: "Alerta",
     label: "Nivel de alerta",
     default: 2,
     options: [
@@ -27,6 +29,7 @@ export const FILTROS = [
   },
   {
     key: "filtroVisa",
+    corta: "Trámite",
     label: "Trámite",
     default: "all",
     options: [
@@ -36,6 +39,7 @@ export const FILTROS = [
   },
   {
     key: "nivelGasto",
+    corta: "Gasto",
     label: "Gasto diario",
     default: "m",
     options: [
@@ -47,4 +51,20 @@ export const FILTROS = [
 
 export function defaultState() {
   return Object.fromEntries(FILTROS.map(f => [f.key, f.default]));
+}
+
+// Resumen de una línea de los valores activos, para la barra plegada de
+// <Controles>: con el panel cerrado no se ve ningún control, así que la
+// barra dice qué está aplicado en vez de esconderlo. Recibe los valores ya
+// interpretados (los mismos que usa el cálculo), no el texto de los inputs.
+export function resumenControles({ personas, presupuesto, estado }) {
+  const partes = [
+    `${personas} ${personas === 1 ? "persona" : "personas"}`,
+    `${String(presupuesto).replace(".", ",")} M COP`,
+  ];
+  for (const f of FILTROS) {
+    const opcion = f.options.find(o => o.value === estado[f.key]);
+    if (opcion) partes.push(`${f.corta}: ${opcion.label}`);
+  }
+  return partes.join(" · ");
 }

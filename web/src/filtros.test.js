@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FILTROS, defaultState } from "./filtros.js";
+import { FILTROS, defaultState, resumenControles } from "./filtros.js";
 
 describe("FILTROS (estructura)", () => {
   it("cada filtro tiene key única", () => {
@@ -15,6 +15,10 @@ describe("FILTROS (estructura)", () => {
     FILTROS.forEach(f => {
       expect(f.options.some(o => o.value === f.default)).toBe(true);
     });
+  });
+
+  it("cada filtro tiene una etiqueta corta para el resumen", () => {
+    FILTROS.forEach(f => expect(f.corta?.length).toBeGreaterThan(0));
   });
 
   it("cada opción tiene value y label", () => {
@@ -36,5 +40,25 @@ describe("defaultState", () => {
 
   it("tiene exactamente una entrada por filtro", () => {
     expect(Object.keys(defaultState()).length).toBe(FILTROS.length);
+  });
+});
+
+describe("resumenControles", () => {
+  it("resume personas, presupuesto y la opción activa de cada filtro", () => {
+    expect(resumenControles({ personas: 1, presupuesto: 12, estado: defaultState() })).toBe(
+      "1 persona · 12 M COP · Cifras: Total del grupo · Alerta: 1 y 2 · Trámite: Todos · Gasto: Medio",
+    );
+  });
+
+  it("usa plural y coma decimal", () => {
+    const estado = { ...defaultState(), modoCifras: "pp", filtroAlerta: 9 };
+    expect(resumenControles({ personas: 3, presupuesto: 7.5, estado })).toBe(
+      "3 personas · 7,5 M COP · Cifras: Por persona · Alerta: Todo · Trámite: Todos · Gasto: Medio",
+    );
+  });
+
+  it("omite un filtro cuyo valor no corresponde a ninguna opción", () => {
+    const estado = { ...defaultState(), filtroVisa: "desconocido" };
+    expect(resumenControles({ personas: 2, presupuesto: 12, estado })).not.toContain("Trámite");
   });
 });
