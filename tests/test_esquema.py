@@ -68,16 +68,26 @@ def test_costo_con_fuente_y_verificado():
 
 
 def test_catalogo_real_costos_y_entradas_tienen_procedencia():
-    # Tras scripts/migrar_procedencia.py, ninguna fila manual debería quedar
-    # sin al menos una fuente/fecha declarada (aunque sea el placeholder
-    # honesto de la migración) — así no vuelve a quedar un dato "quemado"
-    # sin ninguna etiqueta de procedencia.
+    # Toda fila declara su procedencia en `fuente`, aunque sea para decir que no
+    # la tiene. `verificado` es None si y solo si la fuente empieza por
+    # "sin fuente": no puede haber una fuente citada sin fecha de verificación,
+    # ni una fecha de verificación sin fuente real que la respalde (como la que
+    # estampó scripts/migrar_procedencia.py).
     costos = cargar_costos(RAIZ)
     entradas = cargar_entradas(RAIZ)
-    for cid, fila in costos.items():
-        assert fila.get("verificado") is not None, f"{cid} sin fecha de verificación"
-    for pais, fila in entradas.items():
-        assert fila.get("verificado") is not None, f"{pais} sin fecha de verificación"
+    for archivo, filas in (("costos", costos), ("entradas", entradas)):
+        for clave, fila in filas.items():
+            fuente = (fila.get("fuente") or "").strip()
+            assert fuente, f"{archivo}/{clave} sin fuente"
+            sin_fuente = fuente.lower().startswith("sin fuente")
+            if sin_fuente:
+                assert fila.get("verificado") is None, (
+                    f"{archivo}/{clave}: fecha de verificación sin fuente que la respalde"
+                )
+            else:
+                assert fila.get("verificado") is not None, (
+                    f"{archivo}/{clave}: fuente citada sin fecha de verificación"
+                )
 
 
 def test_catalogo_real_carga_y_valida_sin_errores():
