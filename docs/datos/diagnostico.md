@@ -1,7 +1,7 @@
 # Diagnóstico de la base de datos
 
 **Fecha de medición:** 2026-11-28 · **Cómo reproducirlo:**
-`python .claude/skills/auditar-datos/auditar.py --hoy 2026-11-28` (working tree) y
+`uv run python .claude/skills/auditar-datos/auditar.py --hoy 2026-11-28` (working tree) y
 `... --ref HEAD` (lo commiteado). Skill: `/auditar-datos`.
 
 ## Veredicto
