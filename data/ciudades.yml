@@ -81,6 +81,8 @@
   lat: 25.8
   lon: -80.2
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
   nota: El Departamento de Estado no califica a su propio país
 - id: buenos_aires
   ciudad: Buenos Aires
@@ -236,6 +238,8 @@
   lat: -2.2
   lon: -79.9
   nivel_manual: 3
+  fuente_nivel: "travel.state.gov, aviso de Ecuador (destination.ecu.html, actualizado 2026-08-17; texto leído en cadataapi.state.gov/api/TravelAdvisories): Guayaquil al norte de la Av. Portete de Tarqui en Reconsider Travel (nivel 3); Nueva Prosperina, Pascuales y el sur de Portete de Tarqui en Do Not Travel (nivel 4)"
+  verificado_nivel: 2026-12-01
   nota: Guayas y las provincias costeras están en nivel 3 por crimen organizado
 - id: galapagos
   ciudad: Galápagos
@@ -664,6 +668,8 @@
   lat: 28.5
   lon: -81.4
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: nueva_york
   ciudad: Nueva York
   zona: Nueva York
@@ -673,6 +679,8 @@
   lat: 40.7
   lon: -74.0
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: washington_d_c
   ciudad: Washington D.C.
   zona: Distrito de Columbia
@@ -682,6 +690,8 @@
   lat: 38.9
   lon: -77.0
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: boston
   ciudad: Boston
   zona: Massachusetts
@@ -691,6 +701,8 @@
   lat: 42.4
   lon: -71.1
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: chicago
   ciudad: Chicago
   zona: Illinois
@@ -700,6 +712,8 @@
   lat: 41.9
   lon: -87.6
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: los_angeles
   ciudad: Los Ángeles
   zona: California
@@ -709,6 +723,8 @@
   lat: 34.1
   lon: -118.2
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: san_francisco
   ciudad: San Francisco
   zona: California
@@ -718,6 +734,8 @@
   lat: 37.8
   lon: -122.4
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: las_vegas
   ciudad: Las Vegas
   zona: Nevada
@@ -727,6 +745,8 @@
   lat: 36.2
   lon: -115.1
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: austin
   ciudad: Austin
   zona: Texas
@@ -736,6 +756,8 @@
   lat: 30.3
   lon: -97.7
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: houston
   ciudad: Houston
   zona: Texas
@@ -745,6 +767,8 @@
   lat: 29.8
   lon: -95.4
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: denver
   ciudad: Denver
   zona: Colorado
@@ -754,6 +778,8 @@
   lat: 39.7
   lon: -105.0
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: seattle
   ciudad: Seattle
   zona: Washington
@@ -763,6 +789,8 @@
   lat: 47.6
   lon: -122.3
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
 - id: san_juan
   ciudad: San Juan
   zona: Puerto Rico
@@ -772,6 +800,8 @@
   lat: 18.5
   lon: -66.1
   nivel_manual: 0
+  fuente_nivel: "decisión del catálogo: travel.state.gov no califica a EE. UU. (sin aviso para EE. UU. ni Puerto Rico entre los 218 de cadataapi.state.gov/api/TravelAdvisories, consultado 2026-12-01); ver ADR 0011 (triangulación pendiente)"
+  verificado_nivel: 2026-12-01
   nota: 'Territorio de EE. UU.: requiere la misma visa B1/B2'
 - id: montreal
   ciudad: Montreal

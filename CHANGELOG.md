@@ -21,6 +21,7 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 ### Cambiado
 
+- Datos: 15 de los 34 `nivel_manual` tienen procedencia (`fuente_nivel` + `verificado_nivel: 2026-12-01`): las 14 ciudades de EE. UU. (nivel 0 = decisión del catálogo; el Departamento de Estado no publica aviso para EE. UU. ni Puerto Rico) y Guayaquil (nivel 3 = Reconsider Travel al norte de la Av. Portete de Tarqui en el aviso de Ecuador del 2026-08-17). Los niveles no cambian. Pendientes: las 18 de México (el texto oficial al que se pudo acceder, del 2026-05-28, no trae niveles por estado y la página completa responde 403 a la descarga automática) y Galápagos (el aviso no le da nivel propio: hereda el 2 del país frente al 1 curado).
 - Datos: las 162 filas de `data/costos.yml` sin fuente pierden la fecha `verificado: 2026-10-03` que estampó la migración (no era una verificación) y pasan a `verificado: null` con una fuente honesta; el aviso `datos-vencidos` las lista como pendientes de curaduría. Las cifras no cambian.
 - Dependencias de Python en `pyproject.toml` + `uv.lock` (se eliminan `scripts/requirements*.txt`); la imagen de Docker instala desde el lock.
 - Todas las GitHub Actions fijadas por SHA, con permisos mínimos por job; Dependabot agrupa y espera 14 días.
