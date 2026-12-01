@@ -10,8 +10,9 @@ Uso: python scripts/vigilar_datos_vencidos.py > vencidos.md
 """
 
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -20,14 +21,49 @@ MESES_LIMITE = 6
 DIAS_LIMITE = MESES_LIMITE * 30
 
 
-def filas_vencidas(ruta: Path, hoy: date) -> list[tuple[str, date | None]]:
+class Vencida(NamedTuple):
+    clave: str
+    verificado: date | None
+    invalido: str | None = None  # valor crudo si `verificado` no era una fecha
+
+
+def como_fecha(valor: object) -> date | None:
+    """`verificado` puede llegar como date (YAML sin comillas), datetime o
+    texto ISO (YAML entre comillas; esquema.py lo acepta porque pydantic lo
+    convierte). Devuelve None si no hay forma de leerlo como fecha."""
+    if isinstance(valor, datetime):
+        return valor.date()
+    if isinstance(valor, date):
+        return valor
+    if isinstance(valor, str):
+        try:
+            return date.fromisoformat(valor.strip())
+        except ValueError:
+            return None
+    return None
+
+
+def filas_vencidas(ruta: Path, hoy: date) -> list[Vencida]:
     crudo = yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
     vencidas = []
     for clave, fila in crudo.items():
-        verificado = fila.get("verificado")
-        if verificado is None or (hoy - verificado).days > DIAS_LIMITE:
-            vencidas.append((clave, verificado))
-    return sorted(vencidas, key=lambda x: (x[1] is not None, x[1] or hoy))
+        valor = fila.get("verificado")
+        fecha = como_fecha(valor)
+        if fecha is None:
+            # Sin fecha o ilegible: se reporta como no verificada, sin reventar.
+            invalido = None if valor is None else str(valor)
+            vencidas.append(Vencida(clave, None, invalido))
+        elif (hoy - fecha).days > DIAS_LIMITE:
+            vencidas.append(Vencida(clave, fecha))
+    return sorted(vencidas, key=lambda v: (v.verificado is not None, v.verificado or hoy))
+
+
+def describir(v: Vencida) -> str:
+    if v.verificado is not None:
+        return f"verificado {v.verificado}"
+    if v.invalido is not None:
+        return f"fecha de verificación ilegible ({v.invalido!r})"
+    return "sin fecha de verificación"
 
 
 def main() -> None:
@@ -45,9 +81,8 @@ def main() -> None:
         if not vencidas:
             continue
         print(f"### {archivo}\n")
-        for clave, verificado in vencidas:
-            cuando = f"verificado {verificado}" if verificado else "sin fecha de verificación"
-            print(f"- **{clave}**: {cuando}")
+        for v in vencidas:
+            print(f"- **{v.clave}**: {describir(v)}")
         print()
 
 
