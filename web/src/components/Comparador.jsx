@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Chart from "chart.js/auto";
 import { DESCUENTO_MENSUAL } from "../calc.js";
-import { TagNivel, TagVisa } from "./Etiquetas.jsx";
+import { DetalleNivel, TagNivel, TagVisa } from "./Etiquetas.jsx";
 
 const MAX_SUGERENCIAS = 8;
 
@@ -61,7 +61,12 @@ export default function Comparador({
     { s: "Seguridad y entrada" },
     {
       k: "Nivel de alerta",
-      g: d => <TagNivel d={d} />,
+      g: d => (
+        <>
+          <TagNivel d={d} />
+          <DetalleNivel d={d} />
+        </>
+      ),
       raw: d => (d.nivel === 0 ? 2.5 : d.nivel),
       low: true,
     },

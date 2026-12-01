@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { DetalleVisa, TagNivel, TagVisa } from "./Etiquetas.jsx";
+import { DetalleNivel, DetalleVisa, TagNivel, TagVisa } from "./Etiquetas.jsx";
 
 const TEXTO_USA =
   "Visa B1/B2 (MRV); un cargo adicional de USD 250 'Visa Integrity Fee' está aprobado por ley pero aún no se cobra en la mayoría de consulados";
@@ -24,6 +24,7 @@ function Compacta({ d }) {
     <div>
       <TagNivel d={d} />
       <TagVisa d={d} compacta />
+      <DetalleNivel d={d} />
       <DetalleVisa d={d} />
     </div>
   );
@@ -56,5 +57,30 @@ describe("TagVisa", () => {
   it("tipo desconocido ('verificar'): clase de advertencia, no 'undefined'", () => {
     render(<TagVisa d={{ visa: "verificar", visa_texto: "Verificar" }} />);
     expect(screen.getByText("Verificar").className).toBe("tag t3b");
+  });
+});
+
+describe("nivel 0", () => {
+  it("EE. UU.: dice 'Sin nivel oficial' y explica por qué", () => {
+    render(<Compacta d={orlando} />);
+    expect(screen.getByText("Sin nivel oficial")).toHaveClass("tag", "tx");
+    expect(
+      screen.getByText("El Departamento de Estado de EE. UU. no califica a su propio país."),
+    ).toBeVisible();
+  });
+
+  it("otro país con nivel 0: texto genérico, sin mencionar a EE. UU.", () => {
+    const d = { ...orlando, iso3: "XYZ", nivel_origen: "manual" };
+    const { container } = render(<Compacta d={d} />);
+    expect(screen.getByText("Sin nivel oficial")).toBeInTheDocument();
+    expect(screen.getByText("No hay un nivel de alerta oficial publicado para este destino.")).toBeVisible();
+    expect(container).not.toHaveTextContent("Departamento de Estado");
+  });
+
+  it("niveles 1 a 4: sin explicación extra", () => {
+    const { container } = render(<DetalleNivel d={{ nivel: 2, iso3: "MEX" }} />);
+    expect(container).toBeEmptyDOMElement();
+    render(<TagNivel d={{ nivel: 2 }} />);
+    expect(screen.getByText("Nivel 2")).toHaveClass("tag", "t2");
   });
 });

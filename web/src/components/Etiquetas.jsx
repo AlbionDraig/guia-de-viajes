@@ -1,5 +1,5 @@
 import { NCLS, NTXT, VCLS } from "../constantes.js";
-import { visaCorta, visaTieneDetalle } from "../textos.js";
+import { explicacionNivel, visaCorta, visaTieneDetalle } from "../textos.js";
 
 // Badges de nivel de alerta / trámite de visa — un solo lugar, usado por la
 // tarjeta del mapa, la tabla grande y el comparador.
@@ -13,6 +13,12 @@ import { visaCorta, visaTieneDetalle } from "../textos.js";
 // completo y hace salto de línea. En ningún caso la etiqueta desborda.
 export function TagNivel({ d }) {
   return <span className={"tag " + NCLS[d.nivel]}>{NTXT[d.nivel]}</span>;
+}
+
+// Por qué no hay nivel (solo para el nivel 0): "sin nivel" no es "seguro".
+export function DetalleNivel({ d }) {
+  const texto = explicacionNivel(d);
+  return texto ? <span className="tag-detalle">{texto}</span> : null;
 }
 
 export function TagVisa({ d, compacta = false }) {

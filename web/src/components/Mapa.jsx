@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PATHS } from "../mundo-geo.js";
 import { NCOL } from "../constantes.js";
-import { DetalleVisa, TagNivel, TagVisa } from "./Etiquetas.jsx";
+import { DetalleNivel, DetalleVisa, TagNivel, TagVisa } from "./Etiquetas.jsx";
 
 const VIEWS = {
   world: [-180, -85, 360, 155],
@@ -315,6 +315,7 @@ export default function Mapa({ shown, seleccion, onToggle, motor, nivelesPais })
             <div className="tip-tags">
               <TagNivel d={tooltip.d} />
               <TagVisa d={tooltip.d} compacta />
+              <DetalleNivel d={tooltip.d} />
               <DetalleVisa d={tooltip.d} />
             </div>
             <div className="tip-row">

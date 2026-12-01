@@ -829,8 +829,8 @@ table.big {
   max-width: 100%;
   line-height: 1.35;
 }
-/* Texto completo que acompaña a una etiqueta compacta (trámite de entrada).
-   Visible siempre: no depende de hover ni de title. */
+/* Texto completo que acompaña a una etiqueta compacta (trámite de entrada) o
+   explica el nivel 0. Visible siempre: no depende de hover ni de title. */
 .tag-detalle {
   display: block;
   flex-basis: 100%;
