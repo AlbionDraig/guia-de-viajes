@@ -821,8 +821,37 @@ table.big {
   font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
+  border-radius: 12px;
+  /* Nunca desborda su contenedor: un texto largo (p. ej. el trámite de EE. UU.)
+     hace salto de línea en vez de salirse de la tarjeta o la celda. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  line-height: 1.35;
+}
+/* Texto completo que acompaña a una etiqueta compacta (trámite de entrada) o
+   explica el nivel 0. Visible siempre: no depende de hover ni de title. */
+.tag-detalle {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Detalle con salvedad: mismo texto, más visible (tinta plena y borde). */
+.tag-detalle.tag-salvedad {
+  color: var(--ink);
+  border-left: 3px solid var(--n2);
+  padding-left: 6px;
+}
+.big tbody td.celda-etiqueta {
+  white-space: normal;
+  min-width: 140px;
+  max-width: 240px;
 }
 .t1 {
   color: var(--n1);

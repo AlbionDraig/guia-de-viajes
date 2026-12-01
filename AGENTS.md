@@ -119,11 +119,11 @@ App.jsx: fetch("./datos.json") al montar → mapa, tabla, comparador
 React + Vite, con build (`npm run build` → `web/dist/`). Fue una reversión deliberada de una
 versión anterior sin build: el *frontend* tiene build; el *pipeline* no.
 
-- `web/src/calc.js`, `filtros.js` y `mundo-geo.js` son módulos puros, sin React ni DOM. Por eso se prueban en el entorno `node` de Vitest y la migración a React fue de bajo riesgo. Lógica nueva va ahí, con su test.
+- `web/src/calc.js`, `filtros.js`, `mundo-geo.js`, `textos.js` (textos derivados: versión corta del trámite, salvedades, explicación del nivel 0) y `posicion.js` (ubicación de la tarjeta del mapa) son módulos puros, sin React ni DOM. Por eso se prueban en el entorno `node` de Vitest y la migración a React fue de bajo riesgo. Lógica nueva va ahí, con su test.
 - `web/src/App.jsx` tiene todo el estado compartido con `useState` (sin Redux ni Context; el prop-drilling alcanza a esta escala). Un objeto `motor` con los accesores de `calc.js` (`flyTot`, `dayTot`, `t30`, `nday`, `usd`, `sh`, …) se pasa a los componentes que muestran costos.
 - `Mapa.jsx`: pan, zoom y arrastre con listeners imperativos en un `useEffect`, a propósito: el `wheel` de React es pasivo y `preventDefault()` no funcionaría. El radio de los marcadores (`r`) lo controla solo un `useLayoutEffect` con la lista filtrada como dependencia; nunca como prop de JSX, para que un re-render ajeno (escribir en la búsqueda) no lo pise.
 - `Comparador.jsx`: Chart.js (`chart.js/auto`, por npm) imperativo con `new Chart(...)` dentro de un `useEffect` sin dependencias (se recrea en cada render; barato con máximo 4 ciudades) y con la guarda `if (!canvasRef.current) return` para cuando el `<canvas>` se desmonta.
-- Tests: `calc.test.js` y `filtros.test.js` en el entorno `node`. Los tests de componentes llevan `// @vitest-environment jsdom` por archivo; no cambies el entorno global.
+- Tests: `calc.test.js`, `filtros.test.js`, `textos.test.js` y `posicion.test.js` en el entorno `node`. Los tests de componentes llevan `// @vitest-environment jsdom` por archivo; no cambies el entorno global.
 - `nivel_origen` y `vuelo_origen` llegan en `datos.json`, pero ningún componente los muestra todavía.
 
 ### CI/CD

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { TagNivel, TagVisa } from "./Etiquetas.jsx";
+import { DetalleNivel, DetalleVisa, TagNivel, TagVisa } from "./Etiquetas.jsx";
 import { NCOLD } from "../constantes.js";
 
 const REGIONES = [
@@ -35,11 +35,13 @@ function FilaCiudad({ d, seleccionada, onToggle, motor }) {
           {d.zona} · {d.pais}
         </span>
       </td>
-      <td className="tl">
+      <td className="tl celda-etiqueta">
         <TagNivel d={d} />
+        <DetalleNivel d={d} />
       </td>
-      <td className="tl">
-        <TagVisa d={d} />
+      <td className="tl celda-etiqueta">
+        <TagVisa d={d} compacta />
+        <DetalleVisa d={d} />
       </td>
       <td>{motor.sh(motor.flyTot(d))}</td>
       <td>{motor.sh(motor.dayTot(d))}</td>
