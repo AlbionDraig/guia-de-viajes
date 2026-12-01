@@ -176,7 +176,7 @@ export default function App() {
             onFiltroChange={(k, v) => setEstado(e => ({ ...e, [k]: v }))}
             onReset={restablecerFiltros}
             conteo={conteo}
-            resumen={resumenControles({ personas: n, presupuesto: budNum(), estado })}
+            resumen={resumenControles({ personas: n, trm: trmNum(), presupuesto: budNum(), estado })}
           />
 
           <div className="partyline">{partyLineTexto}</div>

@@ -57,14 +57,21 @@ export function defaultState() {
 // <Controles>: con el panel cerrado no se ve ningún control, así que la
 // barra dice qué está aplicado en vez de esconderlo. Recibe los valores ya
 // interpretados (los mismos que usa el cálculo), no el texto de los inputs.
-export function resumenControles({ personas, presupuesto, estado }) {
-  const partes = [
-    `${personas} ${personas === 1 ? "persona" : "personas"}`,
-    `${String(presupuesto).replace(".", ",")} M COP`,
-  ];
+// La TRM va porque cambia todas las cifras en pesos; se omite mientras vale
+// 0 (antes de que cargue datos.json), para no mostrar "TRM 0".
+export function resumenControles({ personas, trm, presupuesto, estado }) {
+  const partes = [`${personas} ${personas === 1 ? "persona" : "personas"}`];
+  if (trm > 0) partes.push(`TRM ${miles(Math.round(trm))}`);
+  partes.push(`${String(presupuesto).replace(".", ",")} M COP`);
   for (const f of FILTROS) {
     const opcion = f.options.find(o => o.value === estado[f.key]);
     if (opcion) partes.push(`${f.corta}: ${opcion.label}`);
   }
   return partes.join(" · ");
+}
+
+// Separador de miles con punto, como se escriben los pesos en Colombia. A
+// mano y no con toLocaleString: no depende de los datos ICU del entorno.
+function miles(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }

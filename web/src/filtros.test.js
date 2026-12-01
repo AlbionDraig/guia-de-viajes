@@ -45,20 +45,32 @@ describe("defaultState", () => {
 
 describe("resumenControles", () => {
   it("resume personas, presupuesto y la opción activa de cada filtro", () => {
-    expect(resumenControles({ personas: 1, presupuesto: 12, estado: defaultState() })).toBe(
-      "1 persona · 12 M COP · Cifras: Total del grupo · Alerta: 1 y 2 · Trámite: Todos · Gasto: Medio",
+    expect(resumenControles({ personas: 1, trm: 3496, presupuesto: 12, estado: defaultState() })).toBe(
+      "1 persona · TRM 3.496 · 12 M COP · Cifras: Total del grupo · Alerta: 1 y 2 · Trámite: Todos · Gasto: Medio",
     );
   });
 
   it("usa plural y coma decimal", () => {
     const estado = { ...defaultState(), modoCifras: "pp", filtroAlerta: 9 };
-    expect(resumenControles({ personas: 3, presupuesto: 7.5, estado })).toBe(
-      "3 personas · 7,5 M COP · Cifras: Por persona · Alerta: Todo · Trámite: Todos · Gasto: Medio",
+    expect(resumenControles({ personas: 3, trm: 4120.6, presupuesto: 7.5, estado })).toBe(
+      "3 personas · TRM 4.121 · 7,5 M COP · Cifras: Por persona · Alerta: Todo · Trámite: Todos · Gasto: Medio",
+    );
+  });
+
+  it("omite la TRM mientras no ha cargado", () => {
+    const texto = resumenControles({ personas: 1, trm: 0, presupuesto: 12, estado: defaultState() });
+    expect(texto).not.toContain("TRM");
+    expect(texto.startsWith("1 persona · 12 M COP")).toBe(true);
+  });
+
+  it("separa miles también en una TRM de 5 cifras", () => {
+    expect(resumenControles({ personas: 1, trm: 12345, presupuesto: 12, estado: {} })).toBe(
+      "1 persona · TRM 12.345 · 12 M COP",
     );
   });
 
   it("omite un filtro cuyo valor no corresponde a ninguna opción", () => {
     const estado = { ...defaultState(), filtroVisa: "desconocido" };
-    expect(resumenControles({ personas: 2, presupuesto: 12, estado })).not.toContain("Trámite");
+    expect(resumenControles({ personas: 2, trm: 3496, presupuesto: 12, estado })).not.toContain("Trámite");
   });
 });
