@@ -152,3 +152,9 @@ def test_cargar_ciudades_conserva_la_procedencia_del_nivel(tmp_path: Path):
 def test_ciudad_con_clave_desconocida_falla(clave: str):
     with pytest.raises(ValidationError, match="Extra inputs are not permitted"):
         _ciudad(nivel_manual=1, **{clave: "travel.state.gov"})
+
+
+@pytest.mark.parametrize("fuente", ["", "   "])
+def test_fuente_nivel_vacia_falla(fuente: str):
+    with pytest.raises(ValidationError, match="no puede estar vacía"):
+        _ciudad(nivel_manual=1, fuente_nivel=fuente, verificado_nivel="2026-12-01")

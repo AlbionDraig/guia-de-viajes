@@ -37,6 +37,8 @@ class Ciudad(BaseModel):
 
     @model_validator(mode="after")
     def _procedencia_del_nivel(self) -> Self:
+        if self.fuente_nivel is not None and not self.fuente_nivel.strip():
+            raise ValueError(f"{self.id}: fuente_nivel no puede estar vacía")
         tiene_procedencia = self.fuente_nivel is not None or self.verificado_nivel is not None
         if tiene_procedencia and self.nivel_manual is None:
             raise ValueError(f"{self.id}: fuente_nivel/verificado_nivel solo aplican con nivel_manual")
