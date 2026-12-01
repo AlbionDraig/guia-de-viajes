@@ -156,7 +156,7 @@ def main() -> None:
     paises = {c["pais"] for c in ciudades}
     con_iata = sum(1 for c in ciudades if c.get("iata"))
     manuales = [c for c in ciudades if c.get("nivel_manual") is not None]
-    manuales_con_fuente = sum(1 for c in manuales if c.get("fuente_nivel") or c.get("fuente"))
+    manuales_con_fuente = sum(1 for c in manuales if c.get("fuente_nivel"))
     manuales_con_fecha = sum(1 for c in manuales if c.get("verificado_nivel"))
 
     cc = clasificar_fuentes(costos, hoy)
