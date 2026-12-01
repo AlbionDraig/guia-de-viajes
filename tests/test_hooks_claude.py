@@ -317,7 +317,48 @@ def test_comando_ruff_sin_venv_cae_al_path(tmp_path, monkeypatch):
     hook = _formatear()
     monkeypatch.setattr(hook, "RAIZ", tmp_path)
     monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    monkeypatch.setattr(hook.subprocess, "run", lambda cmd, **_k: subprocess.CompletedProcess(cmd, 0))
     assert hook.comando_ruff() == ["ruff"]
+
+
+@pytest.mark.parametrize(
+    "error",
+    [OSError(8, "Exec format error"), subprocess.CalledProcessError(1, "ruff")],
+)
+def test_comando_ruff_del_path_roto_cae_al_modulo(tmp_path, monkeypatch, error):
+    """El ruff del PATH también pasa por `_funciona`: si no responde, se usa `python -m ruff`."""
+    hook = _formatear()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+
+    def run(cmd: list[str], **_k: Any) -> subprocess.CompletedProcess[bytes]:
+        if cmd[0] == "ruff":
+            raise error
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(hook.subprocess, "run", run)
+    assert hook.comando_ruff() == [sys.executable, "-m", "ruff"]
+
+
+def test_comando_ruff_colgado_cae_al_siguiente(tmp_path, monkeypatch):
+    """Un ruff que no responde a `--version` en 5 s se descarta, sin colgar el hook."""
+    hook = _formatear()
+    ruff = tmp_path / ".venv/bin/ruff"
+    ruff.parent.mkdir(parents=True)
+    ruff.touch()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: None)
+    timeouts: list[object] = []
+
+    def run(cmd: list[str], **k: Any) -> subprocess.CompletedProcess[bytes]:
+        timeouts.append(k.get("timeout"))
+        if cmd[0] == str(ruff):
+            raise subprocess.TimeoutExpired(cmd, k["timeout"])
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(hook.subprocess, "run", run)
+    assert hook.comando_ruff() == [sys.executable, "-m", "ruff"]
+    assert timeouts == [5, 5]
 
 
 def test_comando_ruff_sin_ninguno_devuelve_none(tmp_path, monkeypatch):
