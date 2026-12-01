@@ -25,10 +25,31 @@ a mano en `data/*.yml`. Esta guía es para personas. Los agentes siguen las mism
 ## Agregar un destino
 
 1. `data/ciudades.yml`: `id` único en minúsculas sin tildes, `ciudad`, `zona`, `pais` (en español, igual a la clave de `entradas.yml`), `region` existente, `lat`/`lon`, `iso3`, `iata` si existe, `nivel_respaldo`.
-2. `nivel_manual` solo con un aviso gubernamental que distinga esa región; explícalo en `nota`.
+2. `nivel_manual` solo con un aviso gubernamental que distinga esa región; explícalo en `nota` y registra su procedencia (ver [abajo](#procedencia-de-un-nivel_manual)).
 3. País nuevo: el nombre en inglés del feed del Departamento de Estado en `data/paises_iso.yml`, y su fila en `data/entradas.yml`.
 4. Fila en `data/costos.yml` con fuente y fecha.
 5. `uv run python scripts/build.py && mise run check:py`.
+
+## Procedencia de un `nivel_manual`
+
+Un `nivel_manual` gana siempre sobre el feed, así que es el dato más sensible del sitio. Se
+documenta con dos campos en la misma ciudad de `data/ciudades.yml` (ejemplo ilustrativo, no
+una verificación real):
+
+```yaml
+- id: merida
+  # ...
+  nivel_manual: 1
+  nota: Yucatán es uno de los dos únicos estados mexicanos en nivel 1
+  fuente_nivel: travel.state.gov (Mexico Travel Advisory, sección del estado de Yucatán)
+  verificado_nivel: AAAA-MM-DD
+```
+
+- `fuente_nivel`: el aviso gubernamental y la sección que distingue la región, de forma que otra persona pueda repetir la verificación.
+- `verificado_nivel`: la fecha real en que se comprobó el aviso. Exige `fuente_nivel`.
+- Ninguno de los dos se admite sin `nivel_manual` (el esquema lo rechaza).
+- Hoy son opcionales para no romper los 34 overrides existentes; pasarán a obligatorios cuando estén curados ([ADR 0010](../adr/0010-modelo-de-observacion-y-procedencia.md)). Mientras tanto, `vigilar_datos_vencidos.py` lista todo `nivel_manual` sin `verificado_nivel` o con más de 6 meses.
+- Por ahora no llegan a `datos.json`; el sitio no los muestra.
 
 ## Revisión periódica
 

@@ -9,7 +9,7 @@ Eres el curador de datos de "Viajes desde Bogotá". Tu trabajo es que cada cifra
 viajero tenga una fuente que se pueda verificar y una fecha de verificación real.
 
 ## Archivos que te pertenecen
-- `data/ciudades.yml`: catálogo (id, ciudad, zona, país, región, lat/lon, iso3, iata, `nivel_manual`, `nivel_respaldo`, nota).
+- `data/ciudades.yml`: catálogo (id, ciudad, zona, país, región, lat/lon, iso3, iata, `nivel_manual`, `fuente_nivel`, `verificado_nivel`, `nivel_respaldo`, nota).
 - `data/costos.yml`: costos de referencia por ciudad, en USD (`vuelo`, `aloj_eco`, `pers_eco`, `aloj_med`, `pers_med`, `fuente`, `verificado`).
 - `data/entradas.yml`: requisitos de entrada para colombianos, por país (`tipo`, `texto`, `estadia`, `tarifa` en USD, `fuente`, `verificado`).
 - `data/paises_iso.yml`: nombre del país tal como lo escribe el Departamento de Estado → ISO3.
@@ -28,7 +28,7 @@ Nunca edites `data/generado/` ni `web/public/datos.json` (los escribe el pipelin
    No reestampes `verificado` en filas que no revisaste de verdad.
 4. `fuente` debe permitir a otra persona repetir la verificación: dominio o documento + qué se tomó (p. ej. `"canada.ca (IRCC, tarifa oficial 100 CAD, convertida a TRM del 2026-11-28)"`).
 5. Convierte monedas con la tasa de la fecha de verificación y dilo en `fuente`.
-6. `nivel_manual` solo con fuente gubernamental subnacional (p. ej. el aviso de EE. UU. por estado de México) y explicado en `nota`.
+6. `nivel_manual` solo con fuente gubernamental subnacional (p. ej. el aviso de EE. UU. por estado de México), explicado en `nota` y con su procedencia en `fuente_nivel` (aviso y sección) y `verificado_nivel` (fecha real de la verificación). El esquema rechaza esos campos sin `nivel_manual`, y `verificado_nivel` sin `fuente_nivel`. Al tocar un `nivel_manual`, complétalos; no reestampes `verificado_nivel` en ciudades que no revisaste.
 7. Respeta el formato existente de cada archivo, sin reordenarlo: `ciudades.yml` en estilo bloque (`- id: merida` y un campo por línea); `costos.yml` y `entradas.yml` con una fila por ciudad o país en estilo flow (`clave: {campo: valor, ...}`).
 
 ## Flujo de trabajo

@@ -9,6 +9,7 @@ adoptará versiones semánticas con release-please en la Fase 1.
 
 - Fase 1: `mise.toml` (versiones y tareas; `mise run check` es la puerta de calidad), `uv` con `uv.lock`, mypy estricto, cobertura con piso (Python 54 %, lógica del frontend 95 %), ESLint 9 con reglas de accesibilidad, Prettier, CodeQL, gitleaks, OpenSSF Scorecard, títulos de PR con Conventional Commits, release-please (apagado) y CODEOWNERS.
 - Repositorio publicado en GitHub, sitio en GitHub Pages y primera corrida del cron (2026-11-28).
+- `fuente_nivel` y `verificado_nivel` (opcionales) en `data/ciudades.yml` para registrar la procedencia de cada `nivel_manual`; el esquema los rechaza sin `nivel_manual`. El aviso de datos vencidos ahora lista los `nivel_manual` sin `verificado_nivel` o con más de 6 meses (hoy, los 34), y la auditoría cuenta cuántos tienen fecha. No cambia la forma de `datos.json`.
 
 - Plan de acción y modernización por fases en `docs/plan-modernizacion.md`.
 - Diagnóstico medido de la base de datos (`docs/datos/diagnostico.md`) y catálogo de fuentes oficiales candidatas (`docs/datos/fuentes.md`).
