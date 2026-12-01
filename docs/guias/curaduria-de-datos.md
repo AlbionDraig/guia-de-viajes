@@ -33,8 +33,8 @@ a mano en `data/*.yml`. Esta guía es para personas. Los agentes siguen las mism
 ## Revisión periódica
 
 ```bash
-python scripts/vigilar_datos_vencidos.py         # vencidos por fecha (> 6 meses)
-python .claude/skills/auditar-datos/auditar.py   # incluye filas sin fuente con fecha estampada
+uv run python scripts/vigilar_datos_vencidos.py  # vencidos por fecha (> 6 meses)
+mise run auditar                                 # incluye filas sin fuente con fecha estampada
 ```
 
 Revisa por muestras de 10–20 filas, estratificadas por región (el método está descrito en el

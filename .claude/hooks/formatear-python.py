@@ -26,14 +26,35 @@ from _comun import RAIZ, avisar, como_posix, fallar, leer_evento, rutas_tocadas 
 IGNORAR = "F401,I"
 
 
+def ruff_del_proyecto() -> Path | None:
+    """El ruff del .venv de uv: la versión que fija uv.lock, la misma que usa el CI."""
+    for rel in (".venv/Scripts/ruff.exe", ".venv/bin/ruff"):
+        p = RAIZ / rel
+        if p.exists():
+            return p
+    return None
+
+
+def _funciona(cmd: list[str]) -> bool:
+    # OSError cubre el binario ausente y el que no se puede ejecutar (p. ej. un .venv
+    # creado en otro sistema operativo).
+    try:
+        subprocess.run([*cmd, "--version"], capture_output=True, check=True)
+    except (subprocess.CalledProcessError, OSError):
+        return False
+    return True
+
+
 def comando_ruff() -> list[str] | None:
+    # Primero el del proyecto: un ruff global (PATH o `python -m ruff`) puede ser de
+    # otra versión y reportar reglas distintas a las del CI.
+    propio = ruff_del_proyecto()
+    if propio is not None and _funciona([str(propio)]):
+        return [str(propio)]
     if shutil.which("ruff"):
         return ["ruff"]
-    try:
-        subprocess.run([sys.executable, "-m", "ruff", "--version"], capture_output=True, check=True)
-        return [sys.executable, "-m", "ruff"]
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return None
+    modulo = [sys.executable, "-m", "ruff"]
+    return modulo if _funciona(modulo) else None
 
 
 def main() -> None:
@@ -43,8 +64,8 @@ def main() -> None:
     ruff = comando_ruff()
     if ruff is None:
         avisar(
-            "[formatear-python] ruff no está instalado; se omite el lint. "
-            "Corre `mise run instalar` (o `uv sync`)."
+            "[formatear-python] ruff no está instalado (ni en .venv ni en el PATH); "
+            "se omite el lint. Corre `mise run instalar` (o `uv sync`)."
         )
         return
     for ruta in rutas:

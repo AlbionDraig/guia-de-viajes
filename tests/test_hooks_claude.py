@@ -21,8 +21,8 @@ HOOKS = RAIZ / ".claude" / "hooks"
 
 def correr(hook: Path, evento: dict[str, Any] | str, *flags: str) -> subprocess.CompletedProcess[str]:
     entrada = evento if isinstance(evento, str) else json.dumps(evento)
-    # Sin `encoding`: el hook usa la codificación por defecto del sistema, igual que al
-    # correr dentro de Claude Code; los mensajes que se comparan son ASCII.
+    # Sin `encoding`: se decodifica con la del sistema. El hook fuerza UTF-8 en su salida
+    # (_comun.py); los mensajes que se comparan son ASCII, así que coinciden igual.
     return subprocess.run(
         [sys.executable, *flags, str(hook)], input=entrada, capture_output=True, text=True, errors="replace"
     )
@@ -82,15 +82,39 @@ def test_deja_editar_archivos_fuente(ruta):
         "rm -rf web/dist",
         "python -c \"open('data/generado/trm.json','w').write('x')\"",
         "ls && echo x >> data/generado/trm.json",
+        # Un `#` entre comillas no es comentario: la redirección sigue ahí.
+        'echo "a # b" > data/generado/trm.json',
+        "echo 'a # b' > data/generado/trm.json",
+        'echo "a; # b" > data/generado/trm.json',
+        "echo x > data/generado/trm.json  # comentario al final",
+        "# solo un comentario\necho x > data/generado/trm.json",
+        # Una comilla que el escáner ve abierta no puede colar una escritura detrás de un `git`.
+        "cat <<'EOF' | wc -l\ngit isn't\nEOF\necho x > data/generado/a.json",
+        'git commit -m "wip"\ngit log --format=\'%h" && echo x > data/generado/a.json',
+        # `|` y `&` sueltos separan comandos: lo que va detrás de un `git` no queda exento.
+        "git status | tee web/public/datos.json",
+        "git status & echo x > data/generado/a.json",
+        # Redirecciones con `&` y `|` que no son separadores.
+        "python scripts/build.py &> data/generado/a.json",
+        "echo x >| data/generado/a.json",
+        "echo x 2>&1 > data/generado/a.json",
     ],
 )
 def test_bloquea_comandos_que_escriben_generados(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 2, cmd
 
 
-def test_bloquea_powershell_que_escribe_generados():
-    r = correr(PROTEGER, comando("Set-Content web/public/datos.json '{}'", tool="PowerShell"))
-    assert r.returncode == 2
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "Set-Content web/public/datos.json '{}'",
+        # En PowerShell `\` es separador de ruta, no escape: `"C:\repo\"` cierra la comilla.
+        "git -C \"C:\\repo\\\" status; Set-Content web/public/datos.json 'x'",
+    ],
+)
+def test_bloquea_powershell_que_escribe_generados(cmd):
+    r = correr(PROTEGER, comando(cmd, tool="PowerShell"))
+    assert r.returncode == 2, cmd
 
 
 @pytest.mark.parametrize(
@@ -108,10 +132,25 @@ def test_bloquea_powershell_que_escribe_generados():
         "uv run python scripts/build.py   # -> web/public/datos.json",
         "echo 'build.py => web/public/datos.json'",
         "echo 'docs: corre docker compose run --rm pipeline para regenerar web/public/datos.json'",
+        "ls  # echo x > data/generado/trm.json",
+        "grep -r trm data/generado/",
+        "cat web/public/datos.json | jq .",
+        'git commit -m "regenera web/public/datos.json; rm viejo"',
+        "python scripts/build.py > salida.txt 2>&1",
+        "git log -- data/generado/ | head -5",
     ],
 )
 def test_deja_pasar_comandos_legitimos(cmd):
     assert correr(PROTEGER, comando(cmd)).returncode == 0, cmd
+
+
+def test_segmentos_corta_en_separadores_y_no_en_redirecciones():
+    spec = importlib.util.spec_from_file_location("proteger_generados", PROTEGER)
+    assert spec is not None and spec.loader is not None
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    textos = [s.texto.strip() for s in hook.segmentos("a 2>&1 | b &> f & c >| g && d || e; 'x | y'")]
+    assert textos == ["a 2>&1", "b &> f", "c >| g", "d", "e", "'x | y'"]
 
 
 @pytest.mark.parametrize("entrada", ["", "no es json", "{}"])
@@ -178,6 +217,70 @@ def test_validar_datos_sin_dependencias_usa_el_python_de_venv():
     r = correr(HOOKS / "validar-datos.py", editar("data/ciudades.yml"), "-S")
     assert r.returncode == 0, r.stderr
     assert r.stdout == ""  # validó con .venv: ni error ni aviso
+
+
+# ---------------------------------------------------------------- formatear-python
+
+
+def _formatear() -> ModuleType:
+    ruta = HOOKS / "formatear-python.py"
+    spec = importlib.util.spec_from_file_location("formatear_python", ruta)
+    assert spec is not None and spec.loader is not None
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+@pytest.mark.parametrize("rel", [".venv/Scripts/ruff.exe", ".venv/bin/ruff"])
+def test_comando_ruff_prefiere_el_de_venv(tmp_path, monkeypatch, rel):
+    hook = _formatear()
+    ruff = tmp_path / rel
+    ruff.parent.mkdir(parents=True)
+    ruff.touch()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    # Aunque haya otro ruff en el PATH, gana el del proyecto (si responde a --version).
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    monkeypatch.setattr(hook.subprocess, "run", lambda cmd, **_k: subprocess.CompletedProcess(cmd, 0))
+    assert hook.comando_ruff() == [str(ruff)]
+
+
+@pytest.mark.parametrize("hay_path", [True, False])
+def test_comando_ruff_de_venv_inejecutable_cae_al_siguiente(tmp_path, monkeypatch, hay_path):
+    """Un .venv de otro sistema operativo: el binario existe pero lanza OSError."""
+    hook = _formatear()
+    ruff = tmp_path / ".venv/bin/ruff"
+    ruff.parent.mkdir(parents=True)
+    ruff.touch()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff" if hay_path else None)
+
+    def run(cmd: list[str], **_k: Any) -> subprocess.CompletedProcess[bytes]:
+        if cmd[0] == str(ruff):
+            raise OSError(8, "Exec format error")
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(hook.subprocess, "run", run)
+    esperado = ["ruff"] if hay_path else [sys.executable, "-m", "ruff"]
+    assert hook.comando_ruff() == esperado
+
+
+def test_comando_ruff_sin_venv_cae_al_path(tmp_path, monkeypatch):
+    hook = _formatear()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: "/usr/bin/ruff")
+    assert hook.comando_ruff() == ["ruff"]
+
+
+def test_comando_ruff_sin_ninguno_devuelve_none(tmp_path, monkeypatch):
+    hook = _formatear()
+    monkeypatch.setattr(hook, "RAIZ", tmp_path)
+    monkeypatch.setattr(hook.shutil, "which", lambda _: None)
+
+    def sin_ruff(*_a: Any, **_k: Any) -> None:
+        raise FileNotFoundError
+
+    monkeypatch.setattr(hook.subprocess, "run", sin_ruff)
+    assert hook.comando_ruff() is None
 
 
 # ---------------------------------------------------------------- auditoría de datos

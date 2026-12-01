@@ -37,7 +37,7 @@ Barreras que se aplican aunque el modelo "se olvide" de una regla. Están probad
 
 | Hook | Evento | Efecto |
 |---|---|---|
-| `proteger-generados.py` | antes de editar o de correr un comando | bloquea `data/generado/**`, `web/public/datos.json` y `web/dist/**`. En Edit/Write es exacto; en Bash/PowerShell es heurístico (ruta generada + operación de escritura en el mismo comando). No ve escrituras indirectas dentro de un script, por eso `python scripts/build.py` sigue funcionando |
+| `proteger-generados.py` | antes de editar o de correr un comando | bloquea `data/generado/**`, `web/public/datos.json` y `web/dist/**`. En Edit/Write es exacto; en Bash/PowerShell es heurístico (ruta generada + operación de escritura en el mismo comando). No ve escrituras indirectas dentro de un script, por eso `uv run python scripts/build.py` sigue funcionando |
 | `validar-datos.py` | después de editar `data/*.yml` | valida con `scripts/esquema.py`; si falla, le devuelve el error al agente |
 | `formatear-python.py` | después de editar un `.py` | `ruff check` sin modificar el archivo; reporta los problemas (ignora F401 e I, que son transitorios en una edición a medias) |
 
@@ -56,7 +56,7 @@ echo '{"tool_input":{"file_path":"web/public/datos.json"}}' | python .claude/hoo
 ## Configuración personal
 
 `.claude/settings.json` es compartido (permisos de solo lectura y tests, hooks). A propósito no
-pre-aprueba `python scripts/build.py` ni `docker compose run --rm pipeline`: reescriben
+pre-aprueba `uv run python scripts/build.py` ni `docker compose run --rm pipeline`: reescriben
 `web/public/datos.json` y conviene que la persona lo autorice cada vez.
 `.claude/settings.local.json` es personal y está en `.gitignore`.
 

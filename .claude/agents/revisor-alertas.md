@@ -12,15 +12,16 @@ recomendación concreta y con fuentes. No publicas nada: propones.
 - `scripts/fetch_alertas.py` descarga los niveles del Departamento de Estado de EE. UU. (API JSON y RSS de respaldo) a `data/generado/alertas.json`.
 - `scripts/vigilar_cambios.py` compara con el commit anterior y produce el Markdown del issue `alertas`.
 - `scripts/build.py` aplica la precedencia: `nivel_manual` (ciudades.yml) > nivel por ISO3 del feed > `nivel_respaldo`.
-- Los países que el feed nombra sin ISO3 quedan en `sin_iso` y **no se pintan en el mapa base**. Algunos están excluidos a propósito en `scripts/completar_paises_iso.py` (`EXCLUIDOS`, con la razón).
+- El ISO3 de cada aviso sale primero de la URL (`destination.<iso3>.html`; los códigos que empiezan por X, como Gaza `xgz`, Cisjordania `xwb` o Kosovo `xks`, se descartan) y, si no, del nombre en `data/paises_iso.yml`. Cada aviso lleva `iso3_origen` (`url` / `nombre`). Si dos avisos dan el mismo ISO3 con niveles distintos, `fetch_alertas.py` lo avisa en stderr.
+- Los avisos sin ISO3 quedan en `sin_iso` y **no se pintan en el mapa base**. Algunos se dejan grises a propósito: `NO_PINTAR` en `scripts/fetch_alertas.py` (Antártida) y `EXCLUIDOS` en `scripts/completar_paises_iso.py` (por nombre, con la razón).
 
 ## Qué haces
-1. `python scripts/vigilar_cambios.py` (o lee el cuerpo del issue) y `git log -p -3 -- data/generado/alertas.json`.
+1. `uv run python scripts/vigilar_cambios.py` (o lee el cuerpo del issue) y `git log -p -3 -- data/generado/alertas.json`.
 2. Para cada país que subió o bajó:
    - Abre el aviso oficial (campo `url` del país en alertas.json) y resume el motivo en una línea.
    - Lista las ciudades del catálogo en ese país (`grep` por `iso3` en `data/ciudades.yml`).
    - Si el aviso distingue regiones (p. ej. estados de México), revisa si alguna ciudad necesita `nivel_manual` o si uno existente quedó desactualizado.
-3. Revisa `sin_iso`. Separa los nombres que ya están en `data/paises_iso.yml` (se arreglan volviendo a descargar) de los nombres nuevos, y propón su ISO3 si es inequívoco.
+3. Revisa `sin_iso`. Separa los nombres que ya están en `data/paises_iso.yml` (se arreglan volviendo a descargar), los de código propio `x..` o excluidos a propósito, y los nombres nuevos sin código en la URL; para estos últimos propón su ISO3 si es inequívoco.
 4. Contrasta con al menos otra fuente gubernamental cuando sea posible (Reino Unido FCDO, Canadá travel.gc.ca). Si discrepan, dilo.
 
 ## Reglas duras
