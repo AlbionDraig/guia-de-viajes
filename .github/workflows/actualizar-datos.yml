@@ -27,6 +27,7 @@ jobs:
       - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
 
       - name: Construir imagen del pipeline
+        id: imagen
         run: docker build -t viajes-pipeline .
 
       # Cada fuente va por separado: si una se cae, las demás siguen.
@@ -169,6 +170,7 @@ jobs:
         # Por env, no interpolando ${{ }} dentro del script.
         env:
           ESTADO_JOB: ${{ job.status }}
+          IMAGEN: ${{ steps.imagen.outcome }}
           FETCH_ALERTAS: ${{ steps.fetch_alertas.outcome }}
           FETCH_TRM: ${{ steps.fetch_trm.outcome }}
           FETCH_VUELOS: ${{ steps.fetch_vuelos.outcome }}
@@ -180,16 +182,20 @@ jobs:
             const fecha = new Date().toISOString().slice(0,10);
             const log = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             // Los fetch_* y vigilar_* fallidos no tumban el job
-            // (continue-on-error): la corrida puede quedar en verde con el
-            // sitio publicado, así que el issue tiene que decir qué pasos
-            // fallaron o nadie los encuentra en el log.
+            // (continue-on-error): la corrida puede quedar en verde, así que
+            // el issue tiene que decir qué pasos fallaron o nadie los
+            // encuentra en el log. Este paso corre en `actualizar`, antes de
+            // `publicar`: no puede afirmar que el sitio ya se publicó.
             const fallidos = (pasos) => pasos
               .filter(([, outcome]) => outcome === 'failure')
               .map(([nombre]) => `"${nombre}"`);
             const lista = (nombres) => nombres.length > 1
               ? `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`
               : nombres[0];
-            const fetches = fallidos([
+            // Sin imagen, todos los pasos del contenedor (fetch_* y build.py)
+            // fallan con ella: se nombra la causa y no se listan los fetch.
+            const imagenFallo = process.env.IMAGEN === 'failure';
+            const fetches = imagenFallo ? [] : fallidos([
               ['Alertas de viaje', process.env.FETCH_ALERTAS],
               ['TRM', process.env.FETCH_TRM],
               ['Precios de vuelo', process.env.FETCH_VUELOS],
@@ -202,17 +208,21 @@ jobs:
             const jobFallo = process.env.ESTADO_JOB === 'failure';
             const partes = [];
             if (jobFallo) {
-              partes.push(process.env.BUILD === 'failure'
-                ? `La corrida del ${fecha} falló en "Construir datos.json": el sitio no se republicó y sigue con el datos.json anterior.`
-                : `La corrida del ${fecha} falló: el sitio no se republicó.`);
+              if (imagenFallo) {
+                partes.push(`La corrida del ${fecha} falló en "Construir imagen del pipeline": no corrió ninguna descarga ni build.py, y el sitio no se republica (sigue con el datos.json anterior).`);
+              } else if (process.env.BUILD === 'failure') {
+                partes.push(`La corrida del ${fecha} falló en "Construir datos.json": el sitio no se republica y sigue con el datos.json anterior.`);
+              } else {
+                partes.push(`La corrida del ${fecha} falló: el sitio no se republica.`);
+              }
             }
             if (pasos.length) {
               const sujeto = pasos.length > 1 ? `Los pasos ${lista(pasos)} fallaron` : `El paso ${pasos[0]} falló`;
               partes.push(jobFallo ? `${sujeto}.` : `${sujeto} el ${fecha}.`);
               if (!jobFallo) {
                 partes.push(fetches.length
-                  ? `La corrida sigue en verde y el sitio se publicó con el último dato bueno de ${lista(fetches)}.`
-                  : 'La corrida sigue en verde y el sitio se publicó igual.');
+                  ? `El job de publicación corre igual, con el último dato bueno de ${lista(fetches)}; si la publicación falla, verás esa corrida en rojo.`
+                  : 'El job de publicación corre igual; si la publicación falla, verás esa corrida en rojo.');
               }
             }
             const cuerpo = `${partes.join(' ')} Revisa el log: ${log}`;
