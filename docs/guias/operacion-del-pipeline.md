@@ -31,9 +31,17 @@ Skill: `/depurar-pipeline`.
    docker compose run --rm pipeline scripts/build.py
    ```
 3. Si la fuente está caída, no hay nada que arreglar: el sitio sigue con el último dato bueno.
-4. Si cambió el formato de la fuente: primero un test en `tests/test_fetch_*.py` que reproduzca la respuesta nueva, después el arreglo.
-5. Nunca editar `data/generado/*.json` a mano para destrabar el cron.
-6. Si el issue dice que falló un paso "Detectar …" (`vigilar_*.py`) y la corrida está en verde, no es una contradicción: esos pasos tienen `continue-on-error` para no frenar la publicación. Buscar el paso con el aviso amarillo en el log y reproducir con `uv run python scripts/vigilar_cambios.py` o `scripts/vigilar_datos_vencidos.py`.
+   Los pasos de descarga ("Alertas de viaje", "TRM", "Precios de vuelo") tienen
+   `continue-on-error`: si uno falla, la corrida queda en verde, el sitio se publica con el último
+   dato bueno de esa fuente y el issue dice qué paso falló. Buscar el paso con el aviso amarillo
+   en el log.
+4. Si falla "Construir datos.json" (`build.py`), en cambio, la corrida queda en rojo y el sitio
+   **no** se republica: `datos.json` no se regeneró y el publicado sigue siendo el del commit
+   anterior, que es válido. "Guardar cambios" sí commitea lo que hayan descargado los fetch, así
+   que la siguiente corrida verde lo publica.
+5. Si cambió el formato de la fuente: primero un test en `tests/test_fetch_*.py` que reproduzca la respuesta nueva, después el arreglo.
+6. Nunca editar `data/generado/*.json` a mano para destrabar el cron.
+7. Si el issue dice que falló un paso "Detectar …" (`vigilar_*.py`) y la corrida está en verde, no es una contradicción: esos pasos tienen `continue-on-error` para no frenar la publicación, igual que las descargas. Buscar el paso con el aviso amarillo en el log y reproducir con `uv run python scripts/vigilar_cambios.py` o `scripts/vigilar_datos_vencidos.py`.
 
 ## Frescura
 
