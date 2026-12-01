@@ -95,7 +95,7 @@ Hallazgo para la Fase 2: el feed del Departamento de Estado renombró países ("
 ### Fase 2 · Base de datos y pipeline (prioritaria)
 
 1. **Honestidad inmediata:**
-   - `verificado: null` en las 162 filas de costos sin fuente, para que el vigilante las marque.
+   - ~~`verificado: null` en las 162 filas de costos sin fuente, para que el vigilante las marque~~. Hecho (2026-12-01): las 162 filas pasan a `verificado: null` con la fuente uniforme "sin fuente puntual: estimado heredado del catálogo original, pendiente de verificar"; `vigilar_datos_vencidos.py` las lista y la auditoría marca 0 fechas sin respaldo. `test_esquema.py` exige que `verificado` sea nulo si y solo si la fuente empieza por "sin fuente".
    - `fuente_nivel`/`verificado_nivel` obligatorios con `nivel_manual` (34 ciudades).
    - ~~Derivar el ISO3 de la URL de cada aviso (`destination.<iso3>.html`) en vez del nombre~~. Hecho: la URL tiene prioridad y el nombre queda de respaldo (`iso3_origen`); recuperó 9 países (203 → 212 avisos con ISO3). Pendiente: diseñar la cobertura de Gaza (`xgz`), Cisjordania (`xwb`) y Kosovo (`xks`), que usan códigos propios, y de French West Indies (agregado de varios territorios).
    - Poblar `fecha` de cada alerta (hoy vacía en el 100 %).
