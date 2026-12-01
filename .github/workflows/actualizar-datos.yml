@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 2       # se necesita el commit anterior para detectar cambios
 
       # uv y Python para los scripts que corren fuera del contenedor (vigilar_*).
-      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
 
       - name: Construir imagen del pipeline
         run: docker build -t viajes-pipeline .
@@ -210,7 +210,7 @@ jobs:
         with:
           ref: main            # toma el commit que acaba de hacer el job anterior
           persist-credentials: false
-      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
       - name: Instalar dependencias
         working-directory: web
         run: npm ci
