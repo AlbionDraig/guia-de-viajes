@@ -109,8 +109,14 @@ jobs:
             git push
           fi
 
+      # Los dos avisos llevan !cancelled(): un `if:` sin función de estado
+      # recibe success() implícito y se salta si el job ya falló (p. ej.
+      # build.py), pero "Guardar cambios" commitea alertas.json igual. Sin
+      # esto, el cambio de nivel quedaría en HEAD y vigilar_cambios.py no lo
+      # vería nunca más. No es always(): una corrida cancelada puede dejar
+      # cambios.md a medio escribir y no debe abrir issues.
       - name: Avisar si cambió algún nivel de alerta
-        if: hashFiles('cambios.md') != '' && env.sin_cambios != 'true'
+        if: ${{ !cancelled() && hashFiles('cambios.md') != '' && env.sin_cambios != 'true' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -126,7 +132,7 @@ jobs:
             });
 
       - name: Avisar si hay datos manuales vencidos
-        if: hashFiles('vencidos.md') != ''
+        if: ${{ !cancelled() && hashFiles('vencidos.md') != '' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |

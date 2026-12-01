@@ -116,6 +116,17 @@ def test_cargar_json_con_forma_invalida_cae_al_respaldo(tmp_path, monkeypatch, c
     assert "no tiene la forma esperada" in capsys.readouterr().out
 
 
+def test_cargar_json_truncado_cae_al_respaldo(tmp_path, monkeypatch, capsys):
+    # Un archivo cortado a mitad (escritura interrumpida) no debe tumbar el
+    # build: degrada al respaldo como un archivo ausente, con o sin modelo.
+    monkeypatch.setattr(build, "GEN", tmp_path)
+    (tmp_path / "trm.json").write_text('{"trm": 4100.5, "vigencia_de', encoding="utf-8")
+    respaldo = {"trm": 3144.0, "vigencia_desde": "respaldo"}
+    assert build.cargar("trm.json", respaldo, modelo=build._TrmDoc) == respaldo
+    assert build.cargar("trm.json", respaldo) == respaldo
+    assert "no es JSON válido" in capsys.readouterr().out
+
+
 def test_paises_iso_real_cubre_la_mayoria_del_feed():
     # Red de seguridad contra una regresión silenciosa: antes de completar
     # data/paises_iso.yml (ver scripts/completar_paises_iso.py), solo 79 de

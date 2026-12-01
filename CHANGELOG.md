@@ -35,6 +35,8 @@ adoptará versiones semánticas con release-please en la Fase 1.
 - Una descarga caída (`fetch_*.py`) en el cron ya no impide publicar el sitio: antes el job quedaba en failure, los datos nuevos se commiteaban a `main` y el sitio no se republicaba hasta el día siguiente. Ahora se publica con el último dato bueno de esa fuente y el issue `pipeline-fallido` lista qué pasos fallaron. Si falla `build.py`, el job sigue fallando y no se publica.
 - Hooks: salida en UTF-8 (los acentos llegaban como "�"), `validar-datos` usa el `.venv` del proyecto, y el hook de shell ya no confunde flechas `->` o comentarios con redirecciones.
 - Documentación: el servicio de Docker Compose que sirve `web/dist/` se llama `prd`, no `sitio`; el de recarga en caliente es `dev`.
+- Cron: los avisos de cambio de alerta y de datos vencidos se abren aunque un paso anterior haya fallado; antes, un fallo de `build.py` commiteaba el `alertas.json` nuevo sin abrir el issue `alertas` y el cambio se perdía.
+- `guardar_json` escribe de forma atómica (temporal + `os.replace`): un proceso interrumpido ya no deja un JSON truncado en `data/generado/`, y `build.py` cae al respaldo si encuentra uno.
 
 ## Commit inicial · 2026-10-03 (`0c3fbca`, sin versión)
 
