@@ -86,10 +86,14 @@ Cada ciudad lleva `nivel_origen` (`manual` / `state_dept` / `respaldo`). Lo mism
 con `vuelo_origen` (`amadeus` / `curado`).
 
 `datos.json` también trae `niveles_pais`, el mapa ISO3 → nivel de todos los países del feed (no
-solo los que tienen ciudad), que pinta el mapa base en `Mapa.jsx`. La cobertura depende de que
-`data/paises_iso.yml` (nombre del feed → ISO3) esté al día. Corre
-`scripts/completar_paises_iso.py` cuando `alertas.json` reporte nombres nuevos en `sin_iso`.
-Algunos territorios se excluyen a propósito (`EXCLUIDOS` en ese script, con la razón).
+solo los que tienen ciudad), que pinta el mapa base en `Mapa.jsx`. `fetch_alertas.py` resuelve
+el ISO3 de cada aviso primero desde la URL (`destination.<iso3>.html`), lo que lo hace inmune a los
+renombres del feed; descarta los códigos propios que empiezan por X (Gaza, Cisjordania, Kosovo,
+Saba y San Eustaquio). Si la URL no trae código válido, usa el nombre con `data/paises_iso.yml`
+como respaldo. Cada aviso registra `iso3_origen` (`url` / `nombre`). `NO_PINTAR` en
+`fetch_alertas.py` deja grises a propósito ISO3 válidos (hoy solo la Antártida). Corre
+`scripts/completar_paises_iso.py` cuando `alertas.json` reporte nombres nuevos en `sin_iso` que no
+traen código en la URL; las exclusiones por nombre están en `EXCLUIDOS` de ese script, con la razón.
 
 ### Flujo de datos
 
@@ -127,7 +131,7 @@ versión anterior sin build: el *frontend* tiene build; el *pipeline* no.
 - `.github/workflows/ci.yml`: en cada PR y push a `main`, cuatro jobs en paralelo: `validar` (`mise run check:py` + `check:audit` + build en seco), `web` (`mise run check:web`), `imagen` (construye la imagen del cron) y `secretos` (gitleaks). Además: `codeql.yml` (Python, JS y Actions), `scorecard.yml` (OpenSSF), `pr.yml` (título del PR con Conventional Commits) y `release-please.yml` (apagado hasta habilitarlo; ver el workflow).
 - Todas las actions están fijadas por SHA, con la versión en comentario, y cada job declara sus permisos mínimos.
 - `.github/workflows/actualizar-datos.yml`: cron diario (06:00 Colombia). El job `actualizar` corre cada `fetch_*.py` y `build.py` en la misma imagen Docker que en local, commitea a `main` con identidad de bot y abre issues `pipeline-fallido`, `alertas` o `datos-vencidos` según el caso. El job `publicar` hace `npm ci` + `npm run build` en `web/` y publica `web/dist/` en Pages.
-- La imagen base de Docker y `node:24-slim` están fijadas por digest. Dependabot agrupa las actualizaciones menores, mantiene `react` y `react-dom` juntos y espera 14 días antes de proponer una versión nueva.
+- La imagen base de Docker y `node:24-slim` están fijadas por digest. Dependabot revisa una vez al mes (las de seguridad no esperan), agrupa las menores, mantiene juntos `react`+`react-dom` y `vitest`+`@vitest/*` (por separado `npm ci` falla), espera 14 días antes de proponer una versión nueva e ignora ESLint 10 mientras `eslint-plugin-jsx-a11y` no lo soporte.
 - El repositorio está en `github.com/AlbionDraig/guia-de-viajes` y el sitio se publica en `albiondraig.github.io/guia-de-viajes/`.
 
 ### Tests (`tests/`)
