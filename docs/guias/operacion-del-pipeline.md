@@ -33,6 +33,7 @@ Skill: `/depurar-pipeline`.
 3. Si la fuente está caída, no hay nada que arreglar: el sitio sigue con el último dato bueno.
 4. Si cambió el formato de la fuente: primero un test en `tests/test_fetch_*.py` que reproduzca la respuesta nueva, después el arreglo.
 5. Nunca editar `data/generado/*.json` a mano para destrabar el cron.
+6. Si el issue dice que falló un paso "Detectar …" (`vigilar_*.py`) y la corrida está en verde, no es una contradicción: esos pasos tienen `continue-on-error` para no frenar la publicación. Buscar el paso con el aviso amarillo en el log y reproducir con `uv run python scripts/vigilar_cambios.py` o `scripts/vigilar_datos_vencidos.py`.
 
 ## Frescura
 
