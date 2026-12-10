@@ -1,9 +1,13 @@
 {
- "actualizado": "2026-12-09T11:06:51+00:00",
- "trm": 3490.52,
- "vigencia_desde": "2026-12-08",
- "vigencia_hasta": "2026-12-09",
+ "actualizado": "2026-12-10T11:07:11+00:00",
+ "trm": 3486.37,
+ "vigencia_desde": "2026-12-10",
+ "vigencia_hasta": "2026-12-10",
  "serie": [
+  {
+   "fecha": "2026-12-10",
+   "valor": 3486.37
+  },
   {
    "fecha": "2026-12-08",
    "valor": 3490.52
