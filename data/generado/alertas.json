@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-10T11:07:10+00:00",
- "fuente": "rss",
+ "actualizado": "2026-12-11T11:07:06+00:00",
+ "fuente": "cadataapi",
  "total": 218,
  "sin_iso": [
   "Antarctica",
@@ -14,7 +14,7 @@
   {
    "pais": "Afghanistan",
    "nivel": 4,
-   "fecha": "Tue, 24 Nov 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
    "iso3": "AFG",
    "iso3_origen": "url"
@@ -22,7 +22,7 @@
   {
    "pais": "Albania",
    "nivel": 2,
-   "fecha": "Wed, 26 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.alb.html",
    "iso3": "ALB",
    "iso3_origen": "url"
@@ -30,7 +30,7 @@
   {
    "pais": "Algeria",
    "nivel": 2,
-   "fecha": "Tue, 25 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dza.html",
    "iso3": "DZA",
    "iso3_origen": "url"
@@ -38,7 +38,7 @@
   {
    "pais": "Andorra",
    "nivel": 1,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.and.html",
    "iso3": "AND",
    "iso3_origen": "url"
@@ -46,7 +46,7 @@
   {
    "pais": "Angola",
    "nivel": 2,
-   "fecha": "Thu, 05 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ago.html",
    "iso3": "AGO",
    "iso3_origen": "url"
@@ -54,7 +54,7 @@
   {
    "pais": "Anguilla",
    "nivel": 1,
-   "fecha": "Fri, 22 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aia.html",
    "iso3": "AIA",
    "iso3_origen": "url"
@@ -62,7 +62,7 @@
   {
    "pais": "Antarctica",
    "nivel": 2,
-   "fecha": "Tue, 23 Sep 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ata.html",
    "iso3": null,
    "iso3_origen": null
@@ -70,7 +70,7 @@
   {
    "pais": "Antigua and Barbuda",
    "nivel": 1,
-   "fecha": "Wed, 02 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.atg.html",
    "iso3": "ATG",
    "iso3_origen": "url"
@@ -78,7 +78,7 @@
   {
    "pais": "Argentina",
    "nivel": 1,
-   "fecha": "Fri, 10 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.arg.html",
    "iso3": "ARG",
    "iso3_origen": "url"
@@ -86,7 +86,7 @@
   {
    "pais": "Armenia",
    "nivel": 2,
-   "fecha": "Fri, 05 Sep 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.arm.html",
    "iso3": "ARM",
    "iso3_origen": "url"
@@ -94,7 +94,7 @@
   {
    "pais": "Aruba",
    "nivel": 1,
-   "fecha": "Thu, 20 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.abw.html",
    "iso3": "ABW",
    "iso3_origen": "url"
@@ -102,7 +102,7 @@
   {
    "pais": "Australia",
    "nivel": 1,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aus.html",
    "iso3": "AUS",
    "iso3_origen": "url"
@@ -110,7 +110,7 @@
   {
    "pais": "Austria",
    "nivel": 1,
-   "fecha": "Fri, 21 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aut.html",
    "iso3": "AUT",
    "iso3_origen": "url"
@@ -118,7 +118,7 @@
   {
    "pais": "Azerbaijan",
    "nivel": 3,
-   "fecha": "Tue, 28 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aze.html",
    "iso3": "AZE",
    "iso3_origen": "url"
@@ -126,7 +126,7 @@
   {
    "pais": "Bahrain",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhr.html",
    "iso3": "BHR",
    "iso3_origen": "url"
@@ -134,7 +134,7 @@
   {
    "pais": "Bangladesh",
    "nivel": 2,
-   "fecha": "Thu, 30 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bgd.html",
    "iso3": "BGD",
    "iso3_origen": "url"
@@ -142,7 +142,7 @@
   {
    "pais": "Barbados",
    "nivel": 1,
-   "fecha": "Fri, 10 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html",
    "iso3": "BRB",
    "iso3_origen": "url"
@@ -150,7 +150,7 @@
   {
    "pais": "Belarus",
    "nivel": 4,
-   "fecha": "Mon, 29 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.blr.html",
    "iso3": "BLR",
    "iso3_origen": "url"
@@ -158,7 +158,7 @@
   {
    "pais": "Belgium",
    "nivel": 2,
-   "fecha": "Thu, 23 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bel.html",
    "iso3": "BEL",
    "iso3_origen": "url"
@@ -166,7 +166,7 @@
   {
    "pais": "Belize",
    "nivel": 2,
-   "fecha": "Thu, 12 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.blz.html",
    "iso3": "BLZ",
    "iso3_origen": "url"
@@ -174,7 +174,7 @@
   {
    "pais": "Benin",
    "nivel": 2,
-   "fecha": "Wed, 07 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ben.html",
    "iso3": "BEN",
    "iso3_origen": "url"
@@ -182,7 +182,7 @@
   {
    "pais": "Bermuda",
    "nivel": 1,
-   "fecha": "Tue, 01 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bmu.html",
    "iso3": "BMU",
    "iso3_origen": "url"
@@ -190,7 +190,7 @@
   {
    "pais": "Bhutan",
    "nivel": 1,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.btn.html",
    "iso3": "BTN",
    "iso3_origen": "url"
@@ -198,7 +198,7 @@
   {
    "pais": "Bolivia",
    "nivel": 2,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bol.html",
    "iso3": "BOL",
    "iso3_origen": "url"
@@ -206,7 +206,7 @@
   {
    "pais": "Bonaire",
    "nivel": 1,
-   "fecha": "Thu, 20 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bes.html",
    "iso3": "BES",
    "iso3_origen": "url"
@@ -214,7 +214,7 @@
   {
    "pais": "Bosnia and Herzegovina",
    "nivel": 2,
-   "fecha": "Thu, 27 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bih.html",
    "iso3": "BIH",
    "iso3_origen": "url"
@@ -222,7 +222,7 @@
   {
    "pais": "Botswana",
    "nivel": 2,
-   "fecha": "Wed, 17 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bwa.html",
    "iso3": "BWA",
    "iso3_origen": "url"
@@ -230,7 +230,7 @@
   {
    "pais": "Brazil",
    "nivel": 2,
-   "fecha": "Mon, 31 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bra.html",
    "iso3": "BRA",
    "iso3_origen": "url"
@@ -238,7 +238,7 @@
   {
    "pais": "British Virgin Islands",
    "nivel": 1,
-   "fecha": "Fri, 22 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vgb.html",
    "iso3": "VGB",
    "iso3_origen": "url"
@@ -246,7 +246,7 @@
   {
    "pais": "Brunei",
    "nivel": 1,
-   "fecha": "Thu, 14 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brn.html",
    "iso3": "BRN",
    "iso3_origen": "url"
@@ -254,7 +254,7 @@
   {
    "pais": "Bulgaria",
    "nivel": 1,
-   "fecha": "Thu, 09 Oct 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bgr.html",
    "iso3": "BGR",
    "iso3_origen": "url"
@@ -262,7 +262,7 @@
   {
    "pais": "Burkina Faso",
    "nivel": 4,
-   "fecha": "Mon, 04 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bfa.html",
    "iso3": "BFA",
    "iso3_origen": "url"
@@ -270,7 +270,7 @@
   {
    "pais": "Burma",
    "nivel": 4,
-   "fecha": "Fri, 08 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mmr.html",
    "iso3": "MMR",
    "iso3_origen": "url"
@@ -278,7 +278,7 @@
   {
    "pais": "Burundi",
    "nivel": 3,
-   "fecha": "Tue, 29 Apr 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bdi.html",
    "iso3": "BDI",
    "iso3_origen": "url"
@@ -286,7 +286,7 @@
   {
    "pais": "Cabo Verde",
    "nivel": 1,
-   "fecha": "Thu, 18 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cpv.html",
    "iso3": "CPV",
    "iso3_origen": "url"
@@ -294,7 +294,7 @@
   {
    "pais": "Cambodia",
    "nivel": 2,
-   "fecha": "Tue, 15 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.khm.html",
    "iso3": "KHM",
    "iso3_origen": "url"
@@ -302,7 +302,7 @@
   {
    "pais": "Cameroon",
    "nivel": 2,
-   "fecha": "Fri, 15 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cmr.html",
    "iso3": "CMR",
    "iso3_origen": "url"
@@ -310,7 +310,7 @@
   {
    "pais": "Canada",
    "nivel": 1,
-   "fecha": "Fri, 05 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.can.html",
    "iso3": "CAN",
    "iso3_origen": "url"
@@ -318,7 +318,7 @@
   {
    "pais": "Cayman Islands",
    "nivel": 1,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cym.html",
    "iso3": "CYM",
    "iso3_origen": "url"
@@ -326,7 +326,7 @@
   {
    "pais": "Central African Republic",
    "nivel": 4,
-   "fecha": "Thu, 15 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.caf.html",
    "iso3": "CAF",
    "iso3_origen": "url"
@@ -334,7 +334,7 @@
   {
    "pais": "Chad",
    "nivel": 4,
-   "fecha": "Tue, 28 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tcd.html",
    "iso3": "TCD",
    "iso3_origen": "url"
@@ -342,7 +342,7 @@
   {
    "pais": "Chile",
    "nivel": 2,
-   "fecha": "Wed, 19 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.chl.html",
    "iso3": "CHL",
    "iso3_origen": "url"
@@ -350,7 +350,7 @@
   {
    "pais": "China",
    "nivel": 2,
-   "fecha": "Mon, 19 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.chn.html",
    "iso3": "CHN",
    "iso3_origen": "url"
@@ -358,7 +358,7 @@
   {
    "pais": "Colombia",
    "nivel": 3,
-   "fecha": "Tue, 31 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.col.html",
    "iso3": "COL",
    "iso3_origen": "url"
@@ -366,7 +366,7 @@
   {
    "pais": "Comoros",
    "nivel": 2,
-   "fecha": "Mon, 12 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.com.html",
    "iso3": "COM",
    "iso3_origen": "url"
@@ -374,7 +374,7 @@
   {
    "pais": "Costa Rica",
    "nivel": 2,
-   "fecha": "Thu, 02 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cri.html",
    "iso3": "CRI",
    "iso3_origen": "url"
@@ -382,7 +382,7 @@
   {
    "pais": "Croatia",
    "nivel": 1,
-   "fecha": "Mon, 18 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hrv.html",
    "iso3": "HRV",
    "iso3_origen": "url"
@@ -390,7 +390,7 @@
   {
    "pais": "Cuba",
    "nivel": 2,
-   "fecha": "Wed, 07 May 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html",
    "iso3": "CUB",
    "iso3_origen": "url"
@@ -398,7 +398,7 @@
   {
    "pais": "Curaçao",
    "nivel": 1,
-   "fecha": "Wed, 09 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cuw.html",
    "iso3": "CUW",
    "iso3_origen": "url"
@@ -406,7 +406,7 @@
   {
    "pais": "Cyprus",
    "nivel": 1,
-   "fecha": "Mon, 01 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cyp.html",
    "iso3": "CYP",
    "iso3_origen": "url"
@@ -414,7 +414,7 @@
   {
    "pais": "Czechia",
    "nivel": 1,
-   "fecha": "Thu, 08 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cze.html",
    "iso3": "CZE",
    "iso3_origen": "url"
@@ -422,7 +422,7 @@
   {
    "pais": "Côte d’Ivoire",
    "nivel": 2,
-   "fecha": "Wed, 18 Feb 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.civ.html",
    "iso3": "CIV",
    "iso3_origen": "url"
@@ -430,7 +430,7 @@
   {
    "pais": "Democratic Republic of the Congo",
    "nivel": 4,
-   "fecha": "Wed, 15 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cod.html",
    "iso3": "COD",
    "iso3_origen": "url"
@@ -438,7 +438,7 @@
   {
    "pais": "Denmark",
    "nivel": 2,
-   "fecha": "Mon, 23 Nov 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dnk.html",
    "iso3": "DNK",
    "iso3_origen": "url"
@@ -446,7 +446,7 @@
   {
    "pais": "Djibouti",
    "nivel": 2,
-   "fecha": "Tue, 01 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dji.html",
    "iso3": "DJI",
    "iso3_origen": "url"
@@ -454,7 +454,7 @@
   {
    "pais": "Dominica",
    "nivel": 1,
-   "fecha": "Wed, 20 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dma.html",
    "iso3": "DMA",
    "iso3_origen": "url"
@@ -462,7 +462,7 @@
   {
    "pais": "Dominican Republic",
    "nivel": 2,
-   "fecha": "Thu, 12 Jun 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dom.html",
    "iso3": "DOM",
    "iso3_origen": "url"
@@ -470,7 +470,7 @@
   {
    "pais": "Ecuador",
    "nivel": 2,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ecu.html",
    "iso3": "ECU",
    "iso3_origen": "url"
@@ -478,7 +478,7 @@
   {
    "pais": "Egypt",
    "nivel": 2,
-   "fecha": "Tue, 24 Nov 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.egy.html",
    "iso3": "EGY",
    "iso3_origen": "url"
@@ -486,7 +486,7 @@
   {
    "pais": "El Salvador",
    "nivel": 1,
-   "fecha": "Thu, 25 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.slv.html",
    "iso3": "SLV",
    "iso3_origen": "url"
@@ -494,7 +494,7 @@
   {
    "pais": "Equatorial Guinea",
    "nivel": 2,
-   "fecha": "Tue, 07 Oct 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gnq.html",
    "iso3": "GNQ",
    "iso3_origen": "url"
@@ -502,7 +502,7 @@
   {
    "pais": "Eritrea",
    "nivel": 2,
-   "fecha": "Tue, 01 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
    "iso3": "ERI",
    "iso3_origen": "url"
@@ -510,7 +510,7 @@
   {
    "pais": "Estonia",
    "nivel": 1,
-   "fecha": "Tue, 31 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.est.html",
    "iso3": "EST",
    "iso3_origen": "url"
@@ -518,7 +518,7 @@
   {
    "pais": "Eswatini",
    "nivel": 2,
-   "fecha": "Fri, 10 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.swz.html",
    "iso3": "SWZ",
    "iso3_origen": "url"
@@ -526,7 +526,7 @@
   {
    "pais": "Ethiopia",
    "nivel": 3,
-   "fecha": "Thu, 27 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
    "iso3": "ETH",
    "iso3_origen": "url"
@@ -534,7 +534,7 @@
   {
    "pais": "Federated States of Micronesia",
    "nivel": 1,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.fsm.html",
    "iso3": "FSM",
    "iso3_origen": "url"
@@ -542,7 +542,7 @@
   {
    "pais": "Fiji",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.fji.html",
    "iso3": "FJI",
    "iso3_origen": "url"
@@ -550,7 +550,7 @@
   {
    "pais": "Finland",
    "nivel": 1,
-   "fecha": "Fri, 13 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.fin.html",
    "iso3": "FIN",
    "iso3_origen": "url"
@@ -558,7 +558,7 @@
   {
    "pais": "France",
    "nivel": 2,
-   "fecha": "Wed, 21 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.fra.html",
    "iso3": "FRA",
    "iso3_origen": "url"
@@ -566,7 +566,7 @@
   {
    "pais": "French Guiana",
    "nivel": 1,
-   "fecha": "Wed, 08 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.guf.html",
    "iso3": "GUF",
    "iso3_origen": "url"
@@ -574,7 +574,7 @@
   {
    "pais": "French Polynesia",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pyf.html",
    "iso3": "PYF",
    "iso3_origen": "url"
@@ -582,7 +582,7 @@
   {
    "pais": "French Saint Martin",
    "nivel": 1,
-   "fecha": "Fri, 14 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.maf.html",
    "iso3": "MAF",
    "iso3_origen": "url"
@@ -590,7 +590,7 @@
   {
    "pais": "French West Indies",
    "nivel": 1,
-   "fecha": "Thu, 22 Aug 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/french-west-indies-travel-advisory.html",
    "iso3": null,
    "iso3_origen": null
@@ -598,7 +598,7 @@
   {
    "pais": "Gabon",
    "nivel": 2,
-   "fecha": "Mon, 30 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gab.html",
    "iso3": "GAB",
    "iso3_origen": "url"
@@ -606,7 +606,7 @@
   {
    "pais": "Gaza",
    "nivel": 4,
-   "fecha": "Wed, 26 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.xgz.html",
    "iso3": null,
    "iso3_origen": null
@@ -614,7 +614,7 @@
   {
    "pais": "Georgia",
    "nivel": 1,
-   "fecha": "Thu, 13 Mar 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.geo.html",
    "iso3": "GEO",
    "iso3_origen": "url"
@@ -622,7 +622,7 @@
   {
    "pais": "Germany",
    "nivel": 2,
-   "fecha": "Tue, 13 May 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.deu.html",
    "iso3": "DEU",
    "iso3_origen": "url"
@@ -630,7 +630,7 @@
   {
    "pais": "Ghana",
    "nivel": 2,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gha.html",
    "iso3": "GHA",
    "iso3_origen": "url"
@@ -638,7 +638,7 @@
   {
    "pais": "Greece",
    "nivel": 1,
-   "fecha": "Thu, 23 Oct 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grc.html",
    "iso3": "GRC",
    "iso3_origen": "url"
@@ -646,7 +646,7 @@
   {
    "pais": "Greenland",
    "nivel": 2,
-   "fecha": "Mon, 23 Nov 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grl.html",
    "iso3": "GRL",
    "iso3_origen": "url"
@@ -654,7 +654,7 @@
   {
    "pais": "Grenada",
    "nivel": 2,
-   "fecha": "Mon, 05 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grd.html",
    "iso3": "GRD",
    "iso3_origen": "url"
@@ -662,7 +662,7 @@
   {
    "pais": "Guadeloupe",
    "nivel": 1,
-   "fecha": "Thu, 20 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.glp.html",
    "iso3": "GLP",
    "iso3_origen": "url"
@@ -670,7 +670,7 @@
   {
    "pais": "Guatemala",
    "nivel": 3,
-   "fecha": "Tue, 01 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gtm.html",
    "iso3": "GTM",
    "iso3_origen": "url"
@@ -678,7 +678,7 @@
   {
    "pais": "Guinea",
    "nivel": 2,
-   "fecha": "Wed, 25 Feb 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gin.html",
    "iso3": "GIN",
    "iso3_origen": "url"
@@ -686,7 +686,7 @@
   {
    "pais": "Guinea-Bissau",
    "nivel": 3,
-   "fecha": "Thu, 11 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gnb.html",
    "iso3": "GNB",
    "iso3_origen": "url"
@@ -694,7 +694,7 @@
   {
    "pais": "Guyana",
    "nivel": 3,
-   "fecha": "Wed, 26 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.guy.html",
    "iso3": "GUY",
    "iso3_origen": "url"
@@ -702,7 +702,7 @@
   {
    "pais": "Haiti",
    "nivel": 4,
-   "fecha": "Tue, 01 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hti.html",
    "iso3": "HTI",
    "iso3_origen": "url"
@@ -710,7 +710,7 @@
   {
    "pais": "Honduras",
    "nivel": 3,
-   "fecha": "Tue, 25 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hnd.html",
    "iso3": "HND",
    "iso3_origen": "url"
@@ -718,7 +718,7 @@
   {
    "pais": "Hong Kong",
    "nivel": 2,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hkg.html",
    "iso3": "HKG",
    "iso3_origen": "url"
@@ -726,7 +726,7 @@
   {
    "pais": "Hungary",
    "nivel": 1,
-   "fecha": "Wed, 15 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hun.html",
    "iso3": "HUN",
    "iso3_origen": "url"
@@ -734,7 +734,7 @@
   {
    "pais": "Iceland",
    "nivel": 1,
-   "fecha": "Tue, 05 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.isl.html",
    "iso3": "ISL",
    "iso3_origen": "url"
@@ -742,7 +742,7 @@
   {
    "pais": "India",
    "nivel": 2,
-   "fecha": "Mon, 16 Jun 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ind.html",
    "iso3": "IND",
    "iso3_origen": "url"
@@ -750,7 +750,7 @@
   {
    "pais": "Indonesia",
    "nivel": 2,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.idn.html",
    "iso3": "IDN",
    "iso3_origen": "url"
@@ -758,7 +758,7 @@
   {
    "pais": "Iran",
    "nivel": 4,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
    "iso3": "IRN",
    "iso3_origen": "url"
@@ -766,7 +766,7 @@
   {
    "pais": "Iraq",
    "nivel": 4,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irq.html",
    "iso3": "IRQ",
    "iso3_origen": "url"
@@ -774,7 +774,7 @@
   {
    "pais": "Ireland",
    "nivel": 1,
-   "fecha": "Fri, 20 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irl.html",
    "iso3": "IRL",
    "iso3_origen": "url"
@@ -782,7 +782,7 @@
   {
    "pais": "Israel",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.isr.html",
    "iso3": "ISR",
    "iso3_origen": "url"
@@ -790,7 +790,7 @@
   {
    "pais": "Italy",
    "nivel": 2,
-   "fecha": "Thu, 10 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ita.html",
    "iso3": "ITA",
    "iso3_origen": "url"
@@ -798,7 +798,7 @@
   {
    "pais": "Jamaica",
    "nivel": 2,
-   "fecha": "Tue, 23 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jam.html",
    "iso3": "JAM",
    "iso3_origen": "url"
@@ -806,7 +806,7 @@
   {
    "pais": "Japan",
    "nivel": 1,
-   "fecha": "Mon, 30 Nov 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jpn.html",
    "iso3": "JPN",
    "iso3_origen": "url"
@@ -814,7 +814,7 @@
   {
    "pais": "Jordan",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html",
    "iso3": "JOR",
    "iso3_origen": "url"
@@ -822,7 +822,7 @@
   {
    "pais": "Kazakhstan",
    "nivel": 1,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kaz.html",
    "iso3": "KAZ",
    "iso3_origen": "url"
@@ -830,7 +830,7 @@
   {
    "pais": "Kenya",
    "nivel": 3,
-   "fecha": "Mon, 19 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html",
    "iso3": "KEN",
    "iso3_origen": "url"
@@ -838,7 +838,7 @@
   {
    "pais": "Kiribati",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kir.html",
    "iso3": "KIR",
    "iso3_origen": "url"
@@ -846,7 +846,7 @@
   {
    "pais": "Kosovo",
    "nivel": 2,
-   "fecha": "Tue, 25 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.xks.html",
    "iso3": null,
    "iso3_origen": null
@@ -854,7 +854,7 @@
   {
    "pais": "Kuwait",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
    "iso3": "KWT",
    "iso3_origen": "url"
@@ -862,7 +862,7 @@
   {
    "pais": "Laos",
    "nivel": 2,
-   "fecha": "Tue, 28 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lao.html",
    "iso3": "LAO",
    "iso3_origen": "url"
@@ -870,7 +870,7 @@
   {
    "pais": "Latvia",
    "nivel": 1,
-   "fecha": "Wed, 01 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lva.html",
    "iso3": "LVA",
    "iso3_origen": "url"
@@ -878,7 +878,7 @@
   {
    "pais": "Lebanon",
    "nivel": 4,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lbn.html",
    "iso3": "LBN",
    "iso3_origen": "url"
@@ -886,7 +886,7 @@
   {
    "pais": "Lesotho",
    "nivel": 2,
-   "fecha": "Wed, 17 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lso.html",
    "iso3": "LSO",
    "iso3_origen": "url"
@@ -894,7 +894,7 @@
   {
    "pais": "Liberia",
    "nivel": 2,
-   "fecha": "Thu, 11 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lbr.html",
    "iso3": "LBR",
    "iso3_origen": "url"
@@ -902,7 +902,7 @@
   {
    "pais": "Libya",
    "nivel": 4,
-   "fecha": "Mon, 31 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lby.html",
    "iso3": "LBY",
    "iso3_origen": "url"
@@ -910,7 +910,7 @@
   {
    "pais": "Liechtenstein",
    "nivel": 1,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lie.html",
    "iso3": "LIE",
    "iso3_origen": "url"
@@ -918,7 +918,7 @@
   {
    "pais": "Lithuania",
    "nivel": 1,
-   "fecha": "Tue, 28 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ltu.html",
    "iso3": "LTU",
    "iso3_origen": "url"
@@ -926,7 +926,7 @@
   {
    "pais": "Luxembourg",
    "nivel": 1,
-   "fecha": "Wed, 08 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lux.html",
    "iso3": "LUX",
    "iso3_origen": "url"
@@ -934,7 +934,7 @@
   {
    "pais": "Macau",
    "nivel": 3,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mac.html",
    "iso3": "MAC",
    "iso3_origen": "url"
@@ -942,7 +942,7 @@
   {
    "pais": "Madagascar",
    "nivel": 2,
-   "fecha": "Fri, 05 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mdg.html",
    "iso3": "MDG",
    "iso3_origen": "url"
@@ -950,7 +950,7 @@
   {
    "pais": "Malawi",
    "nivel": 2,
-   "fecha": "Thu, 14 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mwi.html",
    "iso3": "MWI",
    "iso3_origen": "url"
@@ -958,7 +958,7 @@
   {
    "pais": "Malaysia",
    "nivel": 1,
-   "fecha": "Sun, 22 Feb 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mys.html",
    "iso3": "MYS",
    "iso3_origen": "url"
@@ -966,7 +966,7 @@
   {
    "pais": "Maldives",
    "nivel": 2,
-   "fecha": "Tue, 07 Oct 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mdv.html",
    "iso3": "MDV",
    "iso3_origen": "url"
@@ -974,7 +974,7 @@
   {
    "pais": "Mali",
    "nivel": 4,
-   "fecha": "Mon, 08 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mli.html",
    "iso3": "MLI",
    "iso3_origen": "url"
@@ -982,7 +982,7 @@
   {
    "pais": "Malta",
    "nivel": 1,
-   "fecha": "Thu, 09 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mlt.html",
    "iso3": "MLT",
    "iso3_origen": "url"
@@ -990,7 +990,7 @@
   {
    "pais": "Marshall Islands",
    "nivel": 1,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mhl.html",
    "iso3": "MHL",
    "iso3_origen": "url"
@@ -998,7 +998,7 @@
   {
    "pais": "Martinique",
    "nivel": 1,
-   "fecha": "Thu, 20 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mtq.html",
    "iso3": "MTQ",
    "iso3_origen": "url"
@@ -1006,7 +1006,7 @@
   {
    "pais": "Mauritania",
    "nivel": 3,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mrt.html",
    "iso3": "MRT",
    "iso3_origen": "url"
@@ -1014,7 +1014,7 @@
   {
    "pais": "Mauritius",
    "nivel": 2,
-   "fecha": "Mon, 08 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mus.html",
    "iso3": "MUS",
    "iso3_origen": "url"
@@ -1022,7 +1022,7 @@
   {
    "pais": "Mexico Travel Advisory",
    "nivel": 2,
-   "fecha": "Fri, 29 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mex.html",
    "iso3": "MEX",
    "iso3_origen": "url"
@@ -1030,7 +1030,7 @@
   {
    "pais": "Moldova",
    "nivel": 2,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mda.html",
    "iso3": "MDA",
    "iso3_origen": "url"
@@ -1038,7 +1038,7 @@
   {
    "pais": "Mongolia",
    "nivel": 1,
-   "fecha": "Wed, 29 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mng.html",
    "iso3": "MNG",
    "iso3_origen": "url"
@@ -1046,7 +1046,7 @@
   {
    "pais": "Montenegro",
    "nivel": 1,
-   "fecha": "Thu, 27 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mne.html",
    "iso3": "MNE",
    "iso3_origen": "url"
@@ -1054,7 +1054,7 @@
   {
    "pais": "Montserrat",
    "nivel": 1,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.msr.html",
    "iso3": "MSR",
    "iso3_origen": "url"
@@ -1062,7 +1062,7 @@
   {
    "pais": "Morocco",
    "nivel": 2,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mar.html",
    "iso3": "MAR",
    "iso3_origen": "url"
@@ -1070,7 +1070,7 @@
   {
    "pais": "Mozambique",
    "nivel": 2,
-   "fecha": "Fri, 21 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.moz.html",
    "iso3": "MOZ",
    "iso3_origen": "url"
@@ -1078,7 +1078,7 @@
   {
    "pais": "Namibia",
    "nivel": 2,
-   "fecha": "Fri, 15 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nam.html",
    "iso3": "NAM",
    "iso3_origen": "url"
@@ -1086,7 +1086,7 @@
   {
    "pais": "Naoero",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nru.html",
    "iso3": "NRU",
    "iso3_origen": "url"
@@ -1094,7 +1094,7 @@
   {
    "pais": "Nepal",
    "nivel": 2,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.npl.html",
    "iso3": "NPL",
    "iso3_origen": "url"
@@ -1102,7 +1102,7 @@
   {
    "pais": "Netherlands",
    "nivel": 2,
-   "fecha": "Tue, 18 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nld.html",
    "iso3": "NLD",
    "iso3_origen": "url"
@@ -1110,7 +1110,7 @@
   {
    "pais": "New Caledonia",
    "nivel": 2,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ncl.html",
    "iso3": "NCL",
    "iso3_origen": "url"
@@ -1118,7 +1118,7 @@
   {
    "pais": "New Zealand",
    "nivel": 1,
-   "fecha": "Wed, 29 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nzl.html",
    "iso3": "NZL",
    "iso3_origen": "url"
@@ -1126,7 +1126,7 @@
   {
    "pais": "Nicaragua",
    "nivel": 3,
-   "fecha": "Thu, 14 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nic.html",
    "iso3": "NIC",
    "iso3_origen": "url"
@@ -1134,7 +1134,7 @@
   {
    "pais": "Niger",
    "nivel": 4,
-   "fecha": "Thu, 09 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ner.html",
    "iso3": "NER",
    "iso3_origen": "url"
@@ -1142,7 +1142,7 @@
   {
    "pais": "Nigeria",
    "nivel": 3,
-   "fecha": "Fri, 12 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nga.html",
    "iso3": "NGA",
    "iso3_origen": "url"
@@ -1150,7 +1150,7 @@
   {
    "pais": "North Korea",
    "nivel": 4,
-   "fecha": "Tue, 29 Apr 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.prk.html",
    "iso3": "PRK",
    "iso3_origen": "url"
@@ -1158,7 +1158,7 @@
   {
    "pais": "North Macedonia",
    "nivel": 1,
-   "fecha": "Thu, 10 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mkd.html",
    "iso3": "MKD",
    "iso3_origen": "url"
@@ -1166,7 +1166,7 @@
   {
    "pais": "Norway",
    "nivel": 1,
-   "fecha": "Mon, 06 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nor.html",
    "iso3": "NOR",
    "iso3_origen": "url"
@@ -1174,7 +1174,7 @@
   {
    "pais": "Oman",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
    "iso3": "OMN",
    "iso3_origen": "url"
@@ -1182,7 +1182,7 @@
   {
    "pais": "Pakistan",
    "nivel": 3,
-   "fecha": "Tue, 16 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
    "iso3": "PAK",
    "iso3_origen": "url"
@@ -1190,7 +1190,7 @@
   {
    "pais": "Palau",
    "nivel": 1,
-   "fecha": "Wed, 07 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.plw.html",
    "iso3": "PLW",
    "iso3_origen": "url"
@@ -1198,7 +1198,7 @@
   {
    "pais": "Panama",
    "nivel": 2,
-   "fecha": "Wed, 19 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pan.html",
    "iso3": "PAN",
    "iso3_origen": "url"
@@ -1206,7 +1206,7 @@
   {
    "pais": "Papua New Guinea",
    "nivel": 3,
-   "fecha": "Tue, 29 Apr 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.png.html",
    "iso3": "PNG",
    "iso3_origen": "url"
@@ -1214,7 +1214,7 @@
   {
    "pais": "Paraguay",
    "nivel": 1,
-   "fecha": "Wed, 19 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pry.html",
    "iso3": "PRY",
    "iso3_origen": "url"
@@ -1222,7 +1222,7 @@
   {
    "pais": "Peru",
    "nivel": 2,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.per.html",
    "iso3": "PER",
    "iso3_origen": "url"
@@ -1230,7 +1230,7 @@
   {
    "pais": "Philippines",
    "nivel": 2,
-   "fecha": "Tue, 01 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.phl.html",
    "iso3": "PHL",
    "iso3_origen": "url"
@@ -1238,7 +1238,7 @@
   {
    "pais": "Poland",
    "nivel": 1,
-   "fecha": "Thu, 05 Jun 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pol.html",
    "iso3": "POL",
    "iso3_origen": "url"
@@ -1246,7 +1246,7 @@
   {
    "pais": "Portugal",
    "nivel": 1,
-   "fecha": "Tue, 23 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.prt.html",
    "iso3": "PRT",
    "iso3_origen": "url"
@@ -1254,7 +1254,7 @@
   {
    "pais": "Qatar",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
    "iso3": "QAT",
    "iso3_origen": "url"
@@ -1262,7 +1262,7 @@
   {
    "pais": "Republic of Congo",
    "nivel": 2,
-   "fecha": "Wed, 02 Oct 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cog.html",
    "iso3": "COG",
    "iso3_origen": "url"
@@ -1270,7 +1270,7 @@
   {
    "pais": "Romania",
    "nivel": 1,
-   "fecha": "Tue, 14 Oct 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.rou.html",
    "iso3": "ROU",
    "iso3_origen": "url"
@@ -1278,7 +1278,7 @@
   {
    "pais": "Russia",
    "nivel": 4,
-   "fecha": "Mon, 29 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.rus.html",
    "iso3": "RUS",
    "iso3_origen": "url"
@@ -1286,7 +1286,7 @@
   {
    "pais": "Rwanda",
    "nivel": 3,
-   "fecha": "Thu, 04 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.rwa.html",
    "iso3": "RWA",
    "iso3_origen": "url"
@@ -1294,7 +1294,7 @@
   {
    "pais": "Saba and Sint Eustatius",
    "nivel": 1,
-   "fecha": "Thu, 20 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.xqx.html",
    "iso3": null,
    "iso3_origen": null
@@ -1302,7 +1302,7 @@
   {
    "pais": "Saint Barthelemy",
    "nivel": 1,
-   "fecha": "Thu, 20 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.blm.html",
    "iso3": "BLM",
    "iso3_origen": "url"
@@ -1310,7 +1310,7 @@
   {
    "pais": "Saint Kitts and Nevis",
    "nivel": 1,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kna.html",
    "iso3": "KNA",
    "iso3_origen": "url"
@@ -1318,7 +1318,7 @@
   {
    "pais": "Saint Lucia",
    "nivel": 2,
-   "fecha": "Fri, 10 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lca.html",
    "iso3": "LCA",
    "iso3_origen": "url"
@@ -1326,7 +1326,7 @@
   {
    "pais": "Saint Vincent and the Grenadines",
    "nivel": 1,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vct.html",
    "iso3": "VCT",
    "iso3_origen": "url"
@@ -1334,7 +1334,7 @@
   {
    "pais": "Samoa",
    "nivel": 1,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.wsm.html",
    "iso3": "WSM",
    "iso3_origen": "url"
@@ -1342,7 +1342,7 @@
   {
    "pais": "Saudi Arabia",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html",
    "iso3": "SAU",
    "iso3_origen": "url"
@@ -1350,7 +1350,7 @@
   {
    "pais": "Senegal",
    "nivel": 1,
-   "fecha": "Mon, 01 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sen.html",
    "iso3": "SEN",
    "iso3_origen": "url"
@@ -1358,7 +1358,7 @@
   {
    "pais": "Serbia",
    "nivel": 2,
-   "fecha": "Thu, 27 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.srb.html",
    "iso3": "SRB",
    "iso3_origen": "url"
@@ -1366,7 +1366,7 @@
   {
    "pais": "Seychelles",
    "nivel": 1,
-   "fecha": "Tue, 09 Dec 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.syc.html",
    "iso3": "SYC",
    "iso3_origen": "url"
@@ -1374,7 +1374,7 @@
   {
    "pais": "Sierra Leone",
    "nivel": 2,
-   "fecha": "Mon, 15 Sep 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sle.html",
    "iso3": "SLE",
    "iso3_origen": "url"
@@ -1382,7 +1382,7 @@
   {
    "pais": "Singapore",
    "nivel": 1,
-   "fecha": "Mon, 09 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sgp.html",
    "iso3": "SGP",
    "iso3_origen": "url"
@@ -1390,7 +1390,7 @@
   {
    "pais": "Sint Maarten",
    "nivel": 1,
-   "fecha": "Mon, 24 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sxm.html",
    "iso3": "SXM",
    "iso3_origen": "url"
@@ -1398,7 +1398,7 @@
   {
    "pais": "Slovakia",
    "nivel": 1,
-   "fecha": "Thu, 12 Feb 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.svk.html",
    "iso3": "SVK",
    "iso3_origen": "url"
@@ -1406,7 +1406,7 @@
   {
    "pais": "Slovenia",
    "nivel": 1,
-   "fecha": "Fri, 15 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.svn.html",
    "iso3": "SVN",
    "iso3_origen": "url"
@@ -1414,7 +1414,7 @@
   {
    "pais": "Solomon Islands",
    "nivel": 2,
-   "fecha": "Tue, 29 Apr 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.slb.html",
    "iso3": "SLB",
    "iso3_origen": "url"
@@ -1422,7 +1422,7 @@
   {
    "pais": "Somalia",
    "nivel": 4,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.som.html",
    "iso3": "SOM",
    "iso3_origen": "url"
@@ -1430,7 +1430,7 @@
   {
    "pais": "South Africa",
    "nivel": 2,
-   "fecha": "Tue, 27 May 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zaf.html",
    "iso3": "ZAF",
    "iso3_origen": "url"
@@ -1438,7 +1438,7 @@
   {
    "pais": "South Korea",
    "nivel": 1,
-   "fecha": "Wed, 28 May 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kor.html",
    "iso3": "KOR",
    "iso3_origen": "url"
@@ -1446,7 +1446,7 @@
   {
    "pais": "South Sudan",
    "nivel": 4,
-   "fecha": "Sun, 17 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ssd.html",
    "iso3": "SSD",
    "iso3_origen": "url"
@@ -1454,7 +1454,7 @@
   {
    "pais": "Spain",
    "nivel": 2,
-   "fecha": "Sat, 01 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.esp.html",
    "iso3": "ESP",
    "iso3_origen": "url"
@@ -1462,7 +1462,7 @@
   {
    "pais": "Sri Lanka",
    "nivel": 2,
-   "fecha": "Tue, 14 Oct 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lka.html",
    "iso3": "LKA",
    "iso3_origen": "url"
@@ -1470,7 +1470,7 @@
   {
    "pais": "Sudan",
    "nivel": 4,
-   "fecha": "Fri, 15 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html",
    "iso3": "SDN",
    "iso3_origen": "url"
@@ -1478,7 +1478,7 @@
   {
    "pais": "Suriname",
    "nivel": 1,
-   "fecha": "Tue, 08 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sur.html",
    "iso3": "SUR",
    "iso3_origen": "url"
@@ -1486,7 +1486,7 @@
   {
    "pais": "Sweden",
    "nivel": 2,
-   "fecha": "Mon, 18 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.swe.html",
    "iso3": "SWE",
    "iso3_origen": "url"
@@ -1494,7 +1494,7 @@
   {
    "pais": "Switzerland",
    "nivel": 1,
-   "fecha": "Fri, 14 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.che.html",
    "iso3": "CHE",
    "iso3_origen": "url"
@@ -1502,7 +1502,7 @@
   {
    "pais": "Syria",
    "nivel": 4,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.syr.html",
    "iso3": "SYR",
    "iso3_origen": "url"
@@ -1510,7 +1510,7 @@
   {
    "pais": "São Tomé and Príncipe",
    "nivel": 2,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.stp.html",
    "iso3": "STP",
    "iso3_origen": "url"
@@ -1518,7 +1518,7 @@
   {
    "pais": "Taiwan",
    "nivel": 1,
-   "fecha": "Tue, 25 Nov 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.twn.html",
    "iso3": "TWN",
    "iso3_origen": "url"
@@ -1526,7 +1526,7 @@
   {
    "pais": "Tajikistan",
    "nivel": 2,
-   "fecha": "Fri, 04 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tjk.html",
    "iso3": "TJK",
    "iso3_origen": "url"
@@ -1534,7 +1534,7 @@
   {
    "pais": "Tanzania",
    "nivel": 2,
-   "fecha": "Fri, 16 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tza.html",
    "iso3": "TZA",
    "iso3_origen": "url"
@@ -1542,7 +1542,7 @@
   {
    "pais": "Thailand",
    "nivel": 1,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tha.html",
    "iso3": "THA",
    "iso3_origen": "url"
@@ -1550,7 +1550,7 @@
   {
    "pais": "The Bahamas",
    "nivel": 2,
-   "fecha": "Tue, 28 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhs.html",
    "iso3": "BHS",
    "iso3_origen": "url"
@@ -1558,7 +1558,7 @@
   {
    "pais": "The Gambia",
    "nivel": 2,
-   "fecha": "Fri, 16 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gmb.html",
    "iso3": "GMB",
    "iso3_origen": "url"
@@ -1566,7 +1566,7 @@
   {
    "pais": "The Kyrgyz Republic",
    "nivel": 1,
-   "fecha": "Tue, 10 Feb 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kgz.html",
    "iso3": "KGZ",
    "iso3_origen": "url"
@@ -1574,7 +1574,7 @@
   {
    "pais": "The West Bank",
    "nivel": 3,
-   "fecha": "Wed, 26 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.xwb.html",
    "iso3": null,
    "iso3_origen": null
@@ -1582,7 +1582,7 @@
   {
    "pais": "Timor-Leste",
    "nivel": 2,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tls.html",
    "iso3": "TLS",
    "iso3_origen": "url"
@@ -1590,7 +1590,7 @@
   {
    "pais": "Togo",
    "nivel": 2,
-   "fecha": "Mon, 09 Mar 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tgo.html",
    "iso3": "TGO",
    "iso3_origen": "url"
@@ -1598,7 +1598,7 @@
   {
    "pais": "Tonga",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ton.html",
    "iso3": "TON",
    "iso3_origen": "url"
@@ -1606,7 +1606,7 @@
   {
    "pais": "Tonga",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/tonga-travel-advisory.html",
    "iso3": "TON",
    "iso3_origen": "nombre"
@@ -1614,7 +1614,7 @@
   {
    "pais": "Trinidad and Tobago",
    "nivel": 3,
-   "fecha": "Mon, 13 Apr 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
    "iso3": "TTO",
    "iso3_origen": "url"
@@ -1622,7 +1622,7 @@
   {
    "pais": "Tunisia",
    "nivel": 2,
-   "fecha": "Thu, 21 May 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tun.html",
    "iso3": "TUN",
    "iso3_origen": "url"
@@ -1630,7 +1630,7 @@
   {
    "pais": "Turkey",
    "nivel": 2,
-   "fecha": "Tue, 09 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tur.html",
    "iso3": "TUR",
    "iso3_origen": "url"
@@ -1638,7 +1638,7 @@
   {
    "pais": "Turkmenistan",
    "nivel": 1,
-   "fecha": "Fri, 21 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tkm.html",
    "iso3": "TKM",
    "iso3_origen": "url"
@@ -1646,7 +1646,7 @@
   {
    "pais": "Turks and Caicos Islands",
    "nivel": 2,
-   "fecha": "Tue, 07 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tca.html",
    "iso3": "TCA",
    "iso3_origen": "url"
@@ -1654,7 +1654,7 @@
   {
    "pais": "Tuvalu",
    "nivel": 1,
-   "fecha": "Mon, 02 Dec 2024",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tuv.html",
    "iso3": "TUV",
    "iso3_origen": "url"
@@ -1662,7 +1662,7 @@
   {
    "pais": "Uganda",
    "nivel": 4,
-   "fecha": "Thu, 04 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.uga.html",
    "iso3": "UGA",
    "iso3_origen": "url"
@@ -1670,7 +1670,7 @@
   {
    "pais": "Ukraine",
    "nivel": 4,
-   "fecha": "Fri, 28 Aug 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ukr.html",
    "iso3": "UKR",
    "iso3_origen": "url"
@@ -1678,7 +1678,7 @@
   {
    "pais": "United Arab Emirates",
    "nivel": 3,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
    "iso3": "ARE",
    "iso3_origen": "url"
@@ -1686,7 +1686,7 @@
   {
    "pais": "United Kingdom",
    "nivel": 2,
-   "fecha": "Wed, 09 Sep 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gbr.html",
    "iso3": "GBR",
    "iso3_origen": "url"
@@ -1694,7 +1694,7 @@
   {
    "pais": "Uruguay",
    "nivel": 2,
-   "fecha": "Tue, 28 Jul 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ury.html",
    "iso3": "URY",
    "iso3_origen": "url"
@@ -1702,7 +1702,7 @@
   {
    "pais": "Uzbekistan",
    "nivel": 1,
-   "fecha": "Mon, 26 Jan 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.uzb.html",
    "iso3": "UZB",
    "iso3_origen": "url"
@@ -1710,7 +1710,7 @@
   {
    "pais": "Vanuatu",
    "nivel": 1,
-   "fecha": "Thu, 22 May 2025",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vut.html",
    "iso3": "VUT",
    "iso3_origen": "url"
@@ -1718,7 +1718,7 @@
   {
    "pais": "Venezuela",
    "nivel": 3,
-   "fecha": "Sat, 27 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ven.html",
    "iso3": "VEN",
    "iso3_origen": "url"
@@ -1726,7 +1726,7 @@
   {
    "pais": "Vietnam",
    "nivel": 1,
-   "fecha": "Wed, 24 Jun 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vnm.html",
    "iso3": "VNM",
    "iso3_origen": "url"
@@ -1734,7 +1734,7 @@
   {
    "pais": "Yemen",
    "nivel": 4,
-   "fecha": "Fri, 23 Oct 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.yem.html",
    "iso3": "YEM",
    "iso3_origen": "url"
@@ -1742,7 +1742,7 @@
   {
    "pais": "Zambia",
    "nivel": 1,
-   "fecha": "Mon, 31 Jul 2023",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zmb.html",
    "iso3": "ZMB",
    "iso3_origen": "url"
@@ -1750,7 +1750,7 @@
   {
    "pais": "Zimbabwe",
    "nivel": 2,
-   "fecha": "Tue, 01 Dec 2026",
+   "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
    "iso3": "ZWE",
    "iso3_origen": "url"
