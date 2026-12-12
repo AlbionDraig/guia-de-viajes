@@ -1,10 +1,10 @@
 {
- "generado": "2026-12-11T11:07:13+00:00",
- "trm": 3530.93,
- "trm_vigencia": "2026-12-11",
+ "generado": "2026-12-12T11:05:24+00:00",
+ "trm": 3507.07,
+ "trm_vigencia": "2026-12-12",
  "fuentes": {
-  "alertas": "2026-12-11T11:07:06+00:00",
-  "trm": "2026-12-11T11:07:12+00:00",
+  "alertas": "2026-12-12T11:05:22+00:00",
+  "trm": "2026-12-12T11:05:23+00:00",
   "vuelos": "curado"
  },
  "avisos": [],
@@ -1556,7 +1556,7 @@
    "lat": 13.1,
    "lon": -59.6,
    "nota": "",
-   "nivel": 1,
+   "nivel": 2,
    "nivel_origen": "state_dept",
    "vuelo": 600.0,
    "vuelo_origen": "curado",
@@ -4610,7 +4610,7 @@
   "AZE": 3,
   "BHR": 3,
   "BGD": 2,
-  "BRB": 1,
+  "BRB": 2,
   "BLR": 4,
   "BEL": 2,
   "BLZ": 2,

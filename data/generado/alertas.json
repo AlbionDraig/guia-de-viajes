@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T11:07:06+00:00",
+ "actualizado": "2026-12-12T11:05:22+00:00",
  "fuente": "cadataapi",
  "total": 218,
  "sin_iso": [
@@ -141,7 +141,7 @@
   },
   {
    "pais": "Barbados",
-   "nivel": 1,
+   "nivel": 2,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html",
    "iso3": "BRB",
