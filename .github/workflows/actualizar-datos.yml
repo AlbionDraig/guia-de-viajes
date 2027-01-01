@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 2       # se necesita el commit anterior para detectar cambios
 
       # uv y Python para los scripts que corren fuera del contenedor (vigilar_*).
-      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Construir imagen del pipeline
         id: imagen
@@ -269,7 +269,7 @@ jobs:
         with:
           ref: main            # toma el commit que acaba de hacer el job anterior
           persist-credentials: false
-      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - name: Instalar dependencias
         working-directory: web
         run: npm ci
@@ -277,7 +277,7 @@ jobs:
         working-directory: web
         run: npm run build
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: web/dist
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
