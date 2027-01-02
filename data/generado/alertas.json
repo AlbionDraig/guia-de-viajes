@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T11:04:53+00:00",
+ "actualizado": "2027-01-02T17:14:40+00:00",
  "fuente": "cadataapi",
  "total": 218,
  "sin_iso": [
@@ -125,7 +125,7 @@
   },
   {
    "pais": "Bahrain",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhr.html",
    "iso3": "BHR",
@@ -813,7 +813,7 @@
   },
   {
    "pais": "Jordan",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html",
    "iso3": "JOR",
@@ -853,7 +853,7 @@
   },
   {
    "pais": "Kuwait",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
    "iso3": "KWT",
@@ -1173,7 +1173,7 @@
   },
   {
    "pais": "Oman",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
    "iso3": "OMN",
@@ -1253,7 +1253,7 @@
   },
   {
    "pais": "Qatar",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
    "iso3": "QAT",
@@ -1341,7 +1341,7 @@
   },
   {
    "pais": "Saudi Arabia",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html",
    "iso3": "SAU",
@@ -1677,7 +1677,7 @@
   },
   {
    "pais": "United Arab Emirates",
-   "nivel": 3,
+   "nivel": 4,
    "fecha": "",
    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
    "iso3": "ARE",
